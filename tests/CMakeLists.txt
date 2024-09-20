@@ -35,4 +35,6 @@ if (SLIC3R_GUI)
 endif()
 
 
+add_subdirectory(orionam)
+
 # add_subdirectory(example)

@@ -1,0 +1,145 @@
+--- config.ini	2025-06-05 16:05:50.821435363 +0200
++++ newconfig.ini	2025-06-05 16:06:12.825632491 +0200
+@@ -22,19 +22,9 @@
+ brim_separation = 0
+ brim_type = outer_only
+ brim_width = 6
+-cff = 1
+-cff_extruder = 2
+-cff_infill_acceleration = 0
+-cff_infill_extrusion_width = 0.45
+-cff_infill_speed = 20
+-cff_perimeter_acceleration = 0
+-cff_perimeter_extrusion_width = 0.45
+-cff_perimeters = 2
+-cff_perimeter_speed = 20
+ chamber_minimal_temperature = 210,210
+ chamber_temperature = 210,210
+ color_change_gcode = M600
+-colorprint_heights = 
+ complete_objects = 0
+ cooling = 0,0
+ cooling_tube_length = 5
+@@ -46,7 +36,6 @@
+ disable_fan_first_layers = 0,0
+ dont_support_bridges = 0
+ draft_shield = disabled
+-duplicate_distance = 6
+ elefant_foot_compensation = 0
+ enable_dynamic_fan_speeds = 0,0
+ enable_dynamic_overhang_speeds = 0
+@@ -63,12 +52,10 @@
+ extruder_clearance_radius = 20
+ extruder_colour = #0080FF;#FFFF00
+ extruder_offset = 0x0,0x0
+-extrusion_axis = E
+ extrusion_multiplier = 1,1
+ extrusion_width = 0.5
+ fan_always_on = 1,1
+ fan_below_layer_time = 60,60
+-filament_abrasive = 0,0
+ filament_colour = #29B2B2;#29B2B2
+ filament_cooling_final_speed = 3.4,3.4
+ filament_cooling_initial_speed = 2.2,2.2
+@@ -160,8 +147,7 @@
+ ironing_speed = 15
+ ironing_type = top
+ layer_gcode = 
+-layer_height = 0.2
+-layer_temperature = 300,300
++layer_height = 0.3
+ machine_limits_usage = time_estimate_only
+ machine_max_acceleration_e = 10000,5000
+ machine_max_acceleration_extruding = 1500,1250
+@@ -198,7 +184,6 @@
+ multimaterial_purging = 140
+ notes = 
+ nozzle_diameter = 0.6,0.6
+-nozzle_high_flow = 0,0
+ only_one_perimeter_first_layer = 0
+ only_retract_when_crossing_perimeters = 0
+ ooze_prevention = 0
+@@ -218,7 +203,7 @@
+ perimeter_extruder = 1
+ perimeter_extrusion_width = 0
+ perimeter_generator = arachne
+-perimeters = 2
++perimeters = 50
+ perimeter_speed = 35
+ physical_printer_settings_id = 
+ post_process = 
+@@ -237,7 +222,7 @@
+ raft_expansion = 5
+ raft_first_layer_density = 90%
+ raft_first_layer_expansion = 3
+-raft_layers = 2
++raft_layers = 0
+ remaining_times = 0
+ resolution = 0
+ retract_before_travel = 2,2
+@@ -275,29 +260,29 @@
+ start_gcode = G90 ; use absolute coordinates\nM83 ; extruder relative mode\nG28 ; home\nG0 Z5 F2000 ; Move down slowly\n\n{if num_extruders>1}\n\n; STARTUP FOR DUAL EXTRUDER PRINTER\nM104 T0 S[first_layer_temperature_0]; set extruder 1 temp\n;M104 T1 S[first_layer_temperature_1]; set extruder 2 temp\nM140 S[first_layer_bed_temperature_0]; set bed temp\nM190 S[first_layer_bed_temperature_0]; wait for bed temp\nM109 T0 S[first_layer_temperature_0]; wait for extruder 1 temp\n;M109 T1 S[first_layer_temperature_1]; wait for extruder 2 temp\n{else}\n; STARTUP FOR SINGLE EXTRUDER PRINTER\nM104 T0 S[first_layer_temperature_0]; set extruder 1 temp\nM140 S[first_layer_bed_temperature_0]; set bed temp\nM190 S[first_layer_bed_temperature_0]; wait for bed temp\nM109 T0 S[first_layer_temperature_0]; wait for extruder 1 temp\n{endif}\n\n;G32 ; Autolevel once everything is hot\n\nG0 Z1 F2000 ; Move down slowly
+ support_material = 1
+ support_material_angle = 0
+-support_material_auto = 1
++support_material_auto = 0
+ support_material_bottom_contact_distance = 0
+-support_material_bottom_interface_layers = 3
++support_material_bottom_interface_layers = -1
+ support_material_buildplate_only = 0
+-support_material_closing_radius = 5
+-support_material_contact_distance = 0
++support_material_closing_radius = 1
++support_material_contact_distance = 0.1
+ support_material_enforce_layers = 0
+ support_material_extruder = 1
+ support_material_extrusion_width = 0
+ support_material_interface_contact_loops = 0
+-support_material_interface_extruder = 2
+-support_material_interface_layers = 3
++support_material_interface_extruder = 1
++support_material_interface_layers = 0
+ support_material_interface_pattern = concentric
+ support_material_interface_spacing = 0
+-support_material_interface_speed = 30
++support_material_interface_speed = 100%
+ support_material_pattern = rectilinear
+-support_material_spacing = 1
++support_material_spacing = 0.5
+ support_material_speed = 35
+ support_material_style = snug
+ support_material_synchronize_layers = 1
+-support_material_threshold = 50
++support_material_threshold = 0
+ support_material_with_sheath = 1
+-support_material_xy_spacing = 0.1
++support_material_xy_spacing = 0
+ support_tree_angle = 40
+ support_tree_angle_slow = 25
+ support_tree_branch_diameter = 2
+@@ -318,7 +303,7 @@
+ top_one_perimeter_type = none
+ top_solid_infill_acceleration = 0
+ top_solid_infill_speed = 22.5
+-top_solid_layers = 3
++top_solid_layers = 0
+ top_solid_min_thickness = 0
+ travel_acceleration = 0
+ travel_lift_before_obstacle = 0,0
+@@ -336,8 +321,6 @@
+ wall_transition_filter_deviation = 25%
+ wall_transition_length = 0.4
+ wipe = 1,1
+-wipe_into_infill = 0
+-wipe_into_objects = 0
+ wipe_tower = 0
+ wipe_tower_acceleration = 0
+ wipe_tower_bridging = 10
+@@ -351,7 +334,5 @@
+ wipe_tower_width = 20
+ wipe_tower_x = 3.8
+ wipe_tower_y = 8.8
+-wiping_volumes_matrix = 0,140,140,0
+-wiping_volumes_use_custom_matrix = 0
+ xy_size_compensation = 0
+ z_offset = 0
