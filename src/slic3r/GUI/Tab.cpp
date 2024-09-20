@@ -1744,6 +1744,7 @@ void TabPrint::build()
 
 
         optgroup = page->new_optgroup(L("Output file"));
+        optgroup->append_single_option_line("gcode_deterministic");
         optgroup->append_single_option_line("gcode_comments");
         optgroup->append_single_option_line("gcode_label_objects");
         option = optgroup->get_option("output_filename_format");

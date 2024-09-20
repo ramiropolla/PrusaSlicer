@@ -130,6 +130,7 @@ bool Print::invalidate_state_by_config_options(const ConfigOptionResolver & /* n
         "first_layer_acceleration_over_raft",
         "first_layer_bed_temperature",
         "first_layer_speed_over_raft",
+        "gcode_deterministic",
         "gcode_comments",
         "gcode_label_objects",
         "nozzle_high_flow",
