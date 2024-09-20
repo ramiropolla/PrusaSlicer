@@ -956,6 +956,7 @@ static inline std::optional<std::string> find_M84(const std::string &gcode) {
 void GCodeGenerator::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGeneratorCallback thumbnail_cb)
 {
     const bool export_to_binary_gcode = print.full_print_config().option<ConfigOptionBool>("binary_gcode")->value;
+    const bool gcode_deterministic = print.full_print_config().option<ConfigOptionBool>("gcode_deterministic")->value;
 
     std::string prepared_by_info;
     if (const char* extras = boost::nowide::getenv("SLIC3R_PREPARED_BY_INFO"); extras) {
@@ -1066,7 +1067,7 @@ void GCodeGenerator::_do_export(Print& print, GCodeOutputStream &file, Thumbnail
 
     if (!export_to_binary_gcode) {
         // Write information on the generator.
-        file.write_format("; %s\n", Slic3r::header_slic3r_generated().c_str());
+        file.write_format("; %s\n", Slic3r::header_slic3r_generated(!gcode_deterministic).c_str());
         if (! prepared_by_info.empty())
             file.write_format("; prepared by %s\n", prepared_by_info.c_str());
         file.write_format("\n");
