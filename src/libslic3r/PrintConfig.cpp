@@ -1766,6 +1766,12 @@ void PrintConfigDef::init_fff_params()
     def->mode = comExpert;
     def->set_default_value(new ConfigOptionBool(false));
 
+    def = this->add("gcode_annotations", coBool);
+    def->label = ("Annotate G-code");
+    def->tooltip = ("If enabled, the generated G-code output will contain annotations (used for post-processing).");
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionBool(false));
+
     def = this->add("gcode_comments", coBool);
     def->label = L("Verbose G-code");
     def->tooltip = L("Enable this to get a commented G-code file, with each line explained by a descriptive text. "

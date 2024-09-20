@@ -17,6 +17,7 @@ TESTS += crenellation-a150dual-dualpeek-nosupport
 .PHONY: tests
 tests: $(TESTS)
 
+TESTFLAGS += --gcode-annotations
 TESTFLAGS += --gcode-deterministic
 
 $(TESTS): CONFIGS += --load config/printer_$(word 2, $(subst -, ,$@)).ini

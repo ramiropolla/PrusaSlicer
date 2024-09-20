@@ -5205,6 +5205,7 @@ M107; turn off fans
 ; fuzzy_skin_thickness = 0.3
 ; gap_fill_enabled = 0
 ; gap_fill_speed = 0
+; gcode_annotations = 1
 ; gcode_comments = 1
 ; gcode_deterministic = 1
 ; gcode_flavor = repetier
