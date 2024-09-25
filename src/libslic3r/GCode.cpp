@@ -2871,6 +2871,8 @@ LayerResult GCodeGenerator::process_layer(
 }
 
 static const auto comment_perimeter = "perimeter"sv;
+static const auto comment_ironing = "ironing"sv;
+static const auto comment_infill = "infill"sv;
 
 void GCodeGenerator::initialize_instance(
     const InstanceToPrint &print_instance,
@@ -2916,15 +2918,15 @@ std::string GCodeGenerator::extrude_slices(
     for (const SliceExtrusions &slice_extrusions : slices_extrusions) {
         for (const IslandExtrusions &island_extrusions : slice_extrusions.common_extrusions) {
             if (island_extrusions.infill_first) {
-                gcode += this->extrude_infill_ranges(island_extrusions.infill_ranges, "infill");
+                gcode += this->extrude_infill_ranges(island_extrusions.infill_ranges, false);
                 gcode += this->extrude_perimeters(*island_extrusions.region, island_extrusions.perimeters, print_instance);
             } else {
                 gcode += this->extrude_perimeters(*island_extrusions.region, island_extrusions.perimeters, print_instance);
-                gcode += this->extrude_infill_ranges(island_extrusions.infill_ranges, "infill");
+                gcode += this->extrude_infill_ranges(island_extrusions.infill_ranges, false);
             }
         }
 
-        gcode += this->extrude_infill_ranges(slice_extrusions.ironing_extrusions, "ironing");
+        gcode += this->extrude_infill_ranges(slice_extrusions.ironing_extrusions, true);
     }
 
     return gcode;
@@ -3139,8 +3141,10 @@ std::string GCodeGenerator::extrude_skirt(
 
 std::string GCodeGenerator::extrude_infill_ranges(
     const std::vector<InfillRange> &infill_ranges,
-    const std::string &comment
+    bool is_ironing
 ) {
+    const std::string_view &comment = is_ironing ? comment_ironing : comment_infill;
+
     std::string gcode{};
     for (const InfillRange &infill_range : infill_ranges) {
         if (!infill_range.items.empty()) {

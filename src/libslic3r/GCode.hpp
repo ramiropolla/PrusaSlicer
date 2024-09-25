@@ -310,7 +310,7 @@ private:
 
     std::string extrude_infill_ranges(
         const std::vector<InfillRange> &infill_ranges,
-        const std::string &commment
+        bool is_ironing
     );
 
     void initialize_instance(
