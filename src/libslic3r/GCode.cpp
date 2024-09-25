@@ -3163,14 +3163,28 @@ std::string GCodeGenerator::extrude_perimeters(
     const std::vector<GCode::ExtrusionOrder::Perimeter> &perimeters,
     const InstanceToPrint &print_instance
 ) {
+    size_t nb_perimeters = perimeters.size();
+    size_t cur_perimeter = 0;
+
     if (!perimeters.empty()) {
         m_config.apply(region.config());
     }
 
     std::string gcode{};
 
+    if (nb_perimeters > 0 && m_config.gcode_annotations) {
+        gcode += "; [ START PERIMETERS COUNT " + std::to_string(nb_perimeters) + " ]\n";
+    }
     for (const GCode::ExtrusionOrder::Perimeter &perimeter : perimeters) {
         double speed{-1};
+        std::string marker_id;
+
+        if (m_config.gcode_annotations) {
+            bool is_external = perimeter.extrusion_entity->role().is_external();
+            marker_id = "PERIMETER " + std::to_string(cur_perimeter) + " EXTERNAL " + std::to_string(is_external);
+            gcode += "; [ START " + marker_id + " ]\n";
+        }
+
         // Apply the small perimeter speed.
         if (perimeter.extrusion_entity->length() <= SMALL_PERIMETER_LENGTH)
             speed = m_config.small_perimeter_speed.get_abs_value(m_config.perimeter_speed);
@@ -3200,7 +3214,16 @@ std::string GCodeGenerator::extrude_perimeters(
                 this->last_position = *pt;
             }
         }
+
+        if (m_config.gcode_annotations) {
+            gcode += "; [ END " + marker_id + " ]\n";
+        }
+        cur_perimeter++;
     }
+    if (nb_perimeters > 0 && m_config.gcode_annotations) {
+        gcode += "; [ END PERIMETERS " + std::to_string(nb_perimeters) + " ]\n";
+    }
+
     return gcode;
 };
 

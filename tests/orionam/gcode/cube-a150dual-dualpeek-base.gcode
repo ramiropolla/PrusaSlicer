@@ -483,6 +483,8 @@ M104 T2 S210; Set chamber temperature
 M104 T1 S300; Set layer heater temperature
 ; FINISH FILAMENT START G-CODE
 G1 X-2.577 Y6.203 ; move to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ; printing object cube.stl id:0 copy 0
 ;TYPE:External perimeter
@@ -492,6 +494,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F1200
@@ -499,6 +503,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -571,6 +577,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z1.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -579,6 +587,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -586,6 +596,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -658,6 +670,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z1.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -666,6 +680,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -673,6 +689,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -745,6 +763,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z1.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -753,6 +773,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -760,6 +782,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -832,6 +856,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z1.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -840,6 +866,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -847,6 +875,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -919,6 +949,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z1.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -927,6 +959,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -934,6 +968,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1006,6 +1042,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z2.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1014,6 +1052,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1021,6 +1061,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1093,6 +1135,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z2.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1101,6 +1145,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1108,6 +1154,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1180,6 +1228,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z2.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1188,6 +1238,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1195,6 +1247,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1267,6 +1321,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z2.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1275,6 +1331,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1282,6 +1340,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1354,6 +1414,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z2.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1362,6 +1424,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1369,6 +1433,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1441,6 +1507,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z3.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1449,6 +1517,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1456,6 +1526,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1528,6 +1600,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z3.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1536,6 +1610,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1543,6 +1619,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1615,6 +1693,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z3.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1623,6 +1703,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1630,6 +1712,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1702,6 +1786,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z3.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1710,6 +1796,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1717,6 +1805,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1789,6 +1879,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z3.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1797,6 +1889,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1804,6 +1898,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1876,6 +1972,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z4.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1884,6 +1982,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1891,6 +1991,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -1963,6 +2065,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z4.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -1971,6 +2075,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -1978,6 +2084,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2050,6 +2158,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z4.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2058,6 +2168,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2065,6 +2177,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2137,6 +2251,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z4.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2145,6 +2261,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2152,6 +2270,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2224,6 +2344,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z4.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2232,6 +2354,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2239,6 +2363,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2311,6 +2437,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z5.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2319,6 +2447,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2326,6 +2456,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2398,6 +2530,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z5.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2406,6 +2540,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2413,6 +2549,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2485,6 +2623,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z5.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2493,6 +2633,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2500,6 +2642,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2572,6 +2716,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z5.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2580,6 +2726,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2587,6 +2735,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2659,6 +2809,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z5.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2667,6 +2819,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2674,6 +2828,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2746,6 +2902,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z6.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2754,6 +2912,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2761,6 +2921,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2833,6 +2995,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z6.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2841,6 +3005,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2848,6 +3014,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -2920,6 +3088,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z6.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -2928,6 +3098,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -2935,6 +3107,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3007,6 +3181,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z6.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3015,6 +3191,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3022,6 +3200,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3094,6 +3274,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z6.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3102,6 +3284,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3109,6 +3293,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3181,6 +3367,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z7.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3189,6 +3377,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3196,6 +3386,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3268,6 +3460,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z7.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3276,6 +3470,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3283,6 +3479,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3355,6 +3553,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z7.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3363,6 +3563,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3370,6 +3572,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3442,6 +3646,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z7.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3450,6 +3656,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3457,6 +3665,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3529,6 +3739,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z7.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3537,6 +3749,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3544,6 +3758,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3616,6 +3832,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z8.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3624,6 +3842,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3631,6 +3851,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3703,6 +3925,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z8.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3711,6 +3935,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3718,6 +3944,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3790,6 +4018,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z8.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3798,6 +4028,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3805,6 +4037,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3877,6 +4111,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z8.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3885,6 +4121,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3892,6 +4130,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -3964,6 +4204,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z8.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -3972,6 +4214,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -3979,6 +4223,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4051,6 +4297,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z9.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4059,6 +4307,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4066,6 +4316,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4138,6 +4390,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z9.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4146,6 +4400,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4153,6 +4409,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4225,6 +4483,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z9.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4233,6 +4493,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4240,6 +4502,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4312,6 +4576,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z9.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4320,6 +4586,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4327,6 +4595,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4399,6 +4669,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z9.875 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4407,6 +4679,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4414,6 +4688,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4486,6 +4762,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z10.075 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4494,6 +4772,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4501,6 +4781,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4573,6 +4855,8 @@ G1 X-.266 Y-.111 E-.09681 ; wipe and retract
 G1 E-4.63428 F6000 ; retract
 G1 Z10.275 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4581,6 +4865,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4588,6 +4874,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-4.288 Y-2.466 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
@@ -4760,6 +5048,8 @@ G1 X4.756 Y1.874 E-.21311 ; wipe and retract
 G1 E-4.43739 F6000 ; retract
 G1 Z10.475 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4768,6 +5058,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4775,6 +5067,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 X-2.466 Y4.288 F30000 ; move to first infill point
 ;TYPE:Solid infill
 ;WIDTH:0.340089
@@ -4945,6 +5239,8 @@ G1 X1.874 Y-4.756 E-.21311 ; wipe and retract
 G1 E-4.43739 F6000 ; retract
 G1 Z10.675 F30000 ; simple layer change
 G1 X-2.577 Y6.203 ; travel to first layer point
+; [ START PERIMETERS COUNT 2 ]
+; [ START PERIMETER 0 EXTERNAL 1 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:External perimeter
 ;WIDTH:0.499999
@@ -4953,6 +5249,8 @@ G1 X-6.203 Y-2.577 E.36103 ; perimeter
 G1 X2.577 Y-6.203 E.36103 ; perimeter
 G1 X6.203 Y2.577 E.36103 ; perimeter
 G1 X-2.494 Y6.169 E.35762 ; perimeter
+; [ END PERIMETER 0 EXTERNAL 1 ]
+; [ START PERIMETER 1 EXTERNAL 0 ]
 G1 X-2.329 Y5.607 F30000 ; move to first perimeter point
 ;TYPE:Perimeter
 G1 F2100
@@ -4960,6 +5258,8 @@ G1 X-5.607 Y-2.329 E.32634 ; perimeter
 G1 X2.329 Y-5.607 E.32634 ; perimeter
 G1 X5.607 Y2.329 E.32634 ; perimeter
 G1 X-2.246 Y5.572 E.32291 ; perimeter
+; [ END PERIMETER 1 EXTERNAL 0 ]
+; [ END PERIMETERS 2 ]
 G1 E-20 F6000 ; retract
 G1 X-5.01 Y-2.081 F30000 ; move to first infill point
 G1 E20 F6000 ;  ; unretract
