@@ -3145,16 +3145,50 @@ std::string GCodeGenerator::extrude_infill_ranges(
     bool is_ironing
 ) {
     const std::string_view &comment = is_ironing ? comment_ironing : comment_infill;
+    size_t nb_infill_ranges = infill_ranges.size();
+    size_t cur_infill_range = 0;
 
     std::string gcode{};
+
+    if (nb_infill_ranges > 0 && m_config.gcode_annotations) {
+        gcode += "; [ START INFILL_RANGES COUNT " + std::to_string(nb_infill_ranges) + " ]\n";
+    }
     for (const InfillRange &infill_range : infill_ranges) {
+        size_t nb_infill_paths = infill_range.items.size();
+        size_t cur_infill_path = 0;
+
+        if (nb_infill_paths > 0 && m_config.gcode_annotations) {
+            gcode += "; [ START INFILL_RANGE " + std::to_string(cur_infill_range) + " COUNT " + std::to_string(nb_infill_paths) + " ]\n";
+        }
+
         if (!infill_range.items.empty()) {
             this->m_config.apply(infill_range.region->config());
             for (const GCode::SmoothPath &path : infill_range.items) {
+                std::string marker_id;
+                if (m_config.gcode_annotations) {
+                    ExtrusionRole role = path[0].path_attributes.role;
+                    bool is_external_infill = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::External);
+                    bool is_solid_infill    = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Solid);
+                    marker_id = "INFILL_PATH " + std::to_string(cur_infill_path) + " EXTERNAL " + std::to_string(is_external_infill) + " SOLID " + std::to_string(is_solid_infill);
+                    gcode += "; [ START " + marker_id + " ]\n";
+                }
                 gcode += this->extrude_smooth_path(path, false, comment, -1.0);
+                if (m_config.gcode_annotations) {
+                    gcode += "; [ END " + marker_id + " ]\n";
+                }
+                cur_infill_path++;
             }
         }
+
+        if (nb_infill_paths > 0 && m_config.gcode_annotations) {
+            gcode += "; [ END INFILL_RANGE " + std::to_string(cur_infill_range) + " COUNT " + std::to_string(nb_infill_paths) + " ]\n";
+        }
+        cur_infill_range++;
     }
+    if (nb_infill_ranges > 0 && m_config.gcode_annotations) {
+        gcode += "; [ END INFILL_RANGES COUNT " + std::to_string(nb_infill_ranges) + " ]\n";
+    }
+
     return gcode;
 }
 
