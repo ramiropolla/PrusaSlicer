@@ -136,6 +136,8 @@ G1 X-40.536 Y-17.147 E.12379 ; skirt
 G1 X-38.71 Y-18.412 E.12069 ; skirt
 G1 X-36.139 Y-18.968 E.14292 ; skirt
 G1 X-.27 Y-18.968 E1.94887 ; skirt
+; [ START SUPPORT_RANGE COUNT 2 ]
+; [ START SUPPORT_PATH 0 INTERFACE 0 ]
 G1 E-15 F6000 ; retract
 ;WIPE_START
 G1 F24000
@@ -155,6 +157,8 @@ G1 X-37.75 Y-11.139 E1.21043 ; support material
 G1 X-36.139 Y-12.75 E.12379 ; support material
 G1 X36.139 Y-12.75 E3.92707 ; support material
 G1 X37.704 Y-11.185 E.12025 ; support material
+; [ END SUPPORT_PATH 0 INTERFACE 0 ]
+; [ START SUPPORT_PATH 1 INTERFACE 0 ]
 G1 X36.511 Y-12.101 F30000 ; move to first support material point
 G1 F900
 G1 X-36.234 Y-12.101 E3.95244 ; support material
@@ -260,6 +264,8 @@ G1 X-36.718 Y11.617 E.03723 ; support material
 G1 X36.718 Y11.617 E3.98999 ; support material
 G1 X36.234 Y12.101 E.03719 ; support material
 G1 X-36.511 Y12.101 E3.95244 ; support material
+; [ END SUPPORT_PATH 1 INTERFACE 0 ]
+; [ END SUPPORT_RANGE COUNT 2 ]
 ;LAYER_CHANGE
 ;Z:0.675
 ;HEIGHT:0.375
@@ -281,6 +287,8 @@ M104 T1 S300; Set layer heater temperature
 G1 E-20 F6000 ; retract
 G1 Z.675 F30000 ; lift
 G1 X-34.771 Y-9.771 ; move to first layer point
+; [ START SUPPORT_RANGE COUNT 21 ]
+; [ START SUPPORT_PATH 0 INTERFACE 1 ]
 G1 E20 F6000 ;  ; unretract
 ; printing object crenellation.stl id:0 copy 0
 ;TYPE:Support material interface
@@ -289,126 +297,168 @@ G1 X-34.771 Y9.771 E15.65768 ; support material interface
 G1 X34.771 Y9.771 E55.7193 ; support material interface
 G1 X34.771 Y-9.771 E15.65768 ; support material interface
 G1 X-34.771 Y-9.771 E55.7193 ; support material interface
+; [ END SUPPORT_PATH 0 INTERFACE 1 ]
+; [ START SUPPORT_PATH 1 INTERFACE 1 ]
 G1 X-34.314 Y-9.314 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-34.314 Y9.314 E14.92536 ; support material interface
 G1 X34.314 Y9.314 E54.98698 ; support material interface
 G1 X34.314 Y-9.314 E14.92536 ; support material interface
 G1 X-34.314 Y-9.314 E54.98698 ; support material interface
+; [ END SUPPORT_PATH 1 INTERFACE 1 ]
+; [ START SUPPORT_PATH 2 INTERFACE 1 ]
 G1 X-33.857 Y-8.857 F30000 ; move to first support material interface point
 G1 F1800
 G1 X33.857 Y-8.857 E54.25465 ; support material interface
 G1 X33.857 Y8.857 E14.19303 ; support material interface
 G1 X-33.857 Y8.857 E54.25465 ; support material interface
 G1 X-33.857 Y-8.857 E14.19303 ; support material interface
+; [ END SUPPORT_PATH 2 INTERFACE 1 ]
+; [ START SUPPORT_PATH 3 INTERFACE 1 ]
 G1 X-33.4 Y-8.4 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-33.4 Y8.4 E13.4607 ; support material interface
 G1 X33.4 Y8.4 E53.52233 ; support material interface
 G1 X33.4 Y-8.4 E13.4607 ; support material interface
 G1 X-33.4 Y-8.4 E53.52233 ; support material interface
+; [ END SUPPORT_PATH 3 INTERFACE 1 ]
+; [ START SUPPORT_PATH 4 INTERFACE 1 ]
 G1 X-32.943 Y-7.943 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-32.943 Y7.943 E12.72838 ; support material interface
 G1 X32.943 Y7.943 E52.79 ; support material interface
 G1 X32.943 Y-7.943 E12.72838 ; support material interface
 G1 X-32.943 Y-7.943 E52.79 ; support material interface
+; [ END SUPPORT_PATH 4 INTERFACE 1 ]
+; [ START SUPPORT_PATH 5 INTERFACE 1 ]
 G1 X-32.486 Y-7.486 F30000 ; move to first support material interface point
 G1 F1800
 G1 X32.486 Y-7.486 E52.05767 ; support material interface
 G1 X32.486 Y7.486 E11.99605 ; support material interface
 G1 X-32.486 Y7.486 E52.05767 ; support material interface
 G1 X-32.486 Y-7.486 E11.99605 ; support material interface
+; [ END SUPPORT_PATH 5 INTERFACE 1 ]
+; [ START SUPPORT_PATH 6 INTERFACE 1 ]
 G1 X-32.029 Y-7.029 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-32.029 Y7.029 E11.26373 ; support material interface
 G1 X32.029 Y7.029 E51.32535 ; support material interface
 G1 X32.029 Y-7.029 E11.26373 ; support material interface
 G1 X-32.029 Y-7.029 E51.32535 ; support material interface
+; [ END SUPPORT_PATH 6 INTERFACE 1 ]
+; [ START SUPPORT_PATH 7 INTERFACE 1 ]
 G1 X-31.572 Y-6.572 F30000 ; move to first support material interface point
 G1 F1800
 G1 X31.572 Y-6.572 E50.59302 ; support material interface
 G1 X31.572 Y6.572 E10.5314 ; support material interface
 G1 X-31.572 Y6.572 E50.59302 ; support material interface
 G1 X-31.572 Y-6.572 E10.5314 ; support material interface
+; [ END SUPPORT_PATH 7 INTERFACE 1 ]
+; [ START SUPPORT_PATH 8 INTERFACE 1 ]
 G1 X-31.115 Y-6.115 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-31.115 Y6.115 E9.79907 ; support material interface
 G1 X31.115 Y6.115 E49.86069 ; support material interface
 G1 X31.115 Y-6.115 E9.79907 ; support material interface
 G1 X-31.115 Y-6.115 E49.86069 ; support material interface
+; [ END SUPPORT_PATH 8 INTERFACE 1 ]
+; [ START SUPPORT_PATH 9 INTERFACE 1 ]
 G1 X-30.658 Y-5.658 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-30.658 Y5.658 E9.06675 ; support material interface
 G1 X30.658 Y5.658 E49.12837 ; support material interface
 G1 X30.658 Y-5.658 E9.06675 ; support material interface
 G1 X-30.658 Y-5.658 E49.12837 ; support material interface
+; [ END SUPPORT_PATH 9 INTERFACE 1 ]
+; [ START SUPPORT_PATH 10 INTERFACE 1 ]
 G1 X-30.201 Y-5.201 F30000 ; move to first support material interface point
 G1 F1800
 G1 X30.201 Y-5.201 E48.39604 ; support material interface
 G1 X30.201 Y5.201 E8.33442 ; support material interface
 G1 X-30.201 Y5.201 E48.39604 ; support material interface
 G1 X-30.201 Y-5.201 E8.33442 ; support material interface
+; [ END SUPPORT_PATH 10 INTERFACE 1 ]
+; [ START SUPPORT_PATH 11 INTERFACE 1 ]
 G1 X-29.744 Y-4.744 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-29.744 Y4.744 E7.60209 ; support material interface
 G1 X29.744 Y4.744 E47.66371 ; support material interface
 G1 X29.744 Y-4.744 E7.60209 ; support material interface
 G1 X-29.744 Y-4.744 E47.66371 ; support material interface
+; [ END SUPPORT_PATH 11 INTERFACE 1 ]
+; [ START SUPPORT_PATH 12 INTERFACE 1 ]
 G1 X-29.287 Y-4.287 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-29.287 Y4.287 E6.86977 ; support material interface
 G1 X29.287 Y4.287 E46.93139 ; support material interface
 G1 X29.287 Y-4.287 E6.86977 ; support material interface
 G1 X-29.287 Y-4.287 E46.93139 ; support material interface
+; [ END SUPPORT_PATH 12 INTERFACE 1 ]
+; [ START SUPPORT_PATH 13 INTERFACE 1 ]
 G1 X-28.829 Y-3.829 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-28.829 Y3.829 E6.13584 ; support material interface
 G1 X28.829 Y3.829 E46.19746 ; support material interface
 G1 X28.829 Y-3.829 E6.13584 ; support material interface
 G1 X-28.829 Y-3.829 E46.19746 ; support material interface
+; [ END SUPPORT_PATH 13 INTERFACE 1 ]
+; [ START SUPPORT_PATH 14 INTERFACE 1 ]
 G1 X-28.372 Y-3.372 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-28.372 Y3.372 E5.40351 ; support material interface
 G1 X28.372 Y3.372 E45.46513 ; support material interface
 G1 X28.372 Y-3.372 E5.40351 ; support material interface
 G1 X-28.372 Y-3.372 E45.46513 ; support material interface
+; [ END SUPPORT_PATH 14 INTERFACE 1 ]
+; [ START SUPPORT_PATH 15 INTERFACE 1 ]
 G1 X-27.915 Y-2.915 F30000 ; move to first support material interface point
 G1 F1800
 G1 X27.915 Y-2.915 E44.73281 ; support material interface
 G1 X27.915 Y2.915 E4.67118 ; support material interface
 G1 X-27.915 Y2.915 E44.73281 ; support material interface
 G1 X-27.915 Y-2.915 E4.67118 ; support material interface
+; [ END SUPPORT_PATH 15 INTERFACE 1 ]
+; [ START SUPPORT_PATH 16 INTERFACE 1 ]
 G1 X-27.458 Y-2.458 F30000 ; move to first support material interface point
 G1 F1800
 G1 X27.458 Y-2.458 E44.00048 ; support material interface
 G1 X27.458 Y2.458 E3.93886 ; support material interface
 G1 X-27.458 Y2.458 E44.00048 ; support material interface
 G1 X-27.458 Y-2.458 E3.93886 ; support material interface
+; [ END SUPPORT_PATH 16 INTERFACE 1 ]
+; [ START SUPPORT_PATH 17 INTERFACE 1 ]
 G1 X-27.001 Y-2.001 F30000 ; move to first support material interface point
 G1 F1800
 G1 X27.001 Y-2.001 E43.26815 ; support material interface
 G1 X27.001 Y2.001 E3.20653 ; support material interface
 G1 X-27.001 Y2.001 E43.26815 ; support material interface
 G1 X-27.001 Y-2.001 E3.20653 ; support material interface
+; [ END SUPPORT_PATH 17 INTERFACE 1 ]
+; [ START SUPPORT_PATH 18 INTERFACE 1 ]
 G1 X-26.544 Y-1.544 F30000 ; move to first support material interface point
 G1 F1800
 G1 X26.544 Y-1.544 E42.53583 ; support material interface
 G1 X26.544 Y1.544 E2.47421 ; support material interface
 G1 X-26.544 Y1.544 E42.53583 ; support material interface
 G1 X-26.544 Y-1.544 E2.47421 ; support material interface
+; [ END SUPPORT_PATH 18 INTERFACE 1 ]
+; [ START SUPPORT_PATH 19 INTERFACE 1 ]
 G1 X-26.087 Y-1.087 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-26.087 Y1.087 E1.74188 ; support material interface
 G1 X26.087 Y1.087 E41.8035 ; support material interface
 G1 X26.087 Y-1.087 E1.74188 ; support material interface
 G1 X-26.087 Y-1.087 E41.8035 ; support material interface
+; [ END SUPPORT_PATH 19 INTERFACE 1 ]
+; [ START SUPPORT_PATH 20 INTERFACE 1 ]
 G1 X-25.63 Y-.63 F30000 ; move to first support material interface point
 G1 F1800
 G1 X-25.63 Y.63 E1.00955 ; support material interface
 G1 X25.63 Y.63 E41.07117 ; support material interface
 G1 X25.63 Y-.63 E1.00955 ; support material interface
 G1 X-25.63 Y-.63 E41.07117 ; support material interface
+; [ END SUPPORT_PATH 20 INTERFACE 1 ]
+; [ END SUPPORT_RANGE COUNT 21 ]
 ;LAYER_CHANGE
 ;Z:0.875
 ;HEIGHT:0.2

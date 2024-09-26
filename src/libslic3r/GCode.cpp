@@ -3267,15 +3267,34 @@ std::string GCodeGenerator::extrude_support(const std::vector<GCode::ExtrusionOr
     static constexpr const auto support_interface_label  = "support material interface"sv;
 
     std::string gcode;
+    size_t nb_support_paths = support_extrusions.size();
+    size_t cur_support_path = 0;
+
+    if (nb_support_paths > 0 && m_config.gcode_annotations) {
+        gcode += "; [ START SUPPORT_RANGE COUNT " + std::to_string(nb_support_paths) + " ]\n";
+    }
     if (! support_extrusions.empty()) {
         const double  support_speed            = m_config.support_material_speed.value;
         const double  support_interface_speed  = m_config.support_material_interface_speed.get_abs_value(support_speed);
         for (const GCode::ExtrusionOrder::SupportPath &path : support_extrusions) {
             const auto   label = path.is_interface ?  support_interface_label : support_label;
             const double speed = path.is_interface ? support_interface_speed : support_speed;
+            std::string marker_id;
+            if (m_config.gcode_annotations) {
+                marker_id = "SUPPORT_PATH " + std::to_string(cur_support_path) + " INTERFACE " + std::to_string(path.is_interface);
+                gcode += "; [ START " + marker_id + " ]\n";
+            }
             gcode += this->extrude_smooth_path(path.path, false, label, speed);
+            if (m_config.gcode_annotations) {
+                gcode += "; [ END " + marker_id + " ]\n";
+            }
+            cur_support_path++;
         }
     }
+    if (nb_support_paths > 0 && m_config.gcode_annotations) {
+        gcode += "; [ END SUPPORT_RANGE COUNT " + std::to_string(nb_support_paths) + " ]\n";
+    }
+
     return gcode;
 }
 
