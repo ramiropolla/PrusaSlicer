@@ -13,6 +13,9 @@ all: tests
 TESTS += cube-a150dual-dualpeek-base
 TESTS += benchy-a150dual-dualpeek-base
 TESTS += crenellation-a150dual-dualpeek-nosupport
+TESTS += cube-a150dual-peekcff-cff
+TESTS += benchy-a150dual-peekcff-cff
+TESTS += crenellation-a150dual-peekcff-cff-nosupport
 
 .PHONY: tests
 tests: $(TESTS)
