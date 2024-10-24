@@ -64,6 +64,11 @@ struct ExtrusionLine
     bool is_closed;
 
     /*!
+     * Whether this is a CFF path
+     */
+    bool is_cff;
+
+    /*!
      * Gets the number of vertices in this polygon.
      * \return The number of vertices in this polygon.
      */
@@ -83,8 +88,8 @@ struct ExtrusionLine
 
     ExtrusionLine(size_t inset_idx, bool is_odd);
     ExtrusionLine(size_t inset_idx, bool is_odd, bool is_closed);
-    ExtrusionLine() : inset_idx(-1), is_odd(true), is_closed(false) {}
-    ExtrusionLine(const ExtrusionLine &other) : inset_idx(other.inset_idx), is_odd(other.is_odd), is_closed(other.is_closed), junctions(other.junctions) {}
+    ExtrusionLine() : inset_idx(-1), is_odd(true), is_closed(false), is_cff(false) {}
+    ExtrusionLine(const ExtrusionLine &other) : inset_idx(other.inset_idx), is_odd(other.is_odd), is_closed(other.is_closed), is_cff(other.is_cff), junctions(other.junctions) {}
 
     ExtrusionLine &operator=(ExtrusionLine &&other)
     {
@@ -92,6 +97,7 @@ struct ExtrusionLine
         inset_idx = other.inset_idx;
         is_odd    = other.is_odd;
         is_closed = other.is_closed;
+        is_cff    = other.is_cff;
         return *this;
     }
 
@@ -101,6 +107,7 @@ struct ExtrusionLine
         inset_idx = other.inset_idx;
         is_odd    = other.is_odd;
         is_closed = other.is_closed;
+        is_cff    = other.is_cff;
         return *this;
     }
 

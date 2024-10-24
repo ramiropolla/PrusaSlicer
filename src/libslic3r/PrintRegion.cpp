@@ -24,6 +24,8 @@ unsigned int PrintRegion::extruder(FlowRole role) const
     size_t extruder = 0;
     if (role == frPerimeter || role == frExternalPerimeter)
         extruder = m_config.perimeter_extruder;
+    else if (role == frCFFPerimeter)
+        extruder = m_config.cff_extruder;
     else if (role == frInfill)
         extruder = m_config.infill_extruder;
     else if (role == frSolidInfill || role == frTopSolidInfill)
@@ -45,6 +47,8 @@ Flow PrintRegion::flow(const PrintObject &object, FlowRole role, double layer_he
         config_width = m_config.external_perimeter_extrusion_width;
     } else if (role == frPerimeter) {
         config_width = m_config.perimeter_extrusion_width;
+    } else if (role == frCFFPerimeter) {
+        config_width = m_config.cff_perimeter_extrusion_width;
     } else if (role == frInfill) {
         config_width = m_config.infill_extrusion_width;
     } else if (role == frSolidInfill) {
@@ -67,6 +71,7 @@ Flow PrintRegion::flow(const PrintObject &object, FlowRole role, double layer_he
 coordf_t PrintRegion::nozzle_dmr_avg(const PrintConfig &print_config) const
 {
     return (print_config.nozzle_diameter.get_at(m_config.perimeter_extruder.value    - 1) + 
+            print_config.nozzle_diameter.get_at(m_config.cff_extruder.value          - 1) + 
             print_config.nozzle_diameter.get_at(m_config.infill_extruder.value       - 1) + 
             print_config.nozzle_diameter.get_at(m_config.solid_infill_extruder.value - 1)) / 3.;
 }
@@ -86,6 +91,8 @@ void PrintRegion::collect_object_printing_extruders(const PrintConfig &print_con
     };
     if (region_config.perimeters.value > 0 || has_brim)
     	emplace_extruder(region_config.perimeter_extruder);
+    if (region_config.cff_perimeters.value > 0)
+    	emplace_extruder(region_config.cff_extruder);
     if (region_config.fill_density.value > 0)
     	emplace_extruder(region_config.infill_extruder);
     if (region_config.top_solid_layers.value > 0 || region_config.bottom_solid_layers.value > 0)
@@ -99,6 +106,7 @@ void PrintRegion::collect_object_printing_extruders(const Print &print, std::vec
 #ifndef NDEBUG
     auto num_extruders = int(print.config().nozzle_diameter.size());
     assert(this->config().perimeter_extruder    <= num_extruders);
+    assert(this->config().cff_extruder          <= num_extruders);
     assert(this->config().infill_extruder       <= num_extruders);
     assert(this->config().solid_infill_extruder <= num_extruders);
 #endif

@@ -419,7 +419,7 @@ static ClipperLib_Z::Paths clip_extrusion(const ClipperLib_Z::Path &subject, con
     return clipped_paths;
 }
 
-static ExtrusionEntityCollection traverse_extrusions(const PerimeterGenerator::Parameters &params, const Polygons &lower_slices_polygons_cache, Arachne::PerimeterOrder::PerimeterExtrusions &pg_extrusions)
+static ExtrusionEntityCollection traverse_extrusions(const PerimeterGenerator::Parameters &params, const Polygons &lower_slices_polygons_cache, Arachne::PerimeterOrder::PerimeterExtrusions &pg_extrusions, bool is_cff)
 {
     using namespace Slic3r::Feature::FuzzySkin;
 
@@ -429,8 +429,11 @@ static ExtrusionEntityCollection traverse_extrusions(const PerimeterGenerator::P
         if (extrusion.empty())
             continue;
 
+        if ((extrusion.is_cff == 1) != is_cff)
+            continue;
+
         const bool    is_external   = extrusion.inset_idx == 0;
-        ExtrusionRole role_normal   = is_external ? ExtrusionRole::ExternalPerimeter : ExtrusionRole::Perimeter;
+        ExtrusionRole role_normal   = is_external ? ExtrusionRole::ExternalPerimeter : ((extrusion.is_cff == 1) ? (ExtrusionRole::Perimeter | ExtrusionRoleModifier::CFF) : ExtrusionRole::Perimeter);
         ExtrusionRole role_overhang = role_normal | ExtrusionRoleModifier::Bridge;
 
         // Apply fuzzy skin if it is enabled for at least some part of the ExtrusionLine.
@@ -1010,6 +1013,8 @@ void PerimeterGenerator::process_arachne(
     coord_t ext_perimeter_width    = params.ext_perimeter_flow.scaled_width();
     coord_t ext_perimeter_spacing  = params.ext_perimeter_flow.scaled_spacing();
     coord_t ext_perimeter_spacing2 = scaled<coord_t>(0.5f * (params.ext_perimeter_flow.spacing() + params.perimeter_flow.spacing()));
+    // cff perimeters
+    coord_t cff_perimeter_spacing  = params.cff_perimeter_flow.scaled_spacing();
     // solid infill
     coord_t solid_infill_spacing  = params.solid_infill_flow.scaled_spacing();
 
@@ -1041,6 +1046,65 @@ void PerimeterGenerator::process_arachne(
     Arachne::WallToolPaths wall_tool_paths(last_p, ext_perimeter_spacing, perimeter_spacing, coord_t(loop_number + 1), 0, params.layer_height, params.object_config, params.print_config);
     Arachne::Perimeters    perimeters     = wall_tool_paths.getToolPaths();
     ExPolygons             infill_contour = union_ex(wall_tool_paths.getInnerContour());
+
+    do {
+        // TODO check the parameters passed to WallToolPaths.
+        // params.object_config [src/libslic3r/PrintConfig.hpp::PrintObjectConfig]
+        //   min_bead_width                     ConfigOptionFloatOrPercent(nozzle)
+        //   min_feature_size                   ConfigOptionFloatOrPercent(nozzle)
+        //   wall_distribution_count            ConfigOptionInt
+        //   wall_transition_angle              ConfigOptionFloat
+        //   wall_transition_filter_deviation   ConfigOptionFloatOrPercent(nozzle)
+        //   wall_transition_length             ConfigOptionFloatOrPercent(nozzle)
+        // params.print_config [src/libslic3r/PrintConfig.hpp::PrintConfig]
+        //   nozzle_diameter
+        //
+        //   WallToolPaths::WallToolPaths()
+        //   this->min_nozzle_diameter = float(*std::min_element(print_config.nozzle_diameter.values.begin(), print_config.nozzle_diameter.values.end()));
+        //   the options based on percent(nozzle) use the smallest nozzle diameter.
+
+        if (params.config.cff_perimeters <= 0)
+            break;
+
+        /* Prevent CFF perimeters from touching air. */
+        if (upper_slices == nullptr)
+            break;
+        /* TODO check whether an offset is needed to properly prevent CFF from touching air. */
+        const ExPolygons unsupported = diff_ex(infill_contour, *upper_slices);
+        if (!unsupported.empty())
+            infill_contour = diff_ex(infill_contour, unsupported);
+
+        /* CFF perimeters */
+        Polygons cur_p = to_polygons(infill_contour);
+        Arachne::WallToolPaths cff_wall_tool_paths(cur_p, cff_perimeter_spacing, cff_perimeter_spacing, params.config.cff_perimeters, 0, params.layer_height, params.object_config, params.print_config);
+        Arachne::Perimeters cff_perimeters = cff_wall_tool_paths.getToolPaths();
+        if (cff_perimeters.empty())
+            break;
+        for (Arachne::Perimeter &perimeter: cff_perimeters) {
+            for (Arachne::ExtrusionLine &line: perimeter) {
+                line.inset_idx += loop_number;
+                line.is_cff = true;
+            }
+        }
+        perimeters.insert(perimeters.end(), cff_perimeters.begin(), cff_perimeters.end());
+        infill_contour = union_ex(cff_wall_tool_paths.getInnerContour(), unsupported);
+
+        /* Innermost (non-CFF) perimeters */
+        if (params.config.innermost_perimeters <= 0)
+            break;
+        cur_p = to_polygons(infill_contour);
+        Arachne::WallToolPaths innermost_wall_tool_paths(cur_p, perimeter_spacing, perimeter_spacing, params.config.innermost_perimeters, 0, params.layer_height, params.object_config, params.print_config);
+        Arachne::Perimeters innermost_perimeters = innermost_wall_tool_paths.getToolPaths();
+        if (innermost_perimeters.empty())
+            break;
+        for (Arachne::Perimeter &perimeter: innermost_perimeters) {
+            for (Arachne::ExtrusionLine &line: perimeter) {
+                line.inset_idx += loop_number + params.config.cff_perimeters;
+            }
+        }
+        perimeters.insert(perimeters.end(), innermost_perimeters.begin(), innermost_perimeters.end());
+        infill_contour = union_ex(innermost_wall_tool_paths.getInnerContour());
+    } while (false);
 
     // Check if there are some remaining perimeters to generate (the number of perimeters
     // is greater than one together with enabled the single perimeter on top surface feature).
@@ -1123,7 +1187,9 @@ void PerimeterGenerator::process_arachne(
 
     Arachne::PerimeterOrder::PerimeterExtrusions ordered_extrusions = Arachne::PerimeterOrder::ordered_perimeter_extrusions(perimeters, params.config.external_perimeters_first);
 
-    if (ExtrusionEntityCollection extrusion_coll = traverse_extrusions(params, lower_slices_polygons_cache, ordered_extrusions); !extrusion_coll.empty())
+    if (ExtrusionEntityCollection extrusion_coll = traverse_extrusions(params, lower_slices_polygons_cache, ordered_extrusions, false); !extrusion_coll.empty())
+        out_loops.append(extrusion_coll);
+    if (ExtrusionEntityCollection extrusion_coll = traverse_extrusions(params, lower_slices_polygons_cache, ordered_extrusions, true); !extrusion_coll.empty())
         out_loops.append(extrusion_coll);
 
     const coord_t spacing = (perimeters.size() == 1) ? ext_perimeter_spacing2 : perimeter_spacing;

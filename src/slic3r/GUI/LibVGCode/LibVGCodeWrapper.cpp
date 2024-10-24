@@ -70,6 +70,7 @@ Slic3r::GCodeExtrusionRole convert(EGCodeExtrusionRole role)
     {
     case EGCodeExtrusionRole::None:                     { return Slic3r::GCodeExtrusionRole::None; }
     case EGCodeExtrusionRole::Perimeter:                { return Slic3r::GCodeExtrusionRole::Perimeter; }
+    case EGCodeExtrusionRole::CFFPerimeter:             { return Slic3r::GCodeExtrusionRole::CFFPerimeter; }
     case EGCodeExtrusionRole::ExternalPerimeter:        { return Slic3r::GCodeExtrusionRole::ExternalPerimeter; }
     case EGCodeExtrusionRole::OverhangPerimeter:        { return Slic3r::GCodeExtrusionRole::OverhangPerimeter; }
     case EGCodeExtrusionRole::InternalInfill:           { return Slic3r::GCodeExtrusionRole::InternalInfill; }
@@ -93,6 +94,7 @@ EGCodeExtrusionRole convert(Slic3r::GCodeExtrusionRole role)
     {
     case Slic3r::GCodeExtrusionRole::None:                     { return EGCodeExtrusionRole::None; }
     case Slic3r::GCodeExtrusionRole::Perimeter:                { return EGCodeExtrusionRole::Perimeter; }
+    case Slic3r::GCodeExtrusionRole::CFFPerimeter:             { return EGCodeExtrusionRole::CFFPerimeter; }
     case Slic3r::GCodeExtrusionRole::ExternalPerimeter:        { return EGCodeExtrusionRole::ExternalPerimeter; }
     case Slic3r::GCodeExtrusionRole::OverhangPerimeter:        { return EGCodeExtrusionRole::OverhangPerimeter; }
     case Slic3r::GCodeExtrusionRole::InternalInfill:           { return EGCodeExtrusionRole::InternalInfill; }
@@ -674,6 +676,7 @@ static void convert_object_to_vertices(const Slic3r::PrintObject& object, const 
                     continue;
                 const Slic3r::PrintRegionConfig& cfg = layerm->region().config();
                 if (has_perimeters) {
+                    // TODO cff perimeter
                     const size_t extruder_id = static_cast<size_t>(std::max(cfg.perimeter_extruder.value - 1, 0));
                     convert_to_vertices(layerm->perimeters(), layer_z, layer_id, extruder_id,
                         object_helper.color_id(layer_z, extruder_id), EGCodeExtrusionRole::ExternalPerimeter,

@@ -943,6 +943,17 @@ bool PrintObject::invalidate_state_by_config_options(
             || opt_key == "overhang_speed_2"
             || opt_key == "overhang_speed_3") {
             steps.emplace_back(posPerimeters);
+        } else if (
+               opt_key == "cff_extruder"
+            || opt_key == "cff_perimeters"
+            || opt_key == "innermost_perimeters"
+            || opt_key == "cff_perimeter_extrusion_width") {
+            steps.emplace_back(posPrepareInfill);
+            steps.emplace_back(posPerimeters);
+            steps.emplace_back(posInfill);
+        } else if (
+               opt_key == "cff_perimeter_speed") {
+            invalidated |= m_print->invalidate_step(psGCodeExport);
         } else {
             // for legacy, if we can't handle this option let's invalidate all steps
             this->invalidate_all_steps();
@@ -2635,7 +2646,7 @@ PrintObjectConfig PrintObject::object_config_from_model_object(const PrintObject
 }
 
 const std::string                                                    key_extruder { "extruder" };
-static constexpr const std::initializer_list<const std::string_view> keys_extruders { "infill_extruder"sv, "solid_infill_extruder"sv, "perimeter_extruder"sv };
+static constexpr const std::initializer_list<const std::string_view> keys_extruders { "infill_extruder"sv, "solid_infill_extruder"sv, "cff_extruder"sv, "perimeter_extruder"sv };
 
 static void apply_to_print_region_config(PrintRegionConfig &out, const DynamicPrintConfig &in)
 {
@@ -2646,6 +2657,7 @@ static void apply_to_print_region_config(PrintRegionConfig &out, const DynamicPr
             // Not a default extruder.
             out.infill_extruder      .value = extruder;
             out.solid_infill_extruder.value = extruder;
+            out.cff_extruder         .value = extruder;
             out.perimeter_extruder   .value = extruder;
         }
     // 2) Copy the rest of the values.
@@ -2684,6 +2696,7 @@ PrintRegionConfig region_config_from_model_volume(const PrintRegionConfig &defau
     clamp_exturder_to_default(config.infill_extruder,       num_extruders);
     clamp_exturder_to_default(config.perimeter_extruder,    num_extruders);
     clamp_exturder_to_default(config.solid_infill_extruder, num_extruders);
+    clamp_exturder_to_default(config.cff_extruder,          num_extruders);
     if (config.fill_density.value < 0.00011f)
         // Switch of infill for very low infill rates, also avoid division by zero in infill generator for these very low rates.
         // See GH issue #5910.
@@ -2722,6 +2735,7 @@ SlicingParameters PrintObject::slicing_parameters(const DynamicPrintConfig &full
 				object_extruders);
 			for (const std::pair<const t_layer_height_range, ModelConfig> &range_and_config : model_object.layer_config_ranges)
 				if (range_and_config.second.has("perimeter_extruder") ||
+					range_and_config.second.has("cff_extruder") ||
 					range_and_config.second.has("infill_extruder") ||
 					range_and_config.second.has("solid_infill_extruder"))
 					PrintRegion::collect_object_printing_extruders(

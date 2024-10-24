@@ -3105,6 +3105,64 @@ void PrintConfigDef::init_fff_params()
     def->shortcut.push_back("bottom_solid_min_thickness");
     def->min = 0;
 
+    /* CFF BEGIN */
+    def = this->add("cff_extruder", coInt);
+    def->label = L("CFF extruder");
+    def->category = L("CFF");
+    def->tooltip = L("The extruder to use when printing CFF.");
+    def->min = 1;
+    def->set_default_value(new ConfigOptionInt(1));
+
+    def = this->add("cff_perimeters", coInt);
+    def->label = L("CFF perimeters");
+    def->category = L("CFF");
+    def->tooltip = L("This option sets the number of CFF perimeters to generate for each layer.");
+    def->min = 0;
+    def->max = 10000;
+    def->set_default_value(new ConfigOptionInt(0));
+
+    def = this->add("innermost_perimeters", coInt);
+    def->label = L("Innermost perimeters");
+    def->category = L("CFF");
+    def->tooltip = L("This option sets the number of non-CFF followup perimeters to generate for each layer.");
+    def->min = 0;
+    def->max = 10000;
+    def->set_default_value(new ConfigOptionInt(1));
+
+    def = this->add("cff_perimeter_speed", coFloatOrPercent);
+    def->label = L("CFF perimeter speed");
+    def->category = L("CFF");
+    def->tooltip = L("Speed for CFF perimeters (contours, aka vertical shells). "
+                     "This can be expressed as a percentage (for example: 80%) over the default "
+                     "perimeter speed. Set to zero for auto.");
+    def->sidetext = L("mm/s or %");
+    def->ratio_over = "perimeter_speed";
+    def->min = 0;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloatOrPercent(60, false));
+
+    def = this->add("cff_perimeter_extrusion_width", coFloatOrPercent);
+    def->label = L("CFF perimeter extrusion width");
+    def->category = L("CFF");
+    def->tooltip = L("Set this to a non-zero value to set a manual extrusion width for CFF perimeters. "
+                   "You may want to use thinner extrudates to get more accurate surfaces. "
+                   "If left zero, default extrusion width will be used if set, otherwise 1.125 x nozzle diameter will be used. "
+                   "If expressed as percentage (for example 200%) it will be computed over layer height.");
+    def->sidetext = L("mm or %");
+    def->min = 0;
+    def->max_literal = 50;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloatOrPercent(0, false));
+
+    def = this->add("cff_perimeter_acceleration", coFloat);
+    def->label = L("CFF perimeter acceleration");
+    def->tooltip = L("This is the acceleration your printer will use for CFF perimeters. "
+                     "Set zero to disable acceleration control for perimeters.");
+    def->sidetext = L("mm/s²");
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionFloat(0));
+    /* CFF END */
+
     def = this->add("spiral_vase", coBool);
     def->label = L("Spiral vase");
     def->tooltip = L("This feature will raise Z gradually while printing a single-walled object "
@@ -5689,7 +5747,7 @@ std::string validate(const FullPrintConfig &cfg)
         double max_nozzle_diameter = 0.;
         for (double dmr : cfg.nozzle_diameter.values)
             max_nozzle_diameter = std::max(max_nozzle_diameter, dmr);
-        const char *widths[] = { "external_perimeter", "perimeter", "infill", "solid_infill", "top_infill", "support_material", "first_layer" };
+        const char *widths[] = { "external_perimeter", "perimeter", "infill", "solid_infill", "cff_perimeter", "top_infill", "support_material", "first_layer" };
         for (size_t i = 0; i < sizeof(widths) / sizeof(widths[i]); ++ i) {
             std::string key(widths[i]);
             key += "_extrusion_width";

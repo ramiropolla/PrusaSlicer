@@ -68,12 +68,19 @@ unsigned int LayerTools::solid_infill_extruder(const PrintRegion &region) const
 	return ((this->extruder_override == 0) ? region.config().solid_infill_extruder.value : this->extruder_override) - 1;
 }
 
+unsigned int LayerTools::cff_extruder(const PrintRegion &region) const
+{
+        assert(region.config().cff_extruder.value > 0);
+        return ((this->extruder_override == 0) ? region.config().cff_extruder.value : this->extruder_override) - 1;
+}
+
 // Returns a zero based extruder this eec should be printed with, according to PrintRegion config or extruder_override if overriden.
 unsigned int LayerTools::extruder(const ExtrusionEntityCollection &extrusions, const PrintRegion &region) const
 {
 	assert(region.config().perimeter_extruder.value > 0);
 	assert(region.config().infill_extruder.value > 0);
 	assert(region.config().solid_infill_extruder.value > 0);
+	assert(region.config().cff_extruder.value > 0);
 	// 1 based extruder ID.
 	unsigned int extruder;
 	if (this->extruder_override == 0) {
@@ -84,7 +91,11 @@ unsigned int LayerTools::extruder(const ExtrusionEntityCollection &extrusions, c
 				extruder = region.config().infill_extruder;
 			}
 		} else {
-			extruder = region.config().perimeter_extruder.value;
+			if (extrusions.role().is_cff_perimeter()) {
+				extruder = region.config().cff_extruder.value;
+			} else {
+				extruder = region.config().perimeter_extruder.value;
+			}
 		}
 	} else {
 		extruder = this->extruder_override;
@@ -309,6 +320,14 @@ void ToolOrdering::collect_extruders(
                		layer_tools.extruders.emplace_back(extruder_override == 0 ? region.config().perimeter_extruder.value : extruder_override);
 
                 layer_tools.has_object = true;
+
+                /* Check for cff perimeters. */
+                for (const ExtrusionEntity *ee : layerm->perimeters()) {
+                    if (dynamic_cast<const ExtrusionEntityCollection *>(ee)->role().is_cff_perimeter()) {
+                        layer_tools.extruders.emplace_back(region.config().cff_extruder.value);
+                        break;
+                    }
+                }
             }
 
             bool has_infill       = false;

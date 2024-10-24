@@ -105,6 +105,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
     double bridge_flow_ratio                = print_config.opt_float("bridge_flow_ratio");
     double perimeter_speed                  = print_config.opt_float("perimeter_speed");
     double external_perimeter_speed         = print_config.get_abs_value("external_perimeter_speed", perimeter_speed);
+    double cff_perimeter_speed              = print_config.get_abs_value("cff_perimeter_speed", perimeter_speed);
     // double gap_fill_speed                   = print_config.opt_bool("gap_fill_enabled") ? print_config.opt_float("gap_fill_speed") : 0.;
     double infill_speed                     = print_config.opt_float("infill_speed");
     double small_perimeter_speed            = print_config.get_abs_value("small_perimeter_speed", perimeter_speed);
@@ -121,6 +122,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
     const auto &infill_extrusion_width              = *print_config.option<ConfigOptionFloatOrPercent>("infill_extrusion_width");
     const auto &perimeter_extrusion_width           = *print_config.option<ConfigOptionFloatOrPercent>("perimeter_extrusion_width");
     const auto &solid_infill_extrusion_width        = *print_config.option<ConfigOptionFloatOrPercent>("solid_infill_extrusion_width");
+    const auto &cff_perimeter_extrusion_width       = *print_config.option<ConfigOptionFloatOrPercent>("cff_perimeter_extrusion_width");
     const auto &support_material_extrusion_width    = *print_config.option<ConfigOptionFloatOrPercent>("support_material_extrusion_width");
     const auto &top_infill_extrusion_width          = *print_config.option<ConfigOptionFloatOrPercent>("top_infill_extrusion_width");
     const auto &first_layer_speed                   = *print_config.option<ConfigOptionFloatOrPercent>("first_layer_speed");
@@ -135,6 +137,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
     bool solid_infill_extruder_active               = feature_extruder_active(print_config.opt_int("solid_infill_extruder"));
     bool support_material_extruder_active           = feature_extruder_active(print_config.opt_int("support_material_extruder"));
     bool support_material_interface_extruder_active = feature_extruder_active(print_config.opt_int("support_material_interface_extruder"));
+    bool cff_extruder_active                        = feature_extruder_active(print_config.opt_int("cff_extruder"));
 
     // Current filament values
     double filament_diameter                = filament_config.opt_float("filament_diameter", 0);
@@ -186,6 +189,9 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
             test_flow(frSupportMaterial, support_material_extrusion_width, support_material_speed, L("support"));
         if (support_material_interface_extruder_active)
             test_flow(frSupportMaterialInterface, support_material_extrusion_width, support_material_interface_speed, L("support interface"));
+        if (cff_extruder_active) {
+            test_flow(frCFFPerimeter, cff_perimeter_extrusion_width, cff_perimeter_speed, L("CFF perimeters"));
+        }
         //FIXME handle gap_fill_speed
         if (! out.empty())
             out += "\n";

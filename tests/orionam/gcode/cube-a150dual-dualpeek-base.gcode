@@ -4,6 +4,7 @@
 
 ; external perimeters extrusion width = 0.50mm
 ; perimeters extrusion width = 0.50mm
+; CFF perimeter extrusion width = 0.45mm
 ; infill extrusion width = 0.50mm
 ; solid infill extrusion width = 0.50mm
 ; top infill extrusion width = 0.50mm
@@ -6540,6 +6541,11 @@ M107; turn off fans
 ; brim_separation = 0
 ; brim_type = outer_only
 ; brim_width = 6
+; cff_extruder = 2
+; cff_perimeter_acceleration = 0
+; cff_perimeter_extrusion_width = 0.45
+; cff_perimeter_speed = 20
+; cff_perimeters = 0
 ; chamber_minimal_temperature = 210,210
 ; chamber_temperature = 210,210
 ; color_change_gcode = M600
@@ -6673,6 +6679,7 @@ M107; turn off fans
 ; infill_first = 0
 ; infill_overlap = 0
 ; infill_speed = 35
+; innermost_perimeters = 0
 ; interface_shells = 0
 ; interlocking_beam = 0
 ; interlocking_beam_layer_count = 2

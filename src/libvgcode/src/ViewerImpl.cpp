@@ -283,6 +283,7 @@ static void delete_buffers(unsigned int& id)
 static const std::array<Color, size_t(EGCodeExtrusionRole::COUNT)> DEFAULT_EXTRUSION_ROLES_COLORS = { {
     { 230, 179, 179 }, // None
     { 255, 230,  77 }, // Perimeter
+    { 192, 192, 192 }, // CFFPerimeter // TODO fix color
     { 255, 125,  56 }, // ExternalPerimeter
     {  31,  31, 255 }, // OverhangPerimeter
     { 176,  48,  41 }, // InternalInfill

@@ -774,6 +774,13 @@ PRINT_CONFIG_CLASS_DEFINE(
     ((ConfigOptionFloat,                    scarf_seam_length))
     ((ConfigOptionFloat,                    scarf_seam_max_segment_length))
     ((ConfigOptionBool,                     scarf_seam_on_inner_perimeters))
+
+    // CFF
+    ((ConfigOptionInt,                  cff_extruder))
+    ((ConfigOptionInt,                  cff_perimeters))
+    ((ConfigOptionInt,                  innermost_perimeters))
+    ((ConfigOptionFloatOrPercent,       cff_perimeter_speed))
+    ((ConfigOptionFloatOrPercent,       cff_perimeter_extrusion_width))
 )
 
 PRINT_CONFIG_CLASS_DEFINE(
@@ -1020,6 +1027,9 @@ PRINT_CONFIG_CLASS_DERIVED_DEFINE(
     ((ConfigOptionFloats,             wiping_volumes_matrix))
     ((ConfigOptionBool,               wiping_volumes_use_custom_matrix))
     ((ConfigOptionFloat,              z_offset))
+
+    // CFF
+    ((ConfigOptionFloat,              cff_perimeter_acceleration))
 )
 
 PRINT_CONFIG_CLASS_DERIVED_DEFINE0(

@@ -1088,6 +1088,7 @@ void GCodeGenerator::_do_export(Print& print, GCodeOutputStream &file, Thumbnail
             const PrintRegion &region = print.get_print_region(region_id);
             file.write_format("; external perimeters extrusion width = %.2fmm\n", region.flow(*first_object, frExternalPerimeter, layer_height).width());
             file.write_format("; perimeters extrusion width = %.2fmm\n",          region.flow(*first_object, frPerimeter,         layer_height).width());
+            file.write_format("; CFF perimeter extrusion width = %.2fmm\n",       region.flow(*first_object, frCFFPerimeter,      layer_height).width());
             file.write_format("; infill extrusion width = %.2fmm\n",              region.flow(*first_object, frInfill,            layer_height).width());
             file.write_format("; solid infill extrusion width = %.2fmm\n",        region.flow(*first_object, frSolidInfill,       layer_height).width());
             file.write_format("; top infill extrusion width = %.2fmm\n",          region.flow(*first_object, frTopSolidInfill,    layer_height).width());
@@ -3215,7 +3216,7 @@ std::string GCodeGenerator::extrude_perimeters(
 
         if (m_config.gcode_annotations) {
             bool is_external = perimeter.extrusion_entity->role().is_external();
-            bool is_cff = false;
+            bool is_cff = perimeter.extrusion_entity->role().is_cff();
             marker_id = "PERIMETER " + std::to_string(cur_perimeter) + " EXTERNAL " + std::to_string(is_external) + " CFF " + std::to_string(is_cff);
             gcode += "; [ START " + marker_id + " ]\n";
         }
@@ -3496,6 +3497,8 @@ std::string GCodeGenerator::_extrude(
             acceleration = m_config.solid_infill_acceleration.value;
         } else if (m_config.infill_acceleration.value > 0 && path_attr.role.is_infill()) {
             acceleration = m_config.infill_acceleration.value;
+        } else if (m_config.cff_perimeter_acceleration > 0 && path_attr.role.is_cff_perimeter()) {
+            acceleration = m_config.cff_perimeter_acceleration.value;
         } else if (m_config.external_perimeter_acceleration > 0 && path_attr.role.is_external_perimeter()) {
             acceleration = m_config.external_perimeter_acceleration.value;
         } else if (m_config.perimeter_acceleration.value > 0 && path_attr.role.is_perimeter()) {
@@ -3521,6 +3524,8 @@ std::string GCodeGenerator::_extrude(
         } else if (path_attr.role.is_bridge()) {
             assert(path_attr.role.is_perimeter() || path_attr.role == ExtrusionRole::BridgeInfill);
             speed = m_config.get_abs_value("bridge_speed");
+        } else if (path_attr.role == ExtrusionRole::CFFPerimeter) {
+            speed = m_config.get_abs_value("cff_perimeter_speed");
         } else if (path_attr.role == ExtrusionRole::InternalInfill) {
             speed = m_config.get_abs_value("infill_speed");
         } else if (path_attr.role == ExtrusionRole::SolidInfill) {

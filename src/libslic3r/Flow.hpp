@@ -31,6 +31,7 @@ class ConfigOptionResolver;
 enum FlowRole {
     frExternalPerimeter,
     frPerimeter,
+    frCFFPerimeter,
     frInfill,
     frSolidInfill,
     frTopSolidInfill,

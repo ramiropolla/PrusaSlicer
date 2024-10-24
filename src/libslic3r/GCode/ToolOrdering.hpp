@@ -99,6 +99,7 @@ public:
     unsigned int perimeter_extruder(const PrintRegion &region) const;
     unsigned int infill_extruder(const PrintRegion &region) const;
     unsigned int solid_infill_extruder(const PrintRegion &region) const;
+    unsigned int cff_extruder(const PrintRegion &region) const;
 	// Returns a zero based extruder this eec should be printed with, according to PrintRegion config or extruder_override if overriden.
 	unsigned int extruder(const ExtrusionEntityCollection &extrusions, const PrintRegion &region) const;
 

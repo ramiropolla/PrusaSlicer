@@ -49,6 +49,7 @@ struct Settings
 		std::array<bool, std::size_t(EGCodeExtrusionRole::COUNT)> extrusion_roles_visibility{
 				true, // None
 				true, // Perimeter
+				true, // CFFPerimeter
 				true, // ExternalPerimeter
 				true, // OverhangPerimeter
 				true, // InternalInfill

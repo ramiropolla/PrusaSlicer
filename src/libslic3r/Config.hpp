@@ -2360,7 +2360,7 @@ public:
     // With which printer technology is this configuration valid?
     PrinterTechnology                   printer_technology = ptUnknown;
     // Category of a configuration field, from the GUI perspective.
-    // One of: "Layers and Perimeters", "Infill", "Support material", "Speed", "Extruders", "Advanced", "Extrusion Width"
+    // One of: "Layers and Perimeters", "CFF", "Infill", "Support material", "Speed", "Extruders", "Advanced", "Extrusion Width"
     std::string                         category;
     // A tooltip text shown in the GUI.
     std::string                         tooltip;

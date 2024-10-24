@@ -303,6 +303,10 @@ void ConfigManipulation::toggle_print_fff_options(DynamicPrintConfig* config)
     toggle_field("infill_every_layers", have_infill && !has_automatic_infill_combination);
     toggle_field("automatic_infill_combination_max_layer_height", have_infill && has_automatic_infill_combination);
 
+    bool has_cff = config->opt_int("cff_perimeters") > 0;
+    for (auto el : { "innermost_perimeters", "cff_perimeter_speed", "cff_perimeter_extrusion_width", "cff_perimeter_acceleration" })
+        toggle_field(el, has_cff);
+
     // Only allow configuration of open anchors if the anchoring is enabled.
     bool has_infill_anchors = have_infill && config->option<ConfigOptionFloatOrPercent>("infill_anchor_max")->value > 0;
     toggle_field("infill_anchor", has_infill_anchors);
