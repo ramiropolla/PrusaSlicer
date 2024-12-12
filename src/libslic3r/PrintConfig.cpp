@@ -3990,6 +3990,12 @@ void PrintConfigDef::init_fff_params()
     def->min = 0;
     def->set_default_value(new ConfigOptionFloatOrPercent(85, true));
 
+    def = this->add("consistent_direction", coBool);
+    def->label = L("Enable consistent print direction and orientation");
+    def->tooltip = L("Enable consistent print direction and orientation.");
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionBool(true));
+
     // Declare retract values for filament profile, overriding the printer's extruder profile.
     for (const char *opt_key : {
         // floats

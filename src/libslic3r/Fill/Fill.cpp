@@ -582,6 +582,7 @@ void Layer::make_fills(FillAdaptive::Octree* adaptive_fill_octree, FillAdaptive:
                 auto                       fill_begin = uint32_t(layerm.fills().size());
                 // Only concentric fills are not sorted.
                 eec->no_sort = f->no_sort();
+                eec->centroid = surface_fill.surface.expolygon.contour.centroid();
                 if (params.use_arachne) {
                     for (const ThickPolyline &thick_polyline : thick_polylines) {
                         Flow new_flow = surface_fill.params.flow.with_spacing(float(f->spacing));

@@ -1726,6 +1726,9 @@ void TabPrint::build()
             validate_custom_parameters(this, opt_key, value);
         };
 
+        optgroup = page->new_optgroup(L("Print direction and orientation"));
+        optgroup->append_single_option_line("consistent_direction");
+
     page = add_options_page(L("Output options"), "output+page_white");
         optgroup = page->new_optgroup(L("Sequential printing"));
         optgroup->append_single_option_line("complete_objects", "sequential-printing_124589");

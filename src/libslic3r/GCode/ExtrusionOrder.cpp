@@ -141,15 +141,52 @@ std::vector<Perimeter> extract_perimeter_extrusions(
     return result;
 }
 
-std::vector<ExtrusionEntityReference> sort_fill_extrusions(const ExtrusionEntitiesPtr &fills, const Point* start_near) {
+ExtrusionEntityReferences chain_extrusion_references_by_centroid(const std::vector<ExtrusionEntity*> &entities, const Point *start_near = nullptr, const bool reversed = false)
+{
+    size_t size = entities.size();
+    std::vector<size_t> indices(size);
+    std::vector<Point> centroids(size);
+
+    for ( size_t i = 0; i < size; i++ )
+    {
+        indices[i] = i;
+        const ExtrusionEntityCollection *eec = dynamic_cast<const ExtrusionEntityCollection*>(entities[i]);
+        if ( eec != nullptr )
+            centroids[i] = eec->centroid;
+    }
+
+    std::sort(indices.begin(), indices.end(), [&](size_t a, size_t b) {
+        return centroids[a] < centroids[b];
+    });
+
+    std::vector<ExtrusionEntityReference> out;
+    out.reserve(size);
+    for ( size_t i: indices )
+        out.push_back({ *entities[i], false });
+
+    return out;
+}
+
+ExtrusionEntityReferences chain_extrusion_references_by_centroid(const ExtrusionEntityCollection &eec, const Point *start_near = nullptr, const bool reversed = false)
+{
+    return chain_extrusion_references(eec, start_near, reversed);
+}
+
+std::vector<ExtrusionEntityReference> sort_fill_extrusions(const ExtrusionEntitiesPtr &fills, const Point* start_near, bool by_centroid) {
     if (fills.empty()) {
         return {};
     }
     std::vector<ExtrusionEntityReference> sorted_extrusions;
 
-    for (const ExtrusionEntityReference &fill : chain_extrusion_references(fills, start_near)) {
+    const ExtrusionEntityReferences &references = by_centroid
+                                                ? chain_extrusion_references_by_centroid(fills, start_near)
+                                                : chain_extrusion_references(fills, start_near);
+    for (const ExtrusionEntityReference &fill : references) {
         if (auto *eec = dynamic_cast<const ExtrusionEntityCollection*>(&fill.extrusion_entity()); eec) {
-            for (const ExtrusionEntityReference &ee : chain_extrusion_references(*eec, start_near, fill.flipped())) {
+            const ExtrusionEntityReferences &eec_references = by_centroid
+                                                            ? chain_extrusion_references_by_centroid(*eec, start_near, fill.flipped())
+                                                            : chain_extrusion_references(*eec, start_near, fill.flipped());
+            for (const ExtrusionEntityReference &ee : eec_references) {
                 sorted_extrusions.push_back(ee);
             }
         } else {
@@ -189,7 +226,7 @@ std::vector<InfillRange> extract_infill_ranges(
 
         const std::optional<InstancePoint> previous_instance_point{get_instance_point(previous_position, offset)};
         const Point* start_near{previous_instance_point ? &(previous_instance_point->local_point) : nullptr};
-        const ExtrusionEntityReferences sorted_extrusions{sort_fill_extrusions(extrusions, start_near)};
+        const ExtrusionEntityReferences sorted_extrusions{sort_fill_extrusions(extrusions, start_near, print.config().consistent_direction)};
 
         std::vector<SmoothPath> paths;
         for (const ExtrusionEntityReference &extrusion_reference : sorted_extrusions) {
@@ -348,6 +385,7 @@ unsigned translate_support_extruder(
 }
 
 std::vector<SupportPath> get_support_extrusions(
+    bool by_centroid,
     const unsigned int extruder_id,
     const GCode::ObjectLayerToPrint &layer_to_print,
     unsigned int support_extruder,
@@ -378,7 +416,10 @@ std::vector<SupportPath> get_support_extrusions(
                         entities_cache.emplace_back(ee);
             }
             std::vector<SupportPath> paths;
-            for (const ExtrusionEntityReference &entity_reference : chain_extrusion_references(entities)) {
+            const ExtrusionEntityReferences &references = by_centroid
+                                                        ? chain_extrusion_references_by_centroid(entities)
+                                                        : chain_extrusion_references(entities);
+            for (const ExtrusionEntityReference &entity_reference : references) {
                 auto collection{dynamic_cast<const ExtrusionEntityCollection *>(&entity_reference.extrusion_entity())};
                 const bool is_interface{entity_reference.extrusion_entity().role() != ExtrusionRole::SupportMaterial};
                 if (collection != nullptr) {
@@ -465,6 +506,7 @@ std::vector<NormalExtrusions> get_normal_extrusions(
 
         if (layers[instance.object_layer_to_print_id].support_layer != nullptr) {
             result.back().support_extrusions = get_support_extrusions(
+                print.config().consistent_direction,
                 extruder_id,
                 layers[instance.object_layer_to_print_id],
                 translate_support_extruder(instance.print_object.config().support_material_extruder.value, layer_tools, print.config().filament_soluble),

@@ -2014,10 +2014,35 @@ Polylines chain_polylines(Polylines &&polylines, const Point *start_near)
 	return out;
 }
 
+static std::vector<std::pair<size_t, bool>> chain_points_by_centroid(const Points &points)
+{
+	size_t size = points.size();
+	std::vector<size_t> indices(size);
+
+	for ( size_t i = 0; i < size; i++ )
+		indices[i] = i;
+
+	std::sort(indices.begin(), indices.end(), [&](size_t a, size_t b) {
+		return points[a] < points[b];
+	});
+
+	std::vector<std::pair<size_t, bool>> ret(size);
+	for ( size_t i = 0; i < size; i++ ) {
+		ret[i].first = indices[i];
+		ret[i].second = false;
+	}
+
+	return ret;
+}
+
 template<class T> static inline T chain_path_items(const Points &points, const T &items)
 {
+#if 0
 	auto segment_end_point = [&points](size_t idx, bool /* first_point */) -> const Point& { return points[idx]; };
 	std::vector<std::pair<size_t, bool>> ordered = chain_segments_greedy<Point, decltype(segment_end_point)>(segment_end_point, points.size(), nullptr);
+#else
+	std::vector<std::pair<size_t, bool>> ordered = chain_points_by_centroid(points);
+#endif
 	T out;
 	out.reserve(items.size());
 	for (auto &segment_and_reversal : ordered)

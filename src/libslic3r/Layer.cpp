@@ -62,6 +62,25 @@ LayerRegion* Layer::add_region(const PrintRegion *print_region)
     return m_regions.back();
 }
 
+static std::vector<size_t> chain_expolygons_by_centroid(const ExPolygons &expolygons)
+{
+    size_t size = expolygons.size();
+    std::vector<size_t> indices(size);
+    std::vector<Point> centroids(size);
+
+    for ( size_t i = 0; i < size; i++ )
+    {
+        indices[i] = i;
+        centroids[i] = expolygons[i].contour.centroid();
+    }
+
+    std::sort(indices.begin(), indices.end(), [&](size_t a, size_t b) {
+        return centroids[a] < centroids[b];
+    });
+
+    return indices;
+}
+
 // merge all regions' slices to get islands
 void Layer::make_slices()
 {
@@ -80,7 +99,11 @@ void Layer::make_slices()
         this->lslices = slices;
     }
 
-    this->lslice_indices_sorted_by_print_order = chain_expolygons(this->lslices);
+    const PrintConfig &print_config = this->object()->print()->config();
+    if ( print_config.consistent_direction )
+        this->lslice_indices_sorted_by_print_order = chain_expolygons_by_centroid(this->lslices);
+    else
+        this->lslice_indices_sorted_by_print_order = chain_expolygons(this->lslices);
 }
 
 // used by Layer::build_up_down_graph()
