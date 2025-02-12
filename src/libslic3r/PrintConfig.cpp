@@ -5286,7 +5286,7 @@ void DynamicPrintConfig::normalize_fdm()
         }
     }
 
-    if (this->has("wipe_tower_extruder")) {
+    if (this->has("wipe_tower_extruder") && this->has("nozzle_diameter")) {
         // If invalid, replace with 0.
         int extruder = this->opt<ConfigOptionInt>("wipe_tower_extruder")->value;
         int num_extruders = this->opt<ConfigOptionFloats>("nozzle_diameter")->size();
