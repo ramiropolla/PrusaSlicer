@@ -6687,6 +6687,7 @@ M107; turn off fans
 ; ironing_type = top
 ; layer_gcode = 
 ; layer_height = 0.2
+; layer_temperature = 300,300
 ; machine_limits_usage = time_estimate_only
 ; machine_max_acceleration_e = 10000,5000
 ; machine_max_acceleration_extruding = 1500,1250
@@ -6803,7 +6804,7 @@ M107; turn off fans
 ; spiral_vase = 0
 ; staggered_inner_seams = 0
 ; standby_temperature_delta = -10
-; start_filament_gcode = "; BEGIN FILAMENT START G-CODE\nM104 T2 S[chamber_temperature]; Set chamber temperature\nM104 T1 S300; Set layer heater temperature\n; FINISH FILAMENT START G-CODE";"; BEGIN FILAMENT START G-CODE\nM104 T2 S[chamber_temperature]; Set chamber temperature\nM104 T1 S300; Set layer heater temperature\n; FINISH FILAMENT START G-CODE"
+; start_filament_gcode = "; BEGIN FILAMENT START G-CODE\nM104 T2 S[chamber_temperature]; Set chamber temperature\nM104 T1 S[layer_temperature]; Set layer heater temperature\n; FINISH FILAMENT START G-CODE";"; BEGIN FILAMENT START G-CODE\nM104 T2 S[chamber_temperature]; Set chamber temperature\nM104 T1 S[layer_temperature]; Set layer heater temperature\n; FINISH FILAMENT START G-CODE"
 ; start_gcode = G90 ; use absolute coordinates\nM83 ; extruder relative mode\nG28 ; home\nG0 Z5 F2000 ; Move down slowly\n\n{if num_extruders>1}\n\n; STARTUP FOR DUAL EXTRUDER PRINTER\nM104 T0 S[first_layer_temperature_0]; set extruder 1 temp\n;M104 T1 S[first_layer_temperature_1]; set extruder 2 temp\nM140 S[first_layer_bed_temperature_0]; set bed temp\nM190 S[first_layer_bed_temperature_0]; wait for bed temp\nM109 T0 S[first_layer_temperature_0]; wait for extruder 1 temp\n;M109 T1 S[first_layer_temperature_1]; wait for extruder 2 temp\n{else}\n; STARTUP FOR SINGLE EXTRUDER PRINTER\nM104 T0 S[first_layer_temperature_0]; set extruder 1 temp\nM140 S[first_layer_bed_temperature_0]; set bed temp\nM190 S[first_layer_bed_temperature_0]; wait for bed temp\nM109 T0 S[first_layer_temperature_0]; wait for extruder 1 temp\n{endif}\n\n;G32 ; Autolevel once everything is hot\n\nG0 Z1 F2000 ; Move down slowly
 ; support_material = 1
 ; support_material_angle = 0

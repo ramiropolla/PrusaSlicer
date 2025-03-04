@@ -939,6 +939,7 @@ PRINT_CONFIG_CLASS_DERIVED_DEFINE(
     ((ConfigOptionInts,               overhang_fan_speed_3))
     ((ConfigOptionInts,               chamber_temperature))
     ((ConfigOptionInts,               chamber_minimal_temperature))
+    ((ConfigOptionInts,               layer_temperature))
     ((ConfigOptionBool,               complete_objects))
     ((ConfigOptionBool,               consistent_direction))
     ((ConfigOptionFloats,             colorprint_heights))

@@ -98,6 +98,7 @@ bool Print::invalidate_state_by_config_options(const ConfigOptionResolver & /* n
         "overhang_fan_speed_3",
         "chamber_temperature",
         "chamber_minimal_temperature",
+        "layer_temperature",
         "colorprint_heights",
         "cooling",
         "cooling_slowdown_logic",
