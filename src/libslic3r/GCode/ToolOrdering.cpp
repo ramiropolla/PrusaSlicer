@@ -75,11 +75,20 @@ unsigned int LayerTools::extruder(const ExtrusionEntityCollection &extrusions, c
 	assert(region.config().infill_extruder.value > 0);
 	assert(region.config().solid_infill_extruder.value > 0);
 	// 1 based extruder ID.
-	unsigned int extruder = this->extruder_override == 0 ?
-	    (extrusions.role().is_infill() ?
-	    	(extrusions.entities.front()->role().is_solid_infill() ? region.config().solid_infill_extruder : region.config().infill_extruder) :
-			region.config().perimeter_extruder.value) :
-		this->extruder_override;
+	unsigned int extruder;
+	if (this->extruder_override == 0) {
+		if (extrusions.role().is_infill()) {
+			if (extrusions.entities.front()->role().is_solid_infill()) {
+				extruder = region.config().solid_infill_extruder;
+			} else {
+				extruder = region.config().infill_extruder;
+			}
+		} else {
+			extruder = region.config().perimeter_extruder.value;
+		}
+	} else {
+		extruder = this->extruder_override;
+	}
 	return (extruder == 0) ? 0 : extruder - 1;
 }
 
