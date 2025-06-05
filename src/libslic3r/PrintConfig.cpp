@@ -5553,10 +5553,12 @@ std::string validate(const FullPrintConfig &cfg)
     if (cfg.first_layer_height.value <= 0)
         return "Invalid value for --first-layer-height";
 
+#if 0
     // --filament-diameter
     for (double fd : cfg.filament_diameter.values)
         if (fd < 1)
             return "Invalid value for --filament-diameter";
+#endif
 
     // --nozzle-diameter
     for (double nd : cfg.nozzle_diameter.values)
