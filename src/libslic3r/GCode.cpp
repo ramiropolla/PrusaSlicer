@@ -3215,7 +3215,8 @@ std::string GCodeGenerator::extrude_perimeters(
 
         if (m_config.gcode_annotations) {
             bool is_external = perimeter.extrusion_entity->role().is_external();
-            marker_id = "PERIMETER " + std::to_string(cur_perimeter) + " EXTERNAL " + std::to_string(is_external);
+            bool is_cff = false;
+            marker_id = "PERIMETER " + std::to_string(cur_perimeter) + " EXTERNAL " + std::to_string(is_external) + " CFF " + std::to_string(is_cff);
             gcode += "; [ START " + marker_id + " ]\n";
         }
 
