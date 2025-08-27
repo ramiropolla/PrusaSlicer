@@ -3673,13 +3673,29 @@ std::string GCodeGenerator::_extrude(
     }
     Vec2d prev_exact = this->point_to_gcode(path.front().point);
     Vec2d prev = GCodeFormatter::quantize(prev_exact);
+    Vec2d prevprev;
     auto  it   = path.begin();
     auto  end  = path.end();
+
+    if (path_attr.role.is_cff_infill()) {
+        DynamicConfig config;
+        Vec2d direction(0., 0.);
+        if (auto next = it + 1; next != end) {
+            Vec2d p_exact = this->point_to_gcode(next->point);
+            Vec2d p = GCodeFormatter::quantize(p_exact);
+            direction = (p - prev).normalized();
+        }
+        config.set_key_value("direction", new ConfigOptionFloats({ direction.x(), direction.y() }));
+        gcode += placeholder_parser_process("cff_sol_gcode", m_config.cff_sol_gcode.value, m_writer.extruder()->id(), &config);
+        check_add_eol(gcode);
+    }
+
     for (++ it; it != end; ++ it) {
         Vec2d p_exact = this->point_to_gcode(it->point);
         Vec2d p = GCodeFormatter::quantize(p_exact);
         //assert(p != prev);
         if (p != prev) {
+            prevprev = prev;
             // Center of the radius to be emitted into the G-code: Either by radius or by center offset.
             double radius = 0;
             Vec2d  ij;
@@ -3719,6 +3735,14 @@ std::string GCodeGenerator::_extrude(
             prev = p;
             prev_exact = p_exact;
         }
+    }
+
+    if (path_attr.role.is_cff_infill()) {
+        Vec2d direction = (prev - prevprev).normalized();
+        DynamicConfig config;
+        config.set_key_value("direction", new ConfigOptionFloats({ direction.x(), direction.y() }));
+        gcode += placeholder_parser_process("cff_eol_gcode", m_config.cff_eol_gcode.value, m_writer.extruder()->id(), &config);
+        check_add_eol(gcode);
     }
 
     if (m_enable_cooling_markers) {

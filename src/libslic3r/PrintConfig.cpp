@@ -3123,6 +3123,36 @@ void PrintConfigDef::init_fff_params()
                      "it merely allows you to enable it under Printers->Extruder #->Retraction.");
     def->set_default_value(new ConfigOptionBool(true));
 
+    def = this->add("cff_sol_gcode", coString);
+    def->label = L("CFF start-of-line G-code");
+    def->category = L("CFF");
+    def->tooltip = L("This G-code will be used as a code at the start of each CFF line. "
+                     "The variable [direction] is a vector with the normalized direction of the first line. "
+                     "The expressions {direction[0]} and {direction[1]} can be used to obtain the values for x and y, respectively.\n"
+                     "Math expressions may be used, for example:\n"
+                     " G1 X{position[0] - 0.1 * direction[0]} Y{position[1] - 0.1 * direction[1]}\n"
+                     "will move the head backwards by 0.1 mm.");
+    def->multiline = true;
+    def->full_width = true;
+    def->height = 5;
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionString(""));
+
+    def = this->add("cff_eol_gcode", coString);
+    def->label = L("CFF end-of-line G-code");
+    def->category = L("CFF");
+    def->tooltip = L("This G-code will be used as a code at the end of each CFF line. "
+                     "The variable [direction] is a vector with the normalized direction of the last line. "
+                     "The expressions {direction[0]} and {direction[1]} can be used to obtain the values for x and y, respectively.\n"
+                     "Math expressions may be used, for example:\n"
+                     " G1 X{position[0] - 0.1 * direction[0]} Y{position[1] - 0.1 * direction[1]}\n"
+                     "will move the head backwards by 0.1 mm.");
+    def->multiline = true;
+    def->full_width = true;
+    def->height = 5;
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionString(""));
+
     def = this->add("cff_perimeters", coInt);
     def->label = L("CFF perimeters");
     def->category = L("CFF");

@@ -1035,6 +1035,8 @@ PRINT_CONFIG_CLASS_DERIVED_DEFINE(
     // CFF
     ((ConfigOptionFloat,              cff_perimeter_acceleration))
     ((ConfigOptionFloat,              cff_infill_acceleration))
+    ((ConfigOptionString,             cff_sol_gcode))
+    ((ConfigOptionString,             cff_eol_gcode))
 )
 
 PRINT_CONFIG_CLASS_DERIVED_DEFINE0(

@@ -587260,6 +587260,7 @@ M107; turn off fans
 ; brim_type = outer_only
 ; brim_width = 6
 ; cff_disable_retraction = 1
+; cff_eol_gcode = 
 ; cff_extruder = 2
 ; cff_infill = 0
 ; cff_infill_acceleration = 0
@@ -587269,6 +587270,7 @@ M107; turn off fans
 ; cff_perimeter_extrusion_width = 0.45
 ; cff_perimeter_speed = 20
 ; cff_perimeters = 2
+; cff_sol_gcode = 
 ; chamber_minimal_temperature = 210,210
 ; chamber_temperature = 210,210
 ; color_change_gcode = M600
