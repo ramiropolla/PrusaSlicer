@@ -1595,6 +1595,8 @@ void PrintConfigDef::init_fff_params()
     def->tooltip = L("Fill pattern for general low-density infill.");
     def->set_enum<InfillPattern>({
         { "rectilinear",        L("Rectilinear") },
+        { "monotonic",          L("Monotonic") },
+        { "monotoniclines",     L("Monotonic Lines") },
         { "alignedrectilinear", L("Aligned Rectilinear") },
         { "grid",               L("Grid") }, 
         { "triangles",          L("Triangles")},
