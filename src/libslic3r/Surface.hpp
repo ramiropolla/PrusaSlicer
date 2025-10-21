@@ -37,6 +37,8 @@ enum SurfaceType {
     stInternal,
     // Full infill, supporting the top surfaces and/or defining the verticall wall thickness.
     stInternalSolid,
+    // CFF infill.
+    stInternalCFF,
     // 1st layer of dense infill over sparse infill, printed with a bridging extrusion flow.
     stInternalBridge,
     // stInternal turns into void surfaces if the sparse infill is used for supports only,
@@ -119,6 +121,7 @@ public:
             || this->surface_type == stSolidOverBridge
             || this->surface_type == stInternalBridge;
     }
+	bool   is_cff()      const { return (! this->is_external()) && this->surface_type == stInternalCFF; }
 };
 
 typedef std::vector<Surface> Surfaces;

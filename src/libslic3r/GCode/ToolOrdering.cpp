@@ -87,6 +87,8 @@ unsigned int LayerTools::extruder(const ExtrusionEntityCollection &extrusions, c
 		if (extrusions.role().is_infill()) {
 			if (extrusions.entities.front()->role().is_solid_infill()) {
 				extruder = region.config().solid_infill_extruder;
+			} else if (extrusions.entities.front()->role().is_cff_infill()) {
+				extruder = region.config().cff_extruder;
 			} else {
 				extruder = region.config().infill_extruder;
 			}
@@ -332,6 +334,7 @@ void ToolOrdering::collect_extruders(
 
             bool has_infill       = false;
             bool has_solid_infill = false;
+            bool has_cff_infill   = false;
             bool something_nonoverriddable = false;
             for (const ExtrusionEntity *ee : layerm->fills()) {
                 // fill represents infill extrusions of a single island.
@@ -339,6 +342,8 @@ void ToolOrdering::collect_extruders(
                 ExtrusionRole role = fill->entities.empty() ? ExtrusionRole::None : fill->entities.front()->role();
                 if (role.is_solid_infill())
                     has_solid_infill = true;
+                else if (role.is_cff_infill())
+                    has_cff_infill = true;
                 else if (role != ExtrusionRole::None)
                     has_infill = true;
 
@@ -354,12 +359,14 @@ void ToolOrdering::collect_extruders(
             	if (extruder_override == 0) {
 	                if (has_solid_infill)
 	                    layer_tools.extruders.emplace_back(region.config().solid_infill_extruder);
+	                if (has_cff_infill)
+	                    layer_tools.extruders.emplace_back(region.config().cff_extruder);
 	                if (has_infill)
 	                    layer_tools.extruders.emplace_back(region.config().infill_extruder);
-            	} else if (has_solid_infill || has_infill)
+            	} else if (has_solid_infill || has_cff_infill || has_infill)
             		layer_tools.extruders.emplace_back(extruder_override);
             }
-            if (has_solid_infill || has_infill)
+            if (has_solid_infill || has_cff_infill || has_infill)
                 layer_tools.has_object = true;
         }
     }

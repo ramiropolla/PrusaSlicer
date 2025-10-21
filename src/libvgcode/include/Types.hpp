@@ -128,6 +128,7 @@ enum class EGCodeExtrusionRole : uint8_t
 	  None,
 	  Perimeter,
 	  CFFPerimeter,
+	  CFFInfill,
 	  ExternalPerimeter,
 	  OverhangPerimeter,
 	  InternalInfill,

@@ -170,6 +170,7 @@ std::vector<SurfaceFill> group_fills(const Layer &layer)
 		        const PrintRegionConfig &region_config = layerm.region().config();
 		        FlowRole extrusion_role = surface.is_top()   ? frTopSolidInfill
 		                                : surface.is_solid() ? frSolidInfill
+		                                : surface.is_cff()   ? frCFFInfill
 		                                :                      frInfill;
 		        bool     is_bridge 	    = layer.id() > 0 && surface.is_bridge();
 		        params.extruder 	 = layerm.region().extruder(extrusion_role);
@@ -196,6 +197,8 @@ std::vector<SurfaceFill> group_fills(const Layer &layer)
                         } else {
                             params.extrusion_role = ExtrusionRole::SolidInfill;
                         }
+                    } else if (surface.is_cff()) {
+                        params.extrusion_role = ExtrusionRole::CFFInfill;
                     } else {
                         params.extrusion_role = ExtrusionRole::InternalInfill;
                     }

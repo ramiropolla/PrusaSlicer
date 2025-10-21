@@ -123,6 +123,7 @@ void LayerRegion::make_perimeters(
         this->bridging_flow(frPerimeter),
         this->flow(frSolidInfill),
         this->flow(frCFFPerimeter),
+        this->flow(frCFFInfill),
         region_config,
         this->layer()->object()->config(),
         print_config,

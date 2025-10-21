@@ -1514,6 +1514,12 @@ void TabPrint::build()
         optgroup->append_single_option_line("cff_perimeter_extrusion_width");
         optgroup->append_single_option_line("cff_perimeter_acceleration");
 
+        optgroup = page->new_optgroup(L("Infill"));
+        optgroup->append_single_option_line("cff_infill");
+        optgroup->append_single_option_line("cff_infill_speed");
+        optgroup->append_single_option_line("cff_infill_extrusion_width");
+        optgroup->append_single_option_line("cff_infill_acceleration");
+
     page = add_options_page(L("Infill"), "infill");
         category_path = "infill_42#";
         optgroup = page->new_optgroup(L("Infill"));

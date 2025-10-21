@@ -57,6 +57,7 @@ struct Parameters {
         Flow                        overhang_flow,
         Flow                        solid_infill_flow,
         Flow                        cff_perimeter_flow,
+        Flow                        cff_infill_flow,
         const PrintRegionConfig    &config,
         const PrintObjectConfig    &object_config,
         const PrintConfig          &print_config,
@@ -69,6 +70,7 @@ struct Parameters {
             overhang_flow(overhang_flow), 
             solid_infill_flow(solid_infill_flow),
             cff_perimeter_flow(cff_perimeter_flow),
+            cff_infill_flow(cff_infill_flow),
             config(config), 
             object_config(object_config), 
             print_config(print_config),
@@ -89,6 +91,7 @@ struct Parameters {
     Flow                         overhang_flow;
     Flow                         solid_infill_flow;
     Flow                         cff_perimeter_flow;
+    Flow                         cff_infill_flow;
     const PrintRegionConfig     &config;
     const PrintObjectConfig     &object_config;
     const PrintConfig           &print_config;

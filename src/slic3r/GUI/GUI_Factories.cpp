@@ -85,7 +85,7 @@ static bool is_improper_category(const std::string& category, const int extruder
 static SettingsFactory::Bundle FREQ_SETTINGS_BUNDLE_FFF =
 {
     { L("Layers and Perimeters"), { "layer_height" , "perimeters", "top_solid_layers", "bottom_solid_layers" } },
-    { L("CFF")                  , { "cff_extruder", "cff_perimeters", "innermost_perimeters", "cff_perimeter_speed", "cff_perimeter_extrusion_width", "cff_perimeter_acceleration" } },
+    { L("CFF")                  , { "cff_extruder", "cff_perimeters", "innermost_perimeters", "cff_perimeter_speed", "cff_perimeter_extrusion_width", "cff_perimeter_acceleration", "cff_infill", "cff_infill_speed", "cff_infill_extrusion_width", "cff_infill_acceleration" } },
     { L("Infill")               , { "fill_density", "fill_pattern" } },
     { L("Support material")     , { "support_material", "support_material_auto", "support_material_threshold",
                                     "support_material_pattern", "support_material_interface_pattern", "support_material_buildplate_only",

@@ -60,6 +60,8 @@ struct ExtrusionRole : public ExtrusionRoleModifiers
     static constexpr const ExtrusionRoleModifiers OverhangPerimeter{ ExtrusionRoleModifier::Perimeter | ExtrusionRoleModifier::Bridge };
     // CFF internal perimeter.
     static constexpr const ExtrusionRoleModifiers CFFPerimeter{ ExtrusionRoleModifier::Perimeter | ExtrusionRoleModifier::CFF };
+    // CFF internal infill.
+    static constexpr const ExtrusionRoleModifiers CFFInfill{ ExtrusionRoleModifier::Infill | ExtrusionRoleModifier::CFF };
     // Sparse internal infill.
     static constexpr const ExtrusionRoleModifiers InternalInfill{ ExtrusionRoleModifier::Infill };
     // Solid internal infill.
@@ -91,6 +93,7 @@ struct ExtrusionRole : public ExtrusionRoleModifiers
     bool is_perimeter() const { return this->ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Perimeter); }
     bool is_external_perimeter() const { return this->is_perimeter() && this->is_external(); }
     bool is_cff_perimeter() const { return this->is_perimeter() && this->is_cff(); }
+    bool is_cff_infill() const { return this->is_infill() && this->is_cff(); }
     bool is_infill() const { return this->ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Infill); }
     bool is_solid_infill() const { return this->is_infill() && this->ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Solid); }
     bool is_sparse_infill() const { return this->is_infill() && ! this->ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Solid); }
@@ -123,6 +126,7 @@ enum class GCodeExtrusionRole : uint8_t {
     ExternalPerimeter,
     OverhangPerimeter,
     CFFPerimeter,
+    CFFInfill,
     InternalInfill,
     SolidInfill,
     TopSolidInfill,

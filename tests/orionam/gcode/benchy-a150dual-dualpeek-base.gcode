@@ -5,6 +5,7 @@
 ; external perimeters extrusion width = 0.50mm
 ; perimeters extrusion width = 0.50mm
 ; CFF perimeter extrusion width = 0.45mm
+; CFF infill extrusion width = 0.45mm
 ; infill extrusion width = 0.50mm
 ; solid infill extrusion width = 0.50mm
 ; top infill extrusion width = 0.50mm
@@ -282221,6 +282222,10 @@ M107; turn off fans
 ; brim_type = outer_only
 ; brim_width = 6
 ; cff_extruder = 2
+; cff_infill = 0
+; cff_infill_acceleration = 0
+; cff_infill_extrusion_width = 0.45
+; cff_infill_speed = 20
 ; cff_perimeter_acceleration = 0
 ; cff_perimeter_extrusion_width = 0.45
 ; cff_perimeter_speed = 20

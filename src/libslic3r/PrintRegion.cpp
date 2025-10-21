@@ -24,7 +24,7 @@ unsigned int PrintRegion::extruder(FlowRole role) const
     size_t extruder = 0;
     if (role == frPerimeter || role == frExternalPerimeter)
         extruder = m_config.perimeter_extruder;
-    else if (role == frCFFPerimeter)
+    else if (role == frCFFPerimeter || role == frCFFInfill)
         extruder = m_config.cff_extruder;
     else if (role == frInfill)
         extruder = m_config.infill_extruder;
@@ -49,6 +49,8 @@ Flow PrintRegion::flow(const PrintObject &object, FlowRole role, double layer_he
         config_width = m_config.perimeter_extrusion_width;
     } else if (role == frCFFPerimeter) {
         config_width = m_config.cff_perimeter_extrusion_width;
+    } else if (role == frCFFInfill) {
+        config_width = m_config.cff_infill_extrusion_width;
     } else if (role == frInfill) {
         config_width = m_config.infill_extrusion_width;
     } else if (role == frSolidInfill) {

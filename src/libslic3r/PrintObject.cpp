@@ -947,12 +947,15 @@ bool PrintObject::invalidate_state_by_config_options(
                opt_key == "cff_extruder"
             || opt_key == "cff_perimeters"
             || opt_key == "innermost_perimeters"
-            || opt_key == "cff_perimeter_extrusion_width") {
+            || opt_key == "cff_perimeter_extrusion_width"
+            || opt_key == "cff_infill"
+            || opt_key == "cff_infill_extrusion_width") {
             steps.emplace_back(posPrepareInfill);
             steps.emplace_back(posPerimeters);
             steps.emplace_back(posInfill);
         } else if (
-               opt_key == "cff_perimeter_speed") {
+               opt_key == "cff_perimeter_speed"
+            || opt_key == "cff_infill_speed") {
             invalidated |= m_print->invalidate_step(psGCodeExport);
         } else {
             // for legacy, if we can't handle this option let's invalidate all steps
@@ -2914,6 +2917,12 @@ void PrintObject::discover_horizontal_shells()
                     if (surface.surface_type == stInternal)
                         surface.surface_type = type;
             }
+            if (region_config.cff_infill.value && region_config.fill_density.value > 0) {
+                // Insert a CFF internal layer.
+                for (Surface &surface : layerm->m_fill_surfaces.surfaces)
+                    if (surface.surface_type == stInternal)
+                        surface.surface_type = stInternalCFF;
+            }
 
             // If ensure_vertical_shell_thickness, then the rest has already been performed by discover_vertical_shells().
             if (region_config.ensure_vertical_shell_thickness.value != EnsureVerticalShellThickness::Disabled)
@@ -3115,8 +3124,10 @@ void PrintObject::combine_infill()
 
         // Limit the number of combined layers to the maximum height allowed by this regions' nozzle.
         //FIXME limit the layer height to max_layer_height
-        const double nozzle_diameter = std::min(this->print()->config().nozzle_diameter.get_at(region.config().infill_extruder.value - 1),
-                                                this->print()->config().nozzle_diameter.get_at(region.config().solid_infill_extruder.value - 1));
+        const double nozzle_diameter = std::min(std::min(
+                                                this->print()->config().nozzle_diameter.get_at(region.config().infill_extruder.value - 1),
+                                                this->print()->config().nozzle_diameter.get_at(region.config().solid_infill_extruder.value - 1)),
+                                                this->print()->config().nozzle_diameter.get_at(region.config().cff_extruder.value - 1));
 
         const double automatic_infill_combination_max_layer_height = region.config().automatic_infill_combination_max_layer_height.get_abs_value(nozzle_diameter);
         const double max_combine_layer_height                      = automatic_infill_combination ? std::min(automatic_infill_combination_max_layer_height, nozzle_diameter) : nozzle_diameter;

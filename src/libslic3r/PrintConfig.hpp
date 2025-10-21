@@ -781,6 +781,9 @@ PRINT_CONFIG_CLASS_DEFINE(
     ((ConfigOptionInt,                  innermost_perimeters))
     ((ConfigOptionFloatOrPercent,       cff_perimeter_speed))
     ((ConfigOptionFloatOrPercent,       cff_perimeter_extrusion_width))
+    ((ConfigOptionBool,                 cff_infill))
+    ((ConfigOptionFloatOrPercent,       cff_infill_speed))
+    ((ConfigOptionFloatOrPercent,       cff_infill_extrusion_width))
 )
 
 PRINT_CONFIG_CLASS_DEFINE(
@@ -1030,6 +1033,7 @@ PRINT_CONFIG_CLASS_DERIVED_DEFINE(
 
     // CFF
     ((ConfigOptionFloat,              cff_perimeter_acceleration))
+    ((ConfigOptionFloat,              cff_infill_acceleration))
 )
 
 PRINT_CONFIG_CLASS_DERIVED_DEFINE0(

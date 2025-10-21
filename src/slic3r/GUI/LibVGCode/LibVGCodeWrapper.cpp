@@ -71,6 +71,7 @@ Slic3r::GCodeExtrusionRole convert(EGCodeExtrusionRole role)
     case EGCodeExtrusionRole::None:                     { return Slic3r::GCodeExtrusionRole::None; }
     case EGCodeExtrusionRole::Perimeter:                { return Slic3r::GCodeExtrusionRole::Perimeter; }
     case EGCodeExtrusionRole::CFFPerimeter:             { return Slic3r::GCodeExtrusionRole::CFFPerimeter; }
+    case EGCodeExtrusionRole::CFFInfill:                { return Slic3r::GCodeExtrusionRole::CFFInfill; }
     case EGCodeExtrusionRole::ExternalPerimeter:        { return Slic3r::GCodeExtrusionRole::ExternalPerimeter; }
     case EGCodeExtrusionRole::OverhangPerimeter:        { return Slic3r::GCodeExtrusionRole::OverhangPerimeter; }
     case EGCodeExtrusionRole::InternalInfill:           { return Slic3r::GCodeExtrusionRole::InternalInfill; }
@@ -95,6 +96,7 @@ EGCodeExtrusionRole convert(Slic3r::GCodeExtrusionRole role)
     case Slic3r::GCodeExtrusionRole::None:                     { return EGCodeExtrusionRole::None; }
     case Slic3r::GCodeExtrusionRole::Perimeter:                { return EGCodeExtrusionRole::Perimeter; }
     case Slic3r::GCodeExtrusionRole::CFFPerimeter:             { return EGCodeExtrusionRole::CFFPerimeter; }
+    case Slic3r::GCodeExtrusionRole::CFFInfill:                { return EGCodeExtrusionRole::CFFInfill; }
     case Slic3r::GCodeExtrusionRole::ExternalPerimeter:        { return EGCodeExtrusionRole::ExternalPerimeter; }
     case Slic3r::GCodeExtrusionRole::OverhangPerimeter:        { return EGCodeExtrusionRole::OverhangPerimeter; }
     case Slic3r::GCodeExtrusionRole::InternalInfill:           { return EGCodeExtrusionRole::InternalInfill; }
@@ -688,12 +690,16 @@ static void convert_object_to_vertices(const Slic3r::PrintObject& object, const 
                         const auto& fill = *dynamic_cast<const Slic3r::ExtrusionEntityCollection*>(ee);
                         if (!fill.entities.empty()) {
                             const bool is_solid_infill = fill.entities.front()->role().is_solid_infill();
-                            const size_t extruder_id = is_solid_infill ?
-                                static_cast<size_t>(std::max(cfg.solid_infill_extruder.value - 1, 0)) :
-                                static_cast<size_t>(std::max(cfg.infill_extruder.value - 1, 0));
+                            const bool is_cff_infill = fill.entities.front()->role().is_cff_infill();
+                            const size_t extruder_id = is_solid_infill ? static_cast<size_t>(std::max(cfg.solid_infill_extruder.value - 1, 0))
+                                                     : is_cff_infill   ? static_cast<size_t>(std::max(cfg.cff_extruder.value - 1, 0))
+                                                     :                   static_cast<size_t>(std::max(cfg.infill_extruder.value - 1, 0));
+                            const EGCodeExtrusionRole extrusion_role = is_solid_infill ? EGCodeExtrusionRole::SolidInfill
+                                                                     : is_cff_infill   ? EGCodeExtrusionRole::CFFInfill
+                                                                     :                   EGCodeExtrusionRole::InternalInfill;
                             convert_to_vertices(fill, layer_z, layer_id, extruder_id,
                                                 object_helper.color_id(layer_z, extruder_id),
-                                                is_solid_infill ? EGCodeExtrusionRole::SolidInfill : EGCodeExtrusionRole::InternalInfill,
+                                                extrusion_role,
                                                 copy, data.vertices);
                         }
                     }

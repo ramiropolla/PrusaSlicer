@@ -367,6 +367,7 @@ public:
     //
     AABox get_extrusion_bounding_box(const std::vector<EGCodeExtrusionRole>& roles = {
         EGCodeExtrusionRole::Perimeter, EGCodeExtrusionRole::ExternalPerimeter, EGCodeExtrusionRole::OverhangPerimeter,
+        EGCodeExtrusionRole::CFFPerimeter, EGCodeExtrusionRole::CFFInfill,
         EGCodeExtrusionRole::InternalInfill, EGCodeExtrusionRole::SolidInfill, EGCodeExtrusionRole::TopSolidInfill,
         EGCodeExtrusionRole::Ironing, EGCodeExtrusionRole::BridgeInfill, EGCodeExtrusionRole::GapFill,
         EGCodeExtrusionRole::Skirt, EGCodeExtrusionRole::SupportMaterial, EGCodeExtrusionRole::SupportMaterialInterface,

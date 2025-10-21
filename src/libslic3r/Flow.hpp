@@ -32,6 +32,7 @@ enum FlowRole {
     frExternalPerimeter,
     frPerimeter,
     frCFFPerimeter,
+    frCFFInfill,
     frInfill,
     frSolidInfill,
     frTopSolidInfill,

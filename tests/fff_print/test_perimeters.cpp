@@ -50,7 +50,7 @@ SCENARIO("Perimeter nesting", "[Perimeters]")
         PerimeterGenerator::Parameters perimeter_generator_params(
             1., // layer height
             -1, // layer ID
-            flow, flow, flow, flow, flow,
+            flow, flow, flow, flow, flow, flow,
             static_cast<const PrintRegionConfig&>(config),
             static_cast<const PrintObjectConfig&>(config),
             static_cast<const PrintConfig&>(config),

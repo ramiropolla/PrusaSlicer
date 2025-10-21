@@ -50,6 +50,7 @@ struct Settings
 				true, // None
 				true, // Perimeter
 				true, // CFFPerimeter
+				true, // CFFInfill
 				true, // ExternalPerimeter
 				true, // OverhangPerimeter
 				true, // InternalInfill

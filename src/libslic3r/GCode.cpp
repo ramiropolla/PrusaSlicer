@@ -705,6 +705,7 @@ namespace DoExport {
 	                    region.config().get_abs_value("solid_infill_speed") == 0 ||
 	                    region.config().get_abs_value("top_solid_infill_speed") == 0 ||
                         region.config().get_abs_value("bridge_speed") == 0 ||
+                        region.config().get_abs_value("cff_infill_speed") == 0 ||
                         region.config().get_abs_value("over_bridge_speed") == 0)
                     {
                         // Minimal volumetric flow should not be calculated over ironing extrusions.
@@ -1089,6 +1090,7 @@ void GCodeGenerator::_do_export(Print& print, GCodeOutputStream &file, Thumbnail
             file.write_format("; external perimeters extrusion width = %.2fmm\n", region.flow(*first_object, frExternalPerimeter, layer_height).width());
             file.write_format("; perimeters extrusion width = %.2fmm\n",          region.flow(*first_object, frPerimeter,         layer_height).width());
             file.write_format("; CFF perimeter extrusion width = %.2fmm\n",       region.flow(*first_object, frCFFPerimeter,      layer_height).width());
+            file.write_format("; CFF infill extrusion width = %.2fmm\n",          region.flow(*first_object, frCFFInfill,         layer_height).width());
             file.write_format("; infill extrusion width = %.2fmm\n",              region.flow(*first_object, frInfill,            layer_height).width());
             file.write_format("; solid infill extrusion width = %.2fmm\n",        region.flow(*first_object, frSolidInfill,       layer_height).width());
             file.write_format("; top infill extrusion width = %.2fmm\n",          region.flow(*first_object, frTopSolidInfill,    layer_height).width());
@@ -3169,7 +3171,7 @@ std::string GCodeGenerator::extrude_infill_ranges(
                 ExtrusionRole role = path[0].path_attributes.role;
                 bool is_external_infill = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::External);
                 bool is_solid_infill    = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Solid);
-                bool is_cff_infill      = false;
+                bool is_cff_infill      = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::CFF);
                 const std::string_view &comment = is_ironing    ? comment_ironing
                                                 : is_cff_infill ? comment_cff_infill
                                                 :                 comment_infill;
@@ -3501,6 +3503,8 @@ std::string GCodeGenerator::_extrude(
             acceleration = m_config.solid_infill_acceleration.value;
         } else if (m_config.infill_acceleration.value > 0 && path_attr.role.is_infill()) {
             acceleration = m_config.infill_acceleration.value;
+        } else if (m_config.cff_infill_acceleration > 0 && path_attr.role.is_cff_infill()) {
+            acceleration = m_config.cff_infill_acceleration.value;
         } else if (m_config.cff_perimeter_acceleration > 0 && path_attr.role.is_cff_perimeter()) {
             acceleration = m_config.cff_perimeter_acceleration.value;
         } else if (m_config.external_perimeter_acceleration > 0 && path_attr.role.is_external_perimeter()) {
@@ -3530,6 +3534,8 @@ std::string GCodeGenerator::_extrude(
             speed = m_config.get_abs_value("bridge_speed");
         } else if (path_attr.role == ExtrusionRole::CFFPerimeter) {
             speed = m_config.get_abs_value("cff_perimeter_speed");
+        } else if (path_attr.role == ExtrusionRole::CFFInfill) {
+            speed = m_config.get_abs_value("cff_infill_speed");
         } else if (path_attr.role == ExtrusionRole::InternalInfill) {
             speed = m_config.get_abs_value("infill_speed");
         } else if (path_attr.role == ExtrusionRole::SolidInfill) {

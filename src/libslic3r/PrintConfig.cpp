@@ -3163,6 +3163,46 @@ void PrintConfigDef::init_fff_params()
     def->sidetext = L("mm/s²");
     def->mode = comExpert;
     def->set_default_value(new ConfigOptionFloat(0));
+
+    def = this->add("cff_infill", coBool);
+    def->label = L("Enable CFF Infill");
+    def->category = L("CFF");
+    def->tooltip = L("Enable CFF Infill.");
+    def->set_default_value(new ConfigOptionBool(false));
+
+    def = this->add("cff_infill_speed", coFloatOrPercent);
+    def->label = L("CFF infill speed");
+    def->category = L("CFF");
+    def->tooltip = L("Speed for printing CFF regions. "
+                   "This can be expressed as a percentage (for example: 80%) over the default "
+                   "infill speed. Set to zero for auto.");
+    def->sidetext = L("mm/s or %");
+    def->ratio_over = "infill_speed";
+    def->min = 0;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloatOrPercent(20, false));
+
+    def = this->add("cff_infill_extrusion_width", coFloatOrPercent);
+    def->label = L("CFF infill extrusion width");
+    def->category = L("CFF");
+    def->tooltip = L("Set this to a non-zero value to set a manual extrusion width for infill for CFF surfaces. "
+                   "If left zero, default extrusion width will be used if set, otherwise 1.125 x nozzle diameter will be used. "
+                   "If expressed as percentage (for example 90%) it will be computed over layer height.");
+    def->sidetext = L("mm or %");
+    def->min = 0;
+    def->max_literal = 50;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloatOrPercent(0, false));
+
+    def = this->add("cff_infill_acceleration", coFloat);
+    def->label = L("CFF infill acceleration");
+    def->category = L("CFF");
+    def->tooltip = L("This is the acceleration your printer will use for CFF infill. Set zero to use "
+                     "the value for infill.");
+    def->sidetext = L("mm/s²");
+    def->min = 0;
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionFloat(0));
     /* CFF END */
 
     def = this->add("spiral_vase", coBool);
@@ -5749,7 +5789,7 @@ std::string validate(const FullPrintConfig &cfg)
         double max_nozzle_diameter = 0.;
         for (double dmr : cfg.nozzle_diameter.values)
             max_nozzle_diameter = std::max(max_nozzle_diameter, dmr);
-        const char *widths[] = { "external_perimeter", "perimeter", "infill", "solid_infill", "cff_perimeter", "top_infill", "support_material", "first_layer" };
+        const char *widths[] = { "external_perimeter", "perimeter", "infill", "solid_infill", "cff_perimeter", "cff_infill", "top_infill", "support_material", "first_layer" };
         for (size_t i = 0; i < sizeof(widths) / sizeof(widths[i]); ++ i) {
             std::string key(widths[i]);
             key += "_extrusion_width";

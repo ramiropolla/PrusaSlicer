@@ -111,6 +111,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
     double small_perimeter_speed            = print_config.get_abs_value("small_perimeter_speed", perimeter_speed);
     double solid_infill_speed               = print_config.get_abs_value("solid_infill_speed", infill_speed);
     double top_solid_infill_speed           = print_config.get_abs_value("top_solid_infill_speed", solid_infill_speed);
+    double cff_infill_speed                 = print_config.get_abs_value("cff_infill_speed", infill_speed);
     // Maximum print speed when auto-speed is enabled by setting any of the above speed values to zero.
     double max_print_speed                  = print_config.opt_float("max_print_speed");
     // Maximum volumetric speed allowed for the print profile.
@@ -123,6 +124,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
     const auto &perimeter_extrusion_width           = *print_config.option<ConfigOptionFloatOrPercent>("perimeter_extrusion_width");
     const auto &solid_infill_extrusion_width        = *print_config.option<ConfigOptionFloatOrPercent>("solid_infill_extrusion_width");
     const auto &cff_perimeter_extrusion_width       = *print_config.option<ConfigOptionFloatOrPercent>("cff_perimeter_extrusion_width");
+    const auto &cff_infill_extrusion_width          = *print_config.option<ConfigOptionFloatOrPercent>("cff_infill_extrusion_width");
     const auto &support_material_extrusion_width    = *print_config.option<ConfigOptionFloatOrPercent>("support_material_extrusion_width");
     const auto &top_infill_extrusion_width          = *print_config.option<ConfigOptionFloatOrPercent>("top_infill_extrusion_width");
     const auto &first_layer_speed                   = *print_config.option<ConfigOptionFloatOrPercent>("first_layer_speed");
@@ -191,6 +193,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
             test_flow(frSupportMaterialInterface, support_material_extrusion_width, support_material_interface_speed, L("support interface"));
         if (cff_extruder_active) {
             test_flow(frCFFPerimeter, cff_perimeter_extrusion_width, cff_perimeter_speed, L("CFF perimeters"));
+            test_flow(frCFFInfill,    cff_infill_extrusion_width,    cff_infill_speed,    L("CFF infill"));
         }
         //FIXME handle gap_fill_speed
         if (! out.empty())
