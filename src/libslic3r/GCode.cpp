@@ -2875,6 +2875,7 @@ LayerResult GCodeGenerator::process_layer(
 static const auto comment_perimeter = "perimeter"sv;
 static const auto comment_ironing = "ironing"sv;
 static const auto comment_infill = "infill"sv;
+static const auto comment_cff_infill = "cff infill"sv;
 
 void GCodeGenerator::initialize_instance(
     const InstanceToPrint &print_instance,
@@ -3145,7 +3146,6 @@ std::string GCodeGenerator::extrude_infill_ranges(
     const std::vector<InfillRange> &infill_ranges,
     bool is_ironing
 ) {
-    const std::string_view &comment = is_ironing ? comment_ironing : comment_infill;
     size_t nb_infill_ranges = infill_ranges.size();
     size_t cur_infill_range = 0;
 
@@ -3166,11 +3166,15 @@ std::string GCodeGenerator::extrude_infill_ranges(
             this->m_config.apply(infill_range.region->config());
             for (const GCode::SmoothPath &path : infill_range.items) {
                 std::string marker_id;
+                ExtrusionRole role = path[0].path_attributes.role;
+                bool is_external_infill = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::External);
+                bool is_solid_infill    = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Solid);
+                bool is_cff_infill      = false;
+                const std::string_view &comment = is_ironing    ? comment_ironing
+                                                : is_cff_infill ? comment_cff_infill
+                                                :                 comment_infill;
                 if (m_config.gcode_annotations) {
-                    ExtrusionRole role = path[0].path_attributes.role;
-                    bool is_external_infill = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::External);
-                    bool is_solid_infill    = role.ExtrusionRoleModifiers::has(ExtrusionRoleModifier::Solid);
-                    marker_id = "INFILL_PATH " + std::to_string(cur_infill_path) + " EXTERNAL " + std::to_string(is_external_infill) + " SOLID " + std::to_string(is_solid_infill);
+                    marker_id = "INFILL_PATH " + std::to_string(cur_infill_path) + " EXTERNAL " + std::to_string(is_external_infill) + " SOLID " + std::to_string(is_solid_infill) + " CFF " + std::to_string(is_cff_infill);
                     gcode += "; [ START " + marker_id + " ]\n";
                 }
                 gcode += this->extrude_smooth_path(path, false, comment, -1.0);
