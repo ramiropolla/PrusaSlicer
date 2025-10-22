@@ -327,6 +327,8 @@ namespace client
                 // It seems to be doing what the old boost::to_string() did.
 				{
 					std::ostringstream ss;
+					ss.setf(std::ios::fixed, std::ios::floatfield);
+					ss.precision(3);
 					ss << this->d();
 					out = ss.str();
 				}
