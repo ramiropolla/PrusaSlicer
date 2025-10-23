@@ -3115,6 +3115,14 @@ void PrintConfigDef::init_fff_params()
     def->min = 1;
     def->set_default_value(new ConfigOptionInt(1));
 
+    def = this->add("cff_disable_retraction", coBool);
+    def->label = L("Disable retraction for CFF");
+    def->category = L("CFF");
+    def->tooltip = L("Disable retraction for CFF.\n"
+                     "Note that unchecking this option doesn't automatically enable retraction, "
+                     "it merely allows you to enable it under Printers->Extruder #->Retraction.");
+    def->set_default_value(new ConfigOptionBool(true));
+
     def = this->add("cff_perimeters", coInt);
     def->label = L("CFF perimeters");
     def->category = L("CFF");

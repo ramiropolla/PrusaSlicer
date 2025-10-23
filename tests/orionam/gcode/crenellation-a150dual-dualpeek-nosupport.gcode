@@ -23079,6 +23079,7 @@ M107; turn off fans
 ; brim_separation = 0
 ; brim_type = outer_only
 ; brim_width = 6
+; cff_disable_retraction = 1
 ; cff_extruder = 2
 ; cff_infill = 0
 ; cff_infill_acceleration = 0

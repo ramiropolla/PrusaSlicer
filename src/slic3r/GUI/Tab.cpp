@@ -1506,6 +1506,7 @@ void TabPrint::build()
     page = add_options_page(L("CFF"), "cff");
         optgroup = page->new_optgroup(L("CFF"));
         optgroup->append_single_option_line("cff_extruder");
+        optgroup->append_single_option_line("cff_disable_retraction");
 
         optgroup = page->new_optgroup(L("Perimeters"));
         optgroup->append_single_option_line("cff_perimeters");

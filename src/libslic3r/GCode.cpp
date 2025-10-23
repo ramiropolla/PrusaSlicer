@@ -3806,6 +3806,11 @@ bool GCodeGenerator::needs_retraction(const Polyline &travel, ExtrusionRole role
         return false;
     }
 
+    if (role.is_cff() && m_config.cff_disable_retraction.value) {
+        // Skip retraction for CFF if requested
+        return false;
+    }
+
     if (role == ExtrusionRole::SupportMaterial)
         if (const SupportLayer *support_layer = dynamic_cast<const SupportLayer*>(m_layer);
             support_layer != nullptr && ! support_layer->support_islands_bboxes.empty()) {

@@ -777,6 +777,7 @@ PRINT_CONFIG_CLASS_DEFINE(
 
     // CFF
     ((ConfigOptionInt,                  cff_extruder))
+    ((ConfigOptionBool,                 cff_disable_retraction))
     ((ConfigOptionInt,                  cff_perimeters))
     ((ConfigOptionInt,                  innermost_perimeters))
     ((ConfigOptionFloatOrPercent,       cff_perimeter_speed))

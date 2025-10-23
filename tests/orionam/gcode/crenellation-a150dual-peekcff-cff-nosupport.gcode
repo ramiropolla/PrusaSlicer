@@ -10296,9 +10296,7 @@ G1 X4.668 Y3.405 E1.83462 ; perimeter
 G1 X.075 Y3.405 E1.23736 ; perimeter
 ; [ END PERIMETER 1 EXTERNAL 0 CFF 1 ]
 ; [ START PERIMETER 2 EXTERNAL 0 CFF 1 ]
-G1 E-20 F6000 ; retract
 G1 X-6.908 Y-2.007 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X-6.908 Y3.829 E1.57222 ; perimeter
 G1 X-17.092 Y3.829 E2.74358 ; perimeter
@@ -10316,9 +10314,7 @@ G1 X-7.332 Y-3.405 E2.51513 ; perimeter
 G1 X-7.332 Y-2.578 E.22279 ; perimeter
 ; [ END PERIMETER 3 EXTERNAL 0 CFF 1 ]
 ; [ START PERIMETER 4 EXTERNAL 0 CFF 1 ]
-G1 E-20 F6000 ; retract
 G1 X-18.908 Y-3.829 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X-18.908 Y3.829 E2.06307 ; perimeter
 G1 X-28.829 Y3.829 E2.67273 ; perimeter
@@ -10334,9 +10330,7 @@ G1 X-28.405 Y-3.405 E1.83462 ; perimeter
 G1 X-19.407 Y-3.405 E2.42407 ; perimeter
 ; [ END PERIMETER 5 EXTERNAL 0 CFF 1 ]
 ; [ START PERIMETER 6 EXTERNAL 0 CFF 1 ]
-G1 E-20 F6000 ; retract
 G1 X6.908 Y-2.007 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X6.908 Y-3.829 E.49085 ; perimeter
 G1 X17.092 Y-3.829 E2.74358 ; perimeter
@@ -10354,9 +10348,7 @@ G1 X7.332 Y3.405 E2.51513 ; perimeter
 G1 X7.332 Y-2.428 E1.57142 ; perimeter
 ; [ END PERIMETER 7 EXTERNAL 0 CFF 1 ]
 ; [ START PERIMETER 8 EXTERNAL 0 CFF 1 ]
-G1 E-20 F6000 ; retract
 G1 X18.908 Y-3.829 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X28.829 Y-3.829 E2.67273 ; perimeter
 G1 X28.829 Y3.829 E2.06307 ; perimeter
@@ -12751,17 +12743,7 @@ G1 X-24.273 Y3.405 E1.07275 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-24.348 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.96354 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-20.291 Y-3.405 E-1.92708 ; wipe and retract
-G1 X-20.291 Y-1.408 E-.47419 ; wipe and retract
-;WIPE_END
 G1 X-12 Y3.829 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X-16.132 Y3.829 E1.11316 ; perimeter
 G1 X-16.132 Y-3.829 E2.06307 ; perimeter
@@ -12781,17 +12763,7 @@ G1 X-11.925 Y3.405 E.979 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-15.709 Y3.405 E-.88089 ; wipe and retract
-G1 X-15.709 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-8.291 Y-3.405 E-1.76177 ; wipe and retract
-G1 X-8.291 Y-.364 E-.72215 ; wipe and retract
-;WIPE_END
 G1 X0 Y3.829 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X-4.132 Y3.829 E1.11316 ; perimeter
 G1 X-4.132 Y-3.829 E2.06307 ; perimeter
@@ -12811,17 +12783,7 @@ G1 X.075 Y3.405 E.979 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-3.709 Y3.405 E-.88089 ; wipe and retract
-G1 X-3.709 Y-3.405 E-1.61738 ; wipe and retract
-G1 X3.709 Y-3.405 E-1.76178 ; wipe and retract
-G1 X3.709 Y-.364 E-.72214 ; wipe and retract
-;WIPE_END
 G1 X12 Y3.829 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X7.868 Y3.829 E1.11316 ; perimeter
 G1 X7.868 Y-3.829 E2.06307 ; perimeter
@@ -12841,17 +12803,7 @@ G1 X12.075 Y3.405 E.979 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X8.291 Y3.405 E-.88089 ; wipe and retract
-G1 X8.291 Y-3.405 E-1.61738 ; wipe and retract
-G1 X15.709 Y-3.405 E-1.76177 ; wipe and retract
-G1 X15.709 Y-.364 E-.72215 ; wipe and retract
-;WIPE_END
 G1 X24.348 Y3.829 F30000 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
 G1 F2100
 G1 X19.868 Y3.829 E1.20692 ; perimeter
 G1 X19.868 Y-3.829 E2.06307 ; perimeter
@@ -12916,21 +12868,7 @@ G1 X-24.529 Y3.405 E1.00406 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-24.604 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.90274 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-20.802 Y-3.405 E-1.80571 ; wipe and retract
-G1 X-20.802 Y-.641 E-.65636 ; wipe and retract
-;WIPE_END
-G1 X-19.407 Y.068 F30000 ; move to first perimeter point
-G1 X-16.593 Y1.496 ; move to first perimeter point
-G1 X-16.593 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-15.621 Y3.829 E.9755 ; perimeter
 G1 X-15.621 Y-3.829 E2.06307 ; perimeter
@@ -12950,21 +12888,7 @@ G1 X-11.925 Y3.405 E.84134 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-15.198 Y3.405 E-.75953 ; wipe and retract
-G1 X-15.198 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-8.802 Y-3.405 E-1.51905 ; wipe and retract
-G1 X-8.802 Y1.169 E-1.08623 ; wipe and retract
-;WIPE_END
-G1 X-7.407 Y1.591 F30000 ; move to first perimeter point
-G1 X-4.593 Y2.441 ; move to first perimeter point
-G1 X-4.593 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-3.621 Y3.829 E.9755 ; perimeter
 G1 X-3.621 Y-3.829 E2.06307 ; perimeter
@@ -12984,21 +12908,7 @@ G1 X.075 Y3.405 E.84134 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-3.198 Y3.405 E-.75953 ; wipe and retract
-G1 X-3.198 Y-3.405 E-1.61738 ; wipe and retract
-G1 X3.198 Y-3.405 E-1.51905 ; wipe and retract
-G1 X3.198 Y1.169 E-1.08623 ; wipe and retract
-;WIPE_END
-G1 X4.593 Y1.591 F30000 ; move to first perimeter point
-G1 X7.407 Y2.441 ; move to first perimeter point
-G1 X7.407 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X8.379 Y3.829 E.9755 ; perimeter
 G1 X8.379 Y-3.829 E2.06307 ; perimeter
@@ -13018,21 +12928,7 @@ G1 X12.075 Y3.405 E.84134 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X8.802 Y3.405 E-.75953 ; wipe and retract
-G1 X8.802 Y-3.405 E-1.61738 ; wipe and retract
-G1 X15.198 Y-3.405 E-1.51905 ; wipe and retract
-G1 X15.198 Y1.169 E-1.08623 ; wipe and retract
-;WIPE_END
-G1 X16.593 Y1.564 F30000 ; move to first perimeter point
-G1 X19.407 Y2.359 ; move to first perimeter point
-G1 X20.081 Y4.29 ; move to first perimeter point
-G1 X24.604 Y4.29 ; move to first perimeter point
-G1 X24.604 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X24.604 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X20.379 Y3.829 E1.13822 ; perimeter
 G1 X20.379 Y-3.829 E2.06307 ; perimeter
@@ -15203,21 +15099,7 @@ G1 X-24.698 Y3.405 E.95853 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-24.773 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.8626 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.14 Y-3.405 E-1.72544 ; wipe and retract
-G1 X-21.14 Y-.134 E-.77677 ; wipe and retract
-;WIPE_END
-G1 X-19.917 Y.396 F30000 ; move to first perimeter point
-G1 X-16.083 Y2.059 ; move to first perimeter point
-G1 X-16.083 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-15.283 Y3.829 E.88444 ; perimeter
 G1 X-15.283 Y-3.829 E2.06307 ; perimeter
@@ -15237,21 +15119,7 @@ G1 X-11.925 Y3.405 E.75028 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.86 Y3.405 E-.67925 ; wipe and retract
-G1 X-14.86 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.14 Y-3.405 E-1.3585 ; wipe and retract
-G1 X-9.14 Y2.183 E-1.32706 ; wipe and retract
-;WIPE_END
-G1 X-7.917 Y2.403 F30000 ; move to first perimeter point
-G1 X-4.083 Y3.094 ; move to first perimeter point
-G1 X-4.083 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-3.283 Y3.829 E.88444 ; perimeter
 G1 X-3.283 Y-3.829 E2.06307 ; perimeter
@@ -15271,21 +15139,7 @@ G1 X.075 Y3.405 E.75028 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.86 Y3.405 E-.67925 ; wipe and retract
-G1 X-2.86 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.86 Y-3.405 E-1.3585 ; wipe and retract
-G1 X2.86 Y2.183 E-1.32706 ; wipe and retract
-;WIPE_END
-G1 X4.083 Y2.403 F30000 ; move to first perimeter point
-G1 X7.917 Y3.094 ; move to first perimeter point
-G1 X7.917 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X8.717 Y3.829 E.88444 ; perimeter
 G1 X8.717 Y-3.829 E2.06307 ; perimeter
@@ -15305,21 +15159,7 @@ G1 X12.075 Y3.405 E.75028 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.14 Y3.405 E-.67925 ; wipe and retract
-G1 X9.14 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.86 Y-3.405 E-1.3585 ; wipe and retract
-G1 X14.86 Y2.183 E-1.32706 ; wipe and retract
-;WIPE_END
-G1 X16.083 Y2.386 F30000 ; move to first perimeter point
-G1 X19.917 Y3.023 ; move to first perimeter point
-G1 X19.917 Y4.29 ; move to first perimeter point
-G1 X24.773 Y4.29 ; move to first perimeter point
-G1 X24.773 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X24.773 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X20.717 Y3.829 E1.09269 ; perimeter
 G1 X20.717 Y-3.829 E2.06307 ; perimeter
@@ -15384,21 +15224,7 @@ G1 X-24.832 Y3.405 E.92216 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-24.907 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.83078 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.409 Y-3.405 E-1.66155 ; wipe and retract
-G1 X-21.409 Y.269 E-.87248 ; wipe and retract
-;WIPE_END
-G1 X-20.255 Y.705 F30000 ; move to first perimeter point
-G1 X-15.745 Y2.412 ; move to first perimeter point
-G1 X-15.745 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-15.014 Y3.829 E.81197 ; perimeter
 G1 X-15.014 Y-3.829 E2.06307 ; perimeter
@@ -15418,21 +15244,7 @@ G1 X-11.925 Y3.405 E.67781 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.591 Y3.405 E-.61536 ; wipe and retract
-G1 X-14.591 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.409 Y-3.405 E-1.23073 ; wipe and retract
-G1 X-9.409 Y2.99 E-1.51872 ; wipe and retract
-;WIPE_END
-G1 X-8.255 Y3.093 F30000 ; move to first perimeter point
-G1 X-3.745 Y3.495 ; move to first perimeter point
-G1 X-3.745 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-3.014 Y3.829 E.81197 ; perimeter
 G1 X-3.014 Y-3.829 E2.06307 ; perimeter
@@ -15452,21 +15264,7 @@ G1 X.075 Y3.405 E.67781 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.591 Y3.405 E-.61536 ; wipe and retract
-G1 X-2.591 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.591 Y-3.405 E-1.23073 ; wipe and retract
-G1 X2.591 Y2.99 E-1.51872 ; wipe and retract
-;WIPE_END
-G1 X3.745 Y3.093 F30000 ; move to first perimeter point
-G1 X8.255 Y3.495 ; move to first perimeter point
-G1 X8.255 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X8.986 Y3.829 E.81197 ; perimeter
 G1 X8.986 Y-3.829 E2.06307 ; perimeter
@@ -15486,21 +15284,7 @@ G1 X12.075 Y3.405 E.67781 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.409 Y3.405 E-.61536 ; wipe and retract
-G1 X9.409 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.591 Y-3.405 E-1.23073 ; wipe and retract
-G1 X14.591 Y2.99 E-1.51872 ; wipe and retract
-;WIPE_END
-G1 X15.745 Y3.084 F30000 ; move to first perimeter point
-G1 X20.255 Y3.45 ; move to first perimeter point
-G1 X20.255 Y4.29 ; move to first perimeter point
-G1 X24.907 Y4.29 ; move to first perimeter point
-G1 X24.907 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X24.907 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X20.986 Y3.829 E1.05632 ; perimeter
 G1 X20.986 Y-3.829 E2.06307 ; perimeter
@@ -17492,21 +17276,7 @@ G1 X-24.946 Y3.405 E.89172 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.021 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.8037 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.636 Y-3.405 E-1.60764 ; wipe and retract
-G1 X-21.636 Y.61 E-.95347 ; wipe and retract
-;WIPE_END
-G1 X-20.524 Y.981 F30000 ; move to first perimeter point
-G1 X-15.476 Y2.668 ; move to first perimeter point
-G1 X-15.476 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.787 Y3.829 E.75082 ; perimeter
 G1 X-14.787 Y-3.829 E2.06307 ; perimeter
@@ -17526,23 +17296,7 @@ G1 X-11.925 Y3.405 E.61666 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.364 Y3.405 E-.56145 ; wipe and retract
-G1 X-14.364 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.636 Y-3.405 E-1.1229 ; wipe and retract
-G1 X-9.636 Y3.405 E-1.61738 ; wipe and retract
-G1 X-9.902 Y3.405 E-.06308 ; wipe and retract
-;WIPE_END
-G1 X-9.902 Y4.29 F30000 ; move to first perimeter point
-G1 X-8.524 Y3.464 ; move to first perimeter point
-G1 X-3.476 Y3.68 ; move to first perimeter point
-G1 X-3.476 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.787 Y3.829 E.75082 ; perimeter
 G1 X-2.787 Y-3.829 E2.06307 ; perimeter
@@ -17562,23 +17316,7 @@ G1 X.075 Y3.405 E.61666 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.364 Y3.405 E-.56145 ; wipe and retract
-G1 X-2.364 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.364 Y-3.405 E-1.1229 ; wipe and retract
-G1 X2.364 Y3.405 E-1.61738 ; wipe and retract
-G1 X2.098 Y3.405 E-.06308 ; wipe and retract
-;WIPE_END
-G1 X2.098 Y4.29 F30000 ; move to first perimeter point
-G1 X3.476 Y3.464 ; move to first perimeter point
-G1 X8.524 Y3.68 ; move to first perimeter point
-G1 X8.524 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.213 Y3.829 E.75082 ; perimeter
 G1 X9.213 Y-3.829 E2.06307 ; perimeter
@@ -17598,23 +17336,7 @@ G1 X12.075 Y3.405 E.61666 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.636 Y3.405 E-.56145 ; wipe and retract
-G1 X9.636 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.364 Y-3.405 E-1.1229 ; wipe and retract
-G1 X14.364 Y3.405 E-1.61738 ; wipe and retract
-G1 X14.098 Y3.405 E-.06308 ; wipe and retract
-;WIPE_END
-G1 X14.098 Y4.29 F30000 ; move to first perimeter point
-G1 X15.476 Y3.458 ; move to first perimeter point
-G1 X20.524 Y3.654 ; move to first perimeter point
-G1 X20.524 Y4.29 ; move to first perimeter point
-G1 X25.021 Y4.29 ; move to first perimeter point
-G1 X25.021 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.021 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.213 Y3.829 E1.02588 ; perimeter
 G1 X21.213 Y-3.829 E2.06307 ; perimeter
@@ -17679,21 +17401,7 @@ G1 X-25.044 Y3.405 E.86505 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.119 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.78043 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.833 Y-3.405 E-1.56085 ; wipe and retract
-G1 X-21.833 Y.905 E-1.02353 ; wipe and retract
-;WIPE_END
-G1 X-20.751 Y1.227 F30000 ; move to first perimeter point
-G1 X-15.249 Y2.863 ; move to first perimeter point
-G1 X-15.249 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.59 Y3.829 E.69775 ; perimeter
 G1 X-14.59 Y-3.829 E2.06307 ; perimeter
@@ -17713,23 +17421,7 @@ G1 X-11.925 Y3.405 E.56359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.167 Y3.405 E-.51466 ; wipe and retract
-G1 X-14.167 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.833 Y-3.405 E-1.02932 ; wipe and retract
-G1 X-9.833 Y3.405 E-1.61738 ; wipe and retract
-G1 X-10.69 Y3.405 E-.20345 ; wipe and retract
-;WIPE_END
-G1 X-10.69 Y4.29 F30000 ; move to first perimeter point
-G1 X-8.751 Y3.482 ; move to first perimeter point
-G1 X-3.249 Y3.7 ; move to first perimeter point
-G1 X-3.249 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.59 Y3.829 E.69775 ; perimeter
 G1 X-2.59 Y-3.829 E2.06307 ; perimeter
@@ -17749,23 +17441,7 @@ G1 X.075 Y3.405 E.56359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.167 Y3.405 E-.51466 ; wipe and retract
-G1 X-2.167 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.167 Y-3.405 E-1.02933 ; wipe and retract
-G1 X2.167 Y3.405 E-1.61738 ; wipe and retract
-G1 X1.31 Y3.405 E-.20344 ; wipe and retract
-;WIPE_END
-G1 X1.31 Y4.29 F30000 ; move to first perimeter point
-G1 X3.249 Y3.482 ; move to first perimeter point
-G1 X8.751 Y3.7 ; move to first perimeter point
-G1 X8.751 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.41 Y3.829 E.69775 ; perimeter
 G1 X9.41 Y-3.829 E2.06307 ; perimeter
@@ -17785,23 +17461,7 @@ G1 X12.075 Y3.405 E.56359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.833 Y3.405 E-.51466 ; wipe and retract
-G1 X9.833 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.167 Y-3.405 E-1.02932 ; wipe and retract
-G1 X14.167 Y3.405 E-1.61738 ; wipe and retract
-G1 X13.31 Y3.405 E-.20345 ; wipe and retract
-;WIPE_END
-G1 X13.31 Y4.29 F30000 ; move to first perimeter point
-G1 X15.249 Y3.475 ; move to first perimeter point
-G1 X20.751 Y3.672 ; move to first perimeter point
-G1 X20.751 Y4.29 ; move to first perimeter point
-G1 X25.119 Y4.29 ; move to first perimeter point
-G1 X25.119 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.119 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.41 Y3.829 E.99921 ; perimeter
 G1 X21.41 Y-3.829 E2.06307 ; perimeter
@@ -19619,21 +19279,7 @@ G1 X-25.132 Y3.405 E.84161 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.207 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.75953 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.008 Y-3.405 E-1.51929 ; wipe and retract
-G1 X-22.008 Y1.168 E-1.08599 ; wipe and retract
-;WIPE_END
-G1 X-20.949 Y1.45 F30000 ; move to first perimeter point
-G1 X-15.051 Y3.017 ; move to first perimeter point
-G1 X-15.051 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.415 Y3.829 E.6506 ; perimeter
 G1 X-14.415 Y-3.829 E2.06307 ; perimeter
@@ -19653,23 +19299,7 @@ G1 X-11.925 Y3.405 E.51644 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.992 Y3.405 E-.4731 ; wipe and retract
-G1 X-13.992 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.008 Y-3.405 E-.9462 ; wipe and retract
-G1 X-10.008 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.39 Y3.405 E-.32813 ; wipe and retract
-;WIPE_END
-G1 X-11.39 Y4.29 F30000 ; move to first perimeter point
-G1 X-8.949 Y3.496 ; move to first perimeter point
-G1 X-3.051 Y3.715 ; move to first perimeter point
-G1 X-3.051 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.415 Y3.829 E.6506 ; perimeter
 G1 X-2.415 Y-3.829 E2.06307 ; perimeter
@@ -19689,23 +19319,7 @@ G1 X.075 Y3.405 E.51644 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.992 Y3.405 E-.4731 ; wipe and retract
-G1 X-1.992 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.992 Y-3.405 E-.9462 ; wipe and retract
-G1 X1.992 Y3.405 E-1.61738 ; wipe and retract
-G1 X.61 Y3.405 E-.32813 ; wipe and retract
-;WIPE_END
-G1 X.61 Y4.29 F30000 ; move to first perimeter point
-G1 X3.051 Y3.496 ; move to first perimeter point
-G1 X8.949 Y3.715 ; move to first perimeter point
-G1 X8.949 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.585 Y3.829 E.6506 ; perimeter
 G1 X9.585 Y-3.829 E2.06307 ; perimeter
@@ -19725,23 +19339,7 @@ G1 X12.075 Y3.405 E.51644 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.008 Y3.405 E-.4731 ; wipe and retract
-G1 X10.008 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.992 Y-3.405 E-.9462 ; wipe and retract
-G1 X13.992 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.61 Y3.405 E-.32813 ; wipe and retract
-;WIPE_END
-G1 X12.61 Y4.29 F30000 ; move to first perimeter point
-G1 X15.051 Y3.487 ; move to first perimeter point
-G1 X20.949 Y3.685 ; move to first perimeter point
-G1 X20.949 Y4.29 ; move to first perimeter point
-G1 X25.207 Y4.29 ; move to first perimeter point
-G1 X25.207 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.207 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.585 Y3.829 E.97577 ; perimeter
 G1 X21.585 Y-3.829 E2.06307 ; perimeter
@@ -19806,21 +19404,7 @@ G1 X-25.211 Y3.405 E.82033 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.286 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.74076 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.166 Y-3.405 E-1.48176 ; wipe and retract
-G1 X-22.166 Y1.405 E-1.14229 ; wipe and retract
-;WIPE_END
-G1 X-21.124 Y1.654 F30000 ; move to first perimeter point
-G1 X-14.876 Y3.143 ; move to first perimeter point
-G1 X-14.876 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.257 Y3.829 E.60804 ; perimeter
 G1 X-14.257 Y-3.829 E2.06307 ; perimeter
@@ -19840,24 +19424,7 @@ G1 X-11.925 Y3.405 E.47388 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.834 Y3.405 E-.43557 ; wipe and retract
-G1 X-13.834 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.166 Y-3.405 E-.87115 ; wipe and retract
-G1 X-10.166 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.41776 ; wipe and retract
-;WIPE_END
-G1 E-.02295 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.124 Y3.505 ; move to first perimeter point
-G1 X-2.876 Y3.726 ; move to first perimeter point
-G1 X-2.876 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.257 Y3.829 E.60804 ; perimeter
 G1 X-2.257 Y-3.829 E2.06307 ; perimeter
@@ -19877,24 +19444,7 @@ G1 X.075 Y3.405 E.47388 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.834 Y3.405 E-.43558 ; wipe and retract
-G1 X-1.834 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.834 Y-3.405 E-.87115 ; wipe and retract
-G1 X1.834 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.41776 ; wipe and retract
-;WIPE_END
-G1 E-.02294 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.876 Y3.505 ; move to first perimeter point
-G1 X9.124 Y3.726 ; move to first perimeter point
-G1 X9.124 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.743 Y3.829 E.60804 ; perimeter
 G1 X9.743 Y-3.829 E2.06307 ; perimeter
@@ -19914,24 +19464,7 @@ G1 X12.075 Y3.405 E.47388 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.166 Y3.405 E-.43557 ; wipe and retract
-G1 X10.166 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.834 Y-3.405 E-.87115 ; wipe and retract
-G1 X13.834 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.41776 ; wipe and retract
-;WIPE_END
-G1 E-.02295 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.876 Y3.495 ; move to first perimeter point
-G1 X21.124 Y3.695 ; move to first perimeter point
-G1 X21.124 Y4.29 ; move to first perimeter point
-G1 X25.286 Y4.29 ; move to first perimeter point
-G1 X25.286 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.286 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.743 Y3.829 E.95449 ; perimeter
 G1 X21.743 Y-3.829 E2.06307 ; perimeter
@@ -21611,21 +21144,7 @@ G1 X-25.282 Y3.405 E.8012 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.357 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.7239 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.308 Y-3.405 E-1.44804 ; wipe and retract
-G1 X-22.308 Y1.618 E-1.19287 ; wipe and retract
-;WIPE_END
-G1 X-21.282 Y1.838 F30000 ; move to first perimeter point
-G1 X-14.718 Y3.246 ; move to first perimeter point
-G1 X-14.718 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.115 Y3.829 E.56978 ; perimeter
 G1 X-14.115 Y-3.829 E2.06307 ; perimeter
@@ -21645,24 +21164,7 @@ G1 X-11.925 Y3.405 E.43562 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.692 Y3.405 E-.40185 ; wipe and retract
-G1 X-13.692 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.308 Y-3.405 E-.8037 ; wipe and retract
-G1 X-10.308 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.38404 ; wipe and retract
-;WIPE_END
-G1 E-.15784 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.282 Y3.499 ; move to first perimeter point
-G1 X-2.718 Y3.732 ; move to first perimeter point
-G1 X-2.718 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.115 Y3.829 E.56978 ; perimeter
 G1 X-2.115 Y-3.829 E2.06307 ; perimeter
@@ -21682,24 +21184,7 @@ G1 X.075 Y3.405 E.43562 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.692 Y3.405 E-.40185 ; wipe and retract
-G1 X-1.692 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.692 Y-3.405 E-.8037 ; wipe and retract
-G1 X1.692 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.38404 ; wipe and retract
-;WIPE_END
-G1 E-.15784 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.718 Y3.499 ; move to first perimeter point
-G1 X9.282 Y3.732 ; move to first perimeter point
-G1 X9.282 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.885 Y3.829 E.56978 ; perimeter
 G1 X9.885 Y-3.829 E2.06307 ; perimeter
@@ -21719,24 +21204,7 @@ G1 X12.075 Y3.405 E.43562 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.308 Y3.405 E-.40185 ; wipe and retract
-G1 X10.308 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.692 Y-3.405 E-.8037 ; wipe and retract
-G1 X13.692 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.38404 ; wipe and retract
-;WIPE_END
-G1 E-.15784 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.718 Y3.489 ; move to first perimeter point
-G1 X21.282 Y3.699 ; move to first perimeter point
-G1 X21.282 Y4.29 ; move to first perimeter point
-G1 X25.357 Y4.29 ; move to first perimeter point
-G1 X25.357 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.357 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.885 Y3.829 E.93536 ; perimeter
 G1 X21.885 Y-3.829 E2.06307 ; perimeter
@@ -21801,21 +21269,7 @@ G1 X-25.346 Y3.405 E.78396 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.421 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.7087 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.436 Y-3.405 E-1.41764 ; wipe and retract
-G1 X-22.436 Y1.81 E-1.23847 ; wipe and retract
-;WIPE_END
-G1 X-21.424 Y2.006 F30000 ; move to first perimeter point
-G1 X-14.576 Y3.33 ; move to first perimeter point
-G1 X-14.577 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.987 Y3.829 E.5353 ; perimeter
 G1 X-13.987 Y-3.829 E2.06307 ; perimeter
@@ -21835,24 +21289,7 @@ G1 X-11.925 Y3.405 E.40114 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.564 Y3.405 E-.37145 ; wipe and retract
-G1 X-13.564 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.436 Y-3.405 E-.7429 ; wipe and retract
-G1 X-10.436 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.35364 ; wipe and retract
-;WIPE_END
-G1 E-.27944 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.424 Y3.494 ; move to first perimeter point
-G1 X-2.576 Y3.737 ; move to first perimeter point
-G1 X-2.577 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.987 Y3.829 E.5353 ; perimeter
 G1 X-1.987 Y-3.829 E2.06307 ; perimeter
@@ -21872,24 +21309,7 @@ G1 X.075 Y3.405 E.40114 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.564 Y3.405 E-.37145 ; wipe and retract
-G1 X-1.564 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.564 Y-3.405 E-.7429 ; wipe and retract
-G1 X1.564 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.35364 ; wipe and retract
-;WIPE_END
-G1 E-.27944 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.576 Y3.494 ; move to first perimeter point
-G1 X9.424 Y3.737 ; move to first perimeter point
-G1 X9.423 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.013 Y3.829 E.5353 ; perimeter
 G1 X10.013 Y-3.829 E2.06307 ; perimeter
@@ -21909,24 +21329,7 @@ G1 X12.075 Y3.405 E.40114 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.436 Y3.405 E-.37145 ; wipe and retract
-G1 X10.436 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.564 Y-3.405 E-.7429 ; wipe and retract
-G1 X13.564 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.35364 ; wipe and retract
-;WIPE_END
-G1 E-.27944 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.576 Y3.484 ; move to first perimeter point
-G1 X21.424 Y3.702 ; move to first perimeter point
-G1 X21.423 Y4.29 ; move to first perimeter point
-G1 X25.421 Y4.29 ; move to first perimeter point
-G1 X25.421 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.421 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.013 Y3.829 E.91812 ; perimeter
 G1 X22.013 Y-3.829 E2.06307 ; perimeter
@@ -23496,21 +22899,7 @@ G1 X-25.405 Y3.405 E.76779 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.48 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.69469 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.555 Y-3.405 E-1.38938 ; wipe and retract
-G1 X-22.555 Y1.988 E-1.28074 ; wipe and retract
-;WIPE_END
-G1 X-21.551 Y2.163 F30000 ; move to first perimeter point
-G1 X-14.449 Y3.402 ; move to first perimeter point
-G1 X-14.449 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.868 Y3.829 E.50324 ; perimeter
 G1 X-13.868 Y-3.829 E2.06307 ; perimeter
@@ -23530,24 +22919,7 @@ G1 X-11.925 Y3.405 E.36908 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.445 Y3.405 E-.34319 ; wipe and retract
-G1 X-13.445 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.555 Y-3.405 E-.68638 ; wipe and retract
-G1 X-10.555 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.32538 ; wipe and retract
-;WIPE_END
-G1 E-.39248 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.551 Y3.489 ; move to first perimeter point
-G1 X-2.449 Y3.742 ; move to first perimeter point
-G1 X-2.449 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.868 Y3.829 E.50324 ; perimeter
 G1 X-1.868 Y-3.829 E2.06307 ; perimeter
@@ -23567,24 +22939,7 @@ G1 X.075 Y3.405 E.36908 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.445 Y3.405 E-.34319 ; wipe and retract
-G1 X-1.445 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.445 Y-3.405 E-.68638 ; wipe and retract
-G1 X1.445 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.32538 ; wipe and retract
-;WIPE_END
-G1 E-.39248 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.449 Y3.489 ; move to first perimeter point
-G1 X9.551 Y3.742 ; move to first perimeter point
-G1 X9.551 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.132 Y3.829 E.50324 ; perimeter
 G1 X10.132 Y-3.829 E2.06307 ; perimeter
@@ -23604,24 +22959,7 @@ G1 X12.075 Y3.405 E.36908 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.555 Y3.405 E-.34319 ; wipe and retract
-G1 X10.555 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.445 Y-3.405 E-.68638 ; wipe and retract
-G1 X13.445 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.32537 ; wipe and retract
-;WIPE_END
-G1 E-.39249 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.449 Y3.48 ; move to first perimeter point
-G1 X21.551 Y3.704 ; move to first perimeter point
-G1 X21.551 Y4.29 ; move to first perimeter point
-G1 X25.48 Y4.29 ; move to first perimeter point
-G1 X25.48 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.48 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.132 Y3.829 E.90195 ; perimeter
 G1 X22.132 Y-3.829 E2.06307 ; perimeter
@@ -23686,21 +23024,7 @@ G1 X-25.46 Y3.405 E.75298 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.535 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.68163 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.665 Y-3.405 E-1.36325 ; wipe and retract
-G1 X-22.665 Y2.153 E-1.31993 ; wipe and retract
-;WIPE_END
-G1 X-21.67 Y2.309 F30000 ; move to first perimeter point
-G1 X-14.33 Y3.463 ; move to first perimeter point
-G1 X-14.33 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.758 Y3.829 E.47361 ; perimeter
 G1 X-13.758 Y-3.829 E2.06307 ; perimeter
@@ -23720,24 +23044,7 @@ G1 X-11.925 Y3.405 E.33945 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.335 Y3.405 E-.31706 ; wipe and retract
-G1 X-13.335 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.665 Y-3.405 E-.63412 ; wipe and retract
-G1 X-10.665 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.29925 ; wipe and retract
-;WIPE_END
-G1 E-.497 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.67 Y3.485 ; move to first perimeter point
-G1 X-2.33 Y3.746 ; move to first perimeter point
-G1 X-2.33 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.758 Y3.829 E.47361 ; perimeter
 G1 X-1.758 Y-3.829 E2.06307 ; perimeter
@@ -23757,24 +23064,7 @@ G1 X.075 Y3.405 E.33945 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.335 Y3.405 E-.31706 ; wipe and retract
-G1 X-1.335 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.335 Y-3.405 E-.63412 ; wipe and retract
-G1 X1.335 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.29925 ; wipe and retract
-;WIPE_END
-G1 E-.497 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.33 Y3.485 ; move to first perimeter point
-G1 X9.67 Y3.746 ; move to first perimeter point
-G1 X9.67 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.242 Y3.829 E.47361 ; perimeter
 G1 X10.242 Y-3.829 E2.06307 ; perimeter
@@ -23794,24 +23084,7 @@ G1 X12.075 Y3.405 E.33945 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.665 Y3.405 E-.31706 ; wipe and retract
-G1 X10.665 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.335 Y-3.405 E-.63412 ; wipe and retract
-G1 X13.335 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.29925 ; wipe and retract
-;WIPE_END
-G1 E-.497 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.33 Y3.476 ; move to first perimeter point
-G1 X21.67 Y3.707 ; move to first perimeter point
-G1 X21.67 Y4.29 ; move to first perimeter point
-G1 X25.535 Y4.29 ; move to first perimeter point
-G1 X25.535 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.535 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.242 Y3.829 E.88714 ; perimeter
 G1 X22.242 Y-3.829 E2.06307 ; perimeter
@@ -25289,21 +24562,7 @@ G1 X-25.51 Y3.405 E.73977 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.585 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.66975 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.764 Y-3.405 E-1.33974 ; wipe and retract
-G1 X-22.764 Y2.302 E-1.35532 ; wipe and retract
-;WIPE_END
-G1 X-21.781 Y2.441 F30000 ; move to first perimeter point
-G1 X-14.219 Y3.514 ; move to first perimeter point
-G1 X-14.219 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.66 Y3.829 E.44721 ; perimeter
 G1 X-13.66 Y-3.829 E2.06307 ; perimeter
@@ -25323,24 +24582,7 @@ G1 X-11.925 Y3.405 E.31277 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.236 Y3.405 E-.29355 ; wipe and retract
-G1 X-13.236 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.764 Y-3.405 E-.5871 ; wipe and retract
-G1 X-10.764 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.27574 ; wipe and retract
-;WIPE_END
-G1 E-.59104 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.781 Y3.481 ; move to first perimeter point
-G1 X-2.219 Y3.75 ; move to first perimeter point
-G1 X-2.219 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.66 Y3.829 E.44721 ; perimeter
 G1 X-1.66 Y-3.829 E2.06307 ; perimeter
@@ -25360,24 +24602,7 @@ G1 X.075 Y3.405 E.31277 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.236 Y3.405 E-.29355 ; wipe and retract
-G1 X-1.236 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.236 Y-3.405 E-.5871 ; wipe and retract
-G1 X1.236 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.27574 ; wipe and retract
-;WIPE_END
-G1 E-.59104 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.219 Y3.481 ; move to first perimeter point
-G1 X9.781 Y3.75 ; move to first perimeter point
-G1 X9.781 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.34 Y3.829 E.44721 ; perimeter
 G1 X10.34 Y-3.829 E2.06307 ; perimeter
@@ -25397,24 +24622,7 @@ G1 X12.075 Y3.405 E.31277 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.764 Y3.405 E-.29355 ; wipe and retract
-G1 X10.764 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.236 Y-3.405 E-.5871 ; wipe and retract
-G1 X13.236 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.27574 ; wipe and retract
-;WIPE_END
-G1 E-.59104 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.219 Y3.472 ; move to first perimeter point
-G1 X21.781 Y3.709 ; move to first perimeter point
-G1 X21.781 Y4.29 ; move to first perimeter point
-G1 X25.585 Y4.29 ; move to first perimeter point
-G1 X25.585 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.585 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.34 Y3.829 E.87421 ; perimeter
 G1 X22.34 Y-3.829 E2.06307 ; perimeter
@@ -25479,21 +24687,7 @@ G1 X-25.556 Y3.405 E.72711 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.631 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.65883 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.857 Y-3.405 E-1.31765 ; wipe and retract
-G1 X-22.857 Y2.441 E-1.38833 ; wipe and retract
-;WIPE_END
-G1 X-21.879 Y2.566 F30000 ; move to first perimeter point
-G1 X-14.121 Y3.558 ; move to first perimeter point
-G1 X-14.121 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.566 Y3.829 E.42188 ; perimeter
 G1 X-13.566 Y-3.829 E2.06307 ; perimeter
@@ -25513,24 +24707,7 @@ G1 X-11.925 Y3.405 E.28772 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.143 Y3.405 E-.27146 ; wipe and retract
-G1 X-13.143 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.857 Y-3.405 E-.54292 ; wipe and retract
-G1 X-10.857 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.25365 ; wipe and retract
-;WIPE_END
-G1 E-.6794 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.879 Y3.478 ; move to first perimeter point
-G1 X-2.121 Y3.753 ; move to first perimeter point
-G1 X-2.121 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.566 Y3.829 E.42188 ; perimeter
 G1 X-1.566 Y-3.829 E2.06307 ; perimeter
@@ -25550,24 +24727,7 @@ G1 X.075 Y3.405 E.28772 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.143 Y3.405 E-.27146 ; wipe and retract
-G1 X-1.143 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.143 Y-3.405 E-.54293 ; wipe and retract
-G1 X1.143 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.25365 ; wipe and retract
-;WIPE_END
-G1 E-.67939 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.121 Y3.478 ; move to first perimeter point
-G1 X9.879 Y3.753 ; move to first perimeter point
-G1 X9.879 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.434 Y3.829 E.42188 ; perimeter
 G1 X10.434 Y-3.829 E2.06307 ; perimeter
@@ -25587,24 +24747,7 @@ G1 X12.075 Y3.405 E.28772 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.857 Y3.405 E-.27146 ; wipe and retract
-G1 X10.857 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.143 Y-3.405 E-.54292 ; wipe and retract
-G1 X13.143 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.25365 ; wipe and retract
-;WIPE_END
-G1 E-.6794 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.121 Y3.469 ; move to first perimeter point
-G1 X21.879 Y3.711 ; move to first perimeter point
-G1 X21.879 Y4.29 ; move to first perimeter point
-G1 X25.631 Y4.29 ; move to first perimeter point
-G1 X25.631 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.631 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.434 Y3.829 E.86127 ; perimeter
 G1 X22.434 Y-3.829 E2.06307 ; perimeter
@@ -26890,21 +26033,7 @@ G1 X-25.599 Y3.405 E.7158 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.674 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.64861 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.942 Y-3.405 E-1.29746 ; wipe and retract
-G1 X-22.942 Y2.569 E-1.41874 ; wipe and retract
-;WIPE_END
-G1 X-21.972 Y2.681 F30000 ; move to first perimeter point
-G1 X-14.028 Y3.595 ; move to first perimeter point
-G1 X-14.028 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.481 Y3.829 E.39898 ; perimeter
 G1 X-13.481 Y-3.829 E2.06307 ; perimeter
@@ -26924,24 +26053,7 @@ G1 X-11.925 Y3.405 E.26482 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.058 Y3.405 E-.25127 ; wipe and retract
-G1 X-13.058 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.942 Y-3.405 E-.50255 ; wipe and retract
-G1 X-10.942 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.23346 ; wipe and retract
-;WIPE_END
-G1 E-.76015 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.972 Y3.474 ; move to first perimeter point
-G1 X-2.028 Y3.757 ; move to first perimeter point
-G1 X-2.028 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.481 Y3.829 E.39898 ; perimeter
 G1 X-1.481 Y-3.829 E2.06307 ; perimeter
@@ -26961,24 +26073,7 @@ G1 X.075 Y3.405 E.26482 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.058 Y3.405 E-.25128 ; wipe and retract
-G1 X-1.058 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.058 Y-3.405 E-.50255 ; wipe and retract
-G1 X1.058 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.23346 ; wipe and retract
-;WIPE_END
-G1 E-.76014 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.028 Y3.474 ; move to first perimeter point
-G1 X9.972 Y3.757 ; move to first perimeter point
-G1 X9.972 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.519 Y3.829 E.39898 ; perimeter
 G1 X10.519 Y-3.829 E2.06307 ; perimeter
@@ -26998,24 +26093,7 @@ G1 X12.075 Y3.405 E.26482 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.942 Y3.405 E-.25127 ; wipe and retract
-G1 X10.942 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.058 Y-3.405 E-.50255 ; wipe and retract
-G1 X13.058 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.23346 ; wipe and retract
-;WIPE_END
-G1 E-.76015 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.028 Y3.466 ; move to first perimeter point
-G1 X21.972 Y3.713 ; move to first perimeter point
-G1 X21.972 Y4.29 ; move to first perimeter point
-G1 X25.674 Y4.29 ; move to first perimeter point
-G1 X25.674 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.674 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.519 Y3.829 E.84996 ; perimeter
 G1 X22.519 Y-3.829 E2.06307 ; perimeter
@@ -27080,21 +26158,7 @@ G1 X-25.638 Y3.405 E.70529 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.713 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.63935 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.02 Y-3.405 E-1.27894 ; wipe and retract
-G1 X-23.02 Y2.686 E-1.44652 ; wipe and retract
-;WIPE_END
-G1 X-22.057 Y2.786 F30000 ; move to first perimeter point
-G1 X-13.943 Y3.627 ; move to first perimeter point
-G1 X-13.943 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.404 Y3.829 E.37824 ; perimeter
 G1 X-13.404 Y-3.829 E2.06307 ; perimeter
@@ -27114,24 +26178,7 @@ G1 X-11.925 Y3.405 E.24381 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.98 Y3.405 E-.23275 ; wipe and retract
-G1 X-12.98 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.02 Y-3.405 E-.4655 ; wipe and retract
-G1 X-11.02 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.21494 ; wipe and retract
-;WIPE_END
-G1 E-.83424 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.057 Y3.471 ; move to first perimeter point
-G1 X-1.943 Y3.76 ; move to first perimeter point
-G1 X-1.943 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.404 Y3.829 E.37824 ; perimeter
 G1 X-1.404 Y-3.829 E2.06307 ; perimeter
@@ -27151,24 +26198,7 @@ G1 X.075 Y3.405 E.24381 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.98 Y3.405 E-.23275 ; wipe and retract
-G1 X-.98 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.98 Y-3.405 E-.4655 ; wipe and retract
-G1 X.98 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.21494 ; wipe and retract
-;WIPE_END
-G1 E-.83424 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.943 Y3.471 ; move to first perimeter point
-G1 X10.057 Y3.76 ; move to first perimeter point
-G1 X10.057 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.596 Y3.829 E.37824 ; perimeter
 G1 X10.596 Y-3.829 E2.06307 ; perimeter
@@ -27188,24 +26218,7 @@ G1 X12.075 Y3.405 E.24381 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.02 Y3.405 E-.23275 ; wipe and retract
-G1 X11.02 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.98 Y-3.405 E-.4655 ; wipe and retract
-G1 X12.98 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.21494 ; wipe and retract
-;WIPE_END
-G1 E-.83424 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.943 Y3.463 ; move to first perimeter point
-G1 X22.057 Y3.715 ; move to first perimeter point
-G1 X22.057 Y4.29 ; move to first perimeter point
-G1 X25.713 Y4.29 ; move to first perimeter point
-G1 X25.713 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.713 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.596 Y3.829 E.83972 ; perimeter
 G1 X22.596 Y-3.829 E2.06307 ; perimeter
@@ -28327,21 +27340,7 @@ G1 X-25.675 Y3.405 E.69532 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.75 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.63056 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.094 Y-3.405 E-1.26136 ; wipe and retract
-G1 X-23.094 Y2.797 E-1.47289 ; wipe and retract
-;WIPE_END
-G1 X-22.135 Y2.886 F30000 ; move to first perimeter point
-G1 X-13.865 Y3.655 ; move to first perimeter point
-G1 X-13.865 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.33 Y3.829 E.3583 ; perimeter
 G1 X-13.33 Y-3.829 E2.06307 ; perimeter
@@ -28361,24 +27360,7 @@ G1 X-11.925 Y3.405 E.22387 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.906 Y3.405 E-.21518 ; wipe and retract
-G1 X-12.906 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.094 Y-3.405 E-.43035 ; wipe and retract
-G1 X-11.094 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.19736 ; wipe and retract
-;WIPE_END
-G1 E-.90454 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.135 Y3.469 ; move to first perimeter point
-G1 X-1.865 Y3.762 ; move to first perimeter point
-G1 X-1.865 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.33 Y3.829 E.3583 ; perimeter
 G1 X-1.33 Y-3.829 E2.06307 ; perimeter
@@ -28398,24 +27380,7 @@ G1 X.075 Y3.405 E.22387 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.906 Y3.405 E-.21518 ; wipe and retract
-G1 X-.906 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.906 Y-3.405 E-.43035 ; wipe and retract
-G1 X.906 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.19736 ; wipe and retract
-;WIPE_END
-G1 E-.90454 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.865 Y3.469 ; move to first perimeter point
-G1 X10.135 Y3.762 ; move to first perimeter point
-G1 X10.135 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.67 Y3.829 E.3583 ; perimeter
 G1 X10.67 Y-3.829 E2.06307 ; perimeter
@@ -28435,24 +27400,7 @@ G1 X12.075 Y3.405 E.22387 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.094 Y3.405 E-.21518 ; wipe and retract
-G1 X11.094 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.906 Y-3.405 E-.43035 ; wipe and retract
-G1 X12.906 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.19736 ; wipe and retract
-;WIPE_END
-G1 E-.90454 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.865 Y3.46 ; move to first perimeter point
-G1 X22.135 Y3.717 ; move to first perimeter point
-G1 X22.135 Y4.29 ; move to first perimeter point
-G1 X25.75 Y4.29 ; move to first perimeter point
-G1 X25.75 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.75 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.67 Y3.829 E.82975 ; perimeter
 G1 X22.67 Y-3.829 E2.06307 ; perimeter
@@ -28517,21 +27465,7 @@ G1 X-25.707 Y3.405 E.6867 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.782 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.62296 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.158 Y-3.405 E-1.24616 ; wipe and retract
-G1 X-23.158 Y2.893 E-1.49569 ; wipe and retract
-;WIPE_END
-G1 X-22.209 Y2.973 F30000 ; move to first perimeter point
-G1 X-13.791 Y3.678 ; move to first perimeter point
-G1 X-13.791 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.265 Y3.829 E.34079 ; perimeter
 G1 X-13.265 Y-3.829 E2.06307 ; perimeter
@@ -28551,24 +27485,7 @@ G1 X-11.925 Y3.405 E.20663 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.842 Y3.405 E-.19998 ; wipe and retract
-G1 X-12.842 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.158 Y-3.405 E-.39995 ; wipe and retract
-G1 X-11.158 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.18216 ; wipe and retract
-;WIPE_END
-G1 E-.96534 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.209 Y3.466 ; move to first perimeter point
-G1 X-1.791 Y3.765 ; move to first perimeter point
-G1 X-1.791 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.265 Y3.829 E.34079 ; perimeter
 G1 X-1.265 Y-3.829 E2.06307 ; perimeter
@@ -28588,24 +27505,7 @@ G1 X.075 Y3.405 E.20663 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.842 Y3.405 E-.19998 ; wipe and retract
-G1 X-.842 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.842 Y-3.405 E-.39995 ; wipe and retract
-G1 X.842 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.18216 ; wipe and retract
-;WIPE_END
-G1 E-.96534 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.791 Y3.466 ; move to first perimeter point
-G1 X10.209 Y3.765 ; move to first perimeter point
-G1 X10.209 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.735 Y3.829 E.34079 ; perimeter
 G1 X10.735 Y-3.829 E2.06307 ; perimeter
@@ -28625,24 +27525,7 @@ G1 X12.075 Y3.405 E.20663 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.158 Y3.405 E-.19998 ; wipe and retract
-G1 X11.158 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.842 Y-3.405 E-.39995 ; wipe and retract
-G1 X12.842 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.18216 ; wipe and retract
-;WIPE_END
-G1 E-.96534 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.791 Y3.458 ; move to first perimeter point
-G1 X22.209 Y3.718 ; move to first perimeter point
-G1 X22.209 Y4.29 ; move to first perimeter point
-G1 X25.782 Y4.29 ; move to first perimeter point
-G1 X25.782 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.782 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.735 Y3.829 E.82086 ; perimeter
 G1 X22.735 Y-3.829 E2.06307 ; perimeter
@@ -29709,21 +28592,7 @@ G1 X-25.738 Y3.405 E.67808 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.813 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.6156 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.221 Y-3.405 E-1.2312 ; wipe and retract
-G1 X-23.221 Y2.987 E-1.51801 ; wipe and retract
-;WIPE_END
-G1 X-22.273 Y3.058 F30000 ; move to first perimeter point
-G1 X-13.727 Y3.699 ; move to first perimeter point
-G1 X-13.727 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.203 Y3.829 E.32409 ; perimeter
 G1 X-13.203 Y-3.829 E2.06307 ; perimeter
@@ -29743,24 +28612,7 @@ G1 X-11.925 Y3.405 E.18966 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.779 Y3.405 E-.18501 ; wipe and retract
-G1 X-12.779 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.221 Y-3.405 E-.37002 ; wipe and retract
-G1 X-11.221 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.1672 ; wipe and retract
-;WIPE_END
-G1 E-1.0252 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.273 Y3.464 ; move to first perimeter point
-G1 X-1.727 Y3.767 ; move to first perimeter point
-G1 X-1.727 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.203 Y3.829 E.32409 ; perimeter
 G1 X-1.203 Y-3.829 E2.06307 ; perimeter
@@ -29780,24 +28632,7 @@ G1 X.075 Y3.405 E.18966 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.779 Y3.405 E-.18501 ; wipe and retract
-G1 X-.779 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.779 Y-3.405 E-.37003 ; wipe and retract
-G1 X.779 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.1672 ; wipe and retract
-;WIPE_END
-G1 E-1.02519 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.727 Y3.464 ; move to first perimeter point
-G1 X10.273 Y3.767 ; move to first perimeter point
-G1 X10.273 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.797 Y3.829 E.32409 ; perimeter
 G1 X10.797 Y-3.829 E2.06307 ; perimeter
@@ -29817,24 +28652,7 @@ G1 X12.075 Y3.405 E.18966 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.221 Y3.405 E-.18501 ; wipe and retract
-G1 X11.221 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.779 Y-3.405 E-.37002 ; wipe and retract
-G1 X12.779 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.1672 ; wipe and retract
-;WIPE_END
-G1 E-1.0252 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.727 Y3.456 ; move to first perimeter point
-G1 X22.273 Y3.719 ; move to first perimeter point
-G1 X22.273 Y4.29 ; move to first perimeter point
-G1 X25.813 Y4.29 ; move to first perimeter point
-G1 X25.813 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.813 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.797 Y3.829 E.81251 ; perimeter
 G1 X22.797 Y-3.829 E2.06307 ; perimeter
@@ -29899,21 +28717,7 @@ G1 X-25.765 Y3.405 E.67081 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.84 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.60919 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.275 Y-3.405 E-1.21837 ; wipe and retract
-G1 X-23.275 Y3.068 E-1.53725 ; wipe and retract
-;WIPE_END
-G1 X-22.336 Y3.068 F30000 ; move to first perimeter point
-G1 X-13.664 Y3.716 ; move to first perimeter point
-G1 X-13.664 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.148 Y3.829 E.30927 ; perimeter
 G1 X-13.148 Y-3.829 E2.06307 ; perimeter
@@ -29933,24 +28737,7 @@ G1 X-11.925 Y3.405 E.17511 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.725 Y3.405 E-.17219 ; wipe and retract
-G1 X-12.725 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.275 Y-3.405 E-.34437 ; wipe and retract
-G1 X-11.275 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.15438 ; wipe and retract
-;WIPE_END
-G1 E-1.07649 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.336 Y3.461 ; move to first perimeter point
-G1 X-1.664 Y3.77 ; move to first perimeter point
-G1 X-1.664 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.148 Y3.829 E.30927 ; perimeter
 G1 X-1.148 Y-3.829 E2.06307 ; perimeter
@@ -29970,24 +28757,7 @@ G1 X.075 Y3.405 E.17511 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.725 Y3.405 E-.17219 ; wipe and retract
-G1 X-.725 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.725 Y-3.405 E-.34438 ; wipe and retract
-G1 X.725 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.15437 ; wipe and retract
-;WIPE_END
-G1 E-1.07649 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.664 Y3.461 ; move to first perimeter point
-G1 X10.336 Y3.77 ; move to first perimeter point
-G1 X10.336 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.852 Y3.829 E.30927 ; perimeter
 G1 X10.852 Y-3.829 E2.06307 ; perimeter
@@ -30007,24 +28777,7 @@ G1 X12.075 Y3.405 E.17511 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.275 Y3.405 E-.17219 ; wipe and retract
-G1 X11.275 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.725 Y-3.405 E-.34437 ; wipe and retract
-G1 X12.725 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.15437 ; wipe and retract
-;WIPE_END
-G1 E-1.0765 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.664 Y3.454 ; move to first perimeter point
-G1 X22.336 Y3.721 ; move to first perimeter point
-G1 X22.336 Y4.29 ; move to first perimeter point
-G1 X25.84 Y4.29 ; move to first perimeter point
-G1 X25.84 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.84 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.852 Y3.829 E.80497 ; perimeter
 G1 X22.852 Y-3.829 E2.06307 ; perimeter
@@ -31085,21 +29838,7 @@ G1 X-25.791 Y3.405 E.66407 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.866 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.60301 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.326 Y-3.405 E-1.20626 ; wipe and retract
-G1 X-23.326 Y3.145 E-1.55554 ; wipe and retract
-;WIPE_END
-G1 X-22.39 Y3.145 F30000 ; move to first perimeter point
-G1 X-13.61 Y3.731 ; move to first perimeter point
-G1 X-13.61 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.097 Y3.829 E.29553 ; perimeter
 G1 X-13.097 Y-3.829 E2.06307 ; perimeter
@@ -31119,24 +29858,7 @@ G1 X-11.925 Y3.405 E.16137 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.674 Y3.405 E-.16007 ; wipe and retract
-G1 X-12.674 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.326 Y-3.405 E-.32015 ; wipe and retract
-G1 X-11.326 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.14226 ; wipe and retract
-;WIPE_END
-G1 E-1.12495 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.39 Y3.46 ; move to first perimeter point
-G1 X-1.61 Y3.771 ; move to first perimeter point
-G1 X-1.61 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.097 Y3.829 E.29553 ; perimeter
 G1 X-1.097 Y-3.829 E2.06307 ; perimeter
@@ -31156,24 +29878,7 @@ G1 X.075 Y3.405 E.16137 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.674 Y3.405 E-.16008 ; wipe and retract
-G1 X-.674 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.674 Y-3.405 E-.32015 ; wipe and retract
-G1 X.674 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.14226 ; wipe and retract
-;WIPE_END
-G1 E-1.12494 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.61 Y3.46 ; move to first perimeter point
-G1 X10.39 Y3.771 ; move to first perimeter point
-G1 X10.39 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.903 Y3.829 E.29553 ; perimeter
 G1 X10.903 Y-3.829 E2.06307 ; perimeter
@@ -31193,24 +29898,7 @@ G1 X12.075 Y3.405 E.16137 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.326 Y3.405 E-.16007 ; wipe and retract
-G1 X11.326 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.674 Y-3.405 E-.32015 ; wipe and retract
-G1 X12.674 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.14226 ; wipe and retract
-;WIPE_END
-G1 E-1.12495 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.61 Y3.452 ; move to first perimeter point
-G1 X22.39 Y3.722 ; move to first perimeter point
-G1 X22.39 Y4.29 ; move to first perimeter point
-G1 X25.866 Y4.29 ; move to first perimeter point
-G1 X25.866 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.866 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.903 Y3.829 E.79823 ; perimeter
 G1 X22.903 Y-3.829 E2.06307 ; perimeter
@@ -31275,21 +29963,7 @@ G1 X-25.813 Y3.405 E.65788 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.888 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.59779 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.371 Y-3.405 E-1.19557 ; wipe and retract
-G1 X-23.371 Y3.212 E-1.57145 ; wipe and retract
-;WIPE_END
-G1 X-22.442 Y3.212 F30000 ; move to first perimeter point
-G1 X-13.558 Y3.744 ; move to first perimeter point
-G1 X-13.558 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.052 Y3.829 E.28341 ; perimeter
 G1 X-13.052 Y-3.829 E2.06307 ; perimeter
@@ -31309,24 +29983,7 @@ G1 X-11.925 Y3.405 E.14925 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.629 Y3.405 E-.14939 ; wipe and retract
-G1 X-12.629 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.371 Y-3.405 E-.29877 ; wipe and retract
-G1 X-11.371 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.13158 ; wipe and retract
-;WIPE_END
-G1 E-1.16769 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.442 Y3.458 ; move to first perimeter point
-G1 X-1.558 Y3.773 ; move to first perimeter point
-G1 X-1.558 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.052 Y3.829 E.28341 ; perimeter
 G1 X-1.052 Y-3.829 E2.06307 ; perimeter
@@ -31346,24 +30003,7 @@ G1 X.075 Y3.405 E.14925 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.629 Y3.405 E-.14939 ; wipe and retract
-G1 X-.629 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.629 Y-3.405 E-.29878 ; wipe and retract
-G1 X.629 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.13158 ; wipe and retract
-;WIPE_END
-G1 E-1.16768 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.558 Y3.458 ; move to first perimeter point
-G1 X10.442 Y3.773 ; move to first perimeter point
-G1 X10.442 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.948 Y3.829 E.28341 ; perimeter
 G1 X10.948 Y-3.829 E2.06307 ; perimeter
@@ -31383,24 +30023,7 @@ G1 X12.075 Y3.405 E.14925 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.371 Y3.405 E-.14939 ; wipe and retract
-G1 X11.371 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.629 Y-3.405 E-.29877 ; wipe and retract
-G1 X12.629 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.13157 ; wipe and retract
-;WIPE_END
-G1 E-1.1677 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.558 Y3.45 ; move to first perimeter point
-G1 X22.442 Y3.723 ; move to first perimeter point
-G1 X22.442 Y4.29 ; move to first perimeter point
-G1 X25.888 Y4.29 ; move to first perimeter point
-G1 X25.888 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.888 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.948 Y3.829 E.79204 ; perimeter
 G1 X22.948 Y-3.829 E2.06307 ; perimeter
@@ -32451,21 +31074,7 @@ G1 X-25.834 Y3.405 E.65222 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.909 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.5928 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.413 Y-3.405 E-1.1856 ; wipe and retract
-G1 X-23.413 Y3.275 E-1.58641 ; wipe and retract
-;WIPE_END
-G1 X-22.487 Y3.275 F30000 ; move to first perimeter point
-G1 X-13.513 Y3.755 ; move to first perimeter point
-G1 X-13.513 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.01 Y3.829 E.27209 ; perimeter
 G1 X-13.01 Y-3.829 E2.06307 ; perimeter
@@ -32485,24 +31094,7 @@ G1 X-11.925 Y3.405 E.13793 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.587 Y3.405 E-.13941 ; wipe and retract
-G1 X-12.587 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.413 Y-3.405 E-.27882 ; wipe and retract
-G1 X-11.413 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.1216 ; wipe and retract
-;WIPE_END
-G1 E-1.2076 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.487 Y3.456 ; move to first perimeter point
-G1 X-1.513 Y3.775 ; move to first perimeter point
-G1 X-1.513 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.01 Y3.829 E.27209 ; perimeter
 G1 X-1.01 Y-3.829 E2.06307 ; perimeter
@@ -32522,24 +31114,7 @@ G1 X.075 Y3.405 E.13793 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.587 Y3.405 E-.13941 ; wipe and retract
-G1 X-.587 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.587 Y-3.405 E-.27883 ; wipe and retract
-G1 X.587 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.1216 ; wipe and retract
-;WIPE_END
-G1 E-1.20759 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.513 Y3.456 ; move to first perimeter point
-G1 X10.487 Y3.775 ; move to first perimeter point
-G1 X10.487 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.99 Y3.829 E.27209 ; perimeter
 G1 X10.99 Y-3.829 E2.06307 ; perimeter
@@ -32559,24 +31134,7 @@ G1 X12.075 Y3.405 E.13793 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.413 Y3.405 E-.13941 ; wipe and retract
-G1 X11.413 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.587 Y-3.405 E-.27882 ; wipe and retract
-G1 X12.587 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.1216 ; wipe and retract
-;WIPE_END
-G1 E-1.2076 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.513 Y3.449 ; move to first perimeter point
-G1 X22.487 Y3.724 ; move to first perimeter point
-G1 X22.487 Y4.29 ; move to first perimeter point
-G1 X25.909 Y4.29 ; move to first perimeter point
-G1 X25.909 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.909 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.99 Y3.829 E.78638 ; perimeter
 G1 X22.99 Y-3.829 E2.06307 ; perimeter
@@ -32641,21 +31199,7 @@ G1 X-25.852 Y3.405 E.64737 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.927 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.58853 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.449 Y-3.405 E-1.17705 ; wipe and retract
-G1 X-23.449 Y3.329 E-1.59923 ; wipe and retract
-;WIPE_END
-G1 X-22.528 Y3.329 F30000 ; move to first perimeter point
-G1 X-13.472 Y3.764 ; move to first perimeter point
-G1 X-13.472 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.974 Y3.829 E.2624 ; perimeter
 G1 X-12.974 Y-3.829 E2.06307 ; perimeter
@@ -32675,24 +31219,7 @@ G1 X-11.925 Y3.405 E.12823 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.551 Y3.405 E-.13086 ; wipe and retract
-G1 X-12.551 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.449 Y-3.405 E-.26173 ; wipe and retract
-G1 X-11.449 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.11305 ; wipe and retract
-;WIPE_END
-G1 E-1.24179 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.528 Y3.455 ; move to first perimeter point
-G1 X-1.472 Y3.776 ; move to first perimeter point
-G1 X-1.472 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.974 Y3.829 E.2624 ; perimeter
 G1 X-.974 Y-3.829 E2.06307 ; perimeter
@@ -32712,24 +31239,7 @@ G1 X.075 Y3.405 E.12823 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.551 Y3.405 E-.13086 ; wipe and retract
-G1 X-.551 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.551 Y-3.405 E-.26173 ; wipe and retract
-G1 X.551 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.11305 ; wipe and retract
-;WIPE_END
-G1 E-1.24179 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.472 Y3.455 ; move to first perimeter point
-G1 X10.528 Y3.776 ; move to first perimeter point
-G1 X10.528 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.026 Y3.829 E.2624 ; perimeter
 G1 X11.026 Y-3.829 E2.06307 ; perimeter
@@ -32749,24 +31259,7 @@ G1 X12.075 Y3.405 E.12823 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.449 Y3.405 E-.13086 ; wipe and retract
-G1 X11.449 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.551 Y-3.405 E-.26173 ; wipe and retract
-G1 X12.551 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.11305 ; wipe and retract
-;WIPE_END
-G1 E-1.24179 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.472 Y3.448 ; move to first perimeter point
-G1 X22.528 Y3.725 ; move to first perimeter point
-G1 X23.193 Y4.29 ; move to first perimeter point
-G1 X25.927 Y4.29 ; move to first perimeter point
-G1 X25.927 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.927 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.026 Y3.829 E.78153 ; perimeter
 G1 X23.026 Y-3.829 E2.06307 ; perimeter
@@ -33817,21 +32310,7 @@ G1 X-25.869 Y3.405 E.64306 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.944 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.58449 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.482 Y-3.405 E-1.16921 ; wipe and retract
-G1 X-23.482 Y3.379 E-1.61111 ; wipe and retract
-;WIPE_END
-G1 X-23.482 Y4.29 F30000 ; move to first perimeter point
-G1 X-13.435 Y3.772 ; move to first perimeter point
-G1 X-13.436 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.942 Y3.829 E.25378 ; perimeter
 G1 X-12.942 Y-3.829 E2.06307 ; perimeter
@@ -33851,24 +32330,7 @@ G1 X-11.925 Y3.405 E.11934 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.518 Y3.405 E-.12303 ; wipe and retract
-G1 X-12.518 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.482 Y-3.405 E-.24605 ; wipe and retract
-G1 X-11.482 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.10521 ; wipe and retract
-;WIPE_END
-G1 E-1.27314 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.565 Y3.453 ; move to first perimeter point
-G1 X-1.435 Y3.778 ; move to first perimeter point
-G1 X-1.436 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.942 Y3.829 E.25378 ; perimeter
 G1 X-.942 Y-3.829 E2.06307 ; perimeter
@@ -33888,24 +32350,7 @@ G1 X.075 Y3.405 E.11934 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.518 Y3.405 E-.12303 ; wipe and retract
-G1 X-.518 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.518 Y-3.405 E-.24605 ; wipe and retract
-G1 X.518 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.10521 ; wipe and retract
-;WIPE_END
-G1 E-1.27314 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.435 Y3.453 ; move to first perimeter point
-G1 X10.565 Y3.778 ; move to first perimeter point
-G1 X10.564 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.058 Y3.829 E.25378 ; perimeter
 G1 X11.058 Y-3.829 E2.06307 ; perimeter
@@ -33925,24 +32370,7 @@ G1 X12.075 Y3.405 E.11934 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.482 Y3.405 E-.12302 ; wipe and retract
-G1 X11.482 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.518 Y-3.405 E-.24605 ; wipe and retract
-G1 X12.518 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.10521 ; wipe and retract
-;WIPE_END
-G1 E-1.27315 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.435 Y3.447 ; move to first perimeter point
-G1 X22.565 Y3.725 ; move to first perimeter point
-G1 X22.564 Y4.29 ; move to first perimeter point
-G1 X25.944 Y4.29 ; move to first perimeter point
-G1 X25.944 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.944 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.058 Y3.829 E.77749 ; perimeter
 G1 X23.058 Y-3.829 E2.06307 ; perimeter
@@ -34007,22 +32435,7 @@ G1 X-25.883 Y3.405 E.63929 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.958 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.58116 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.51 Y-3.405 E-1.16256 ; wipe and retract
-G1 X-23.51 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.526 Y3.405 E-.00371 ; wipe and retract
-;WIPE_END
-G1 X-23.526 Y4.29 F30000 ; move to first perimeter point
-G1 X-13.403 Y3.777 ; move to first perimeter point
-G1 X-13.403 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.914 Y3.829 E.24623 ; perimeter
 G1 X-12.914 Y-3.829 E2.06307 ; perimeter
@@ -34042,24 +32455,7 @@ G1 X-11.925 Y3.405 E.1118 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.49 Y3.405 E-.11638 ; wipe and retract
-G1 X-12.49 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.51 Y-3.405 E-.23275 ; wipe and retract
-G1 X-11.51 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.09856 ; wipe and retract
-;WIPE_END
-G1 E-1.29974 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.597 Y3.452 ; move to first perimeter point
-G1 X-1.403 Y3.779 ; move to first perimeter point
-G1 X-1.403 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.914 Y3.829 E.24623 ; perimeter
 G1 X-.914 Y-3.829 E2.06307 ; perimeter
@@ -34079,24 +32475,7 @@ G1 X.075 Y3.405 E.1118 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.49 Y3.405 E-.11638 ; wipe and retract
-G1 X-.49 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.49 Y-3.405 E-.23275 ; wipe and retract
-G1 X.49 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.09856 ; wipe and retract
-;WIPE_END
-G1 E-1.29974 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.403 Y3.452 ; move to first perimeter point
-G1 X10.597 Y3.779 ; move to first perimeter point
-G1 X10.597 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.086 Y3.829 E.24623 ; perimeter
 G1 X11.086 Y-3.829 E2.06307 ; perimeter
@@ -34116,24 +32495,7 @@ G1 X12.075 Y3.405 E.1118 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.51 Y3.405 E-.11638 ; wipe and retract
-G1 X11.51 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.49 Y-3.405 E-.23275 ; wipe and retract
-G1 X12.49 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.09856 ; wipe and retract
-;WIPE_END
-G1 E-1.29974 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.403 Y3.446 ; move to first perimeter point
-G1 X22.597 Y3.726 ; move to first perimeter point
-G1 X23.149 Y4.29 ; move to first perimeter point
-G1 X25.958 Y4.29 ; move to first perimeter point
-G1 X25.958 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.958 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.086 Y3.829 E.77372 ; perimeter
 G1 X23.086 Y-3.829 E2.06307 ; perimeter
@@ -35183,23 +33545,7 @@ G1 X-25.894 Y3.405 E.63606 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.969 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57855 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.533 Y-3.405 E-1.1571 ; wipe and retract
-G1 X-23.533 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.583 Y3.405 E-.01178 ; wipe and retract
-;WIPE_END
-G1 X-23.583 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.625 Y3.44 ; move to first perimeter point
-G1 X-13.375 Y3.778 ; move to first perimeter point
-G1 X-13.375 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.89 Y3.829 E.23977 ; perimeter
 G1 X-12.89 Y-3.829 E2.06307 ; perimeter
@@ -35219,24 +33565,7 @@ G1 X-11.925 Y3.405 E.10561 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.467 Y3.405 E-.11091 ; wipe and retract
-G1 X-12.467 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.533 Y-3.405 E-.22183 ; wipe and retract
-G1 X-11.533 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.0931 ; wipe and retract
-;WIPE_END
-G1 E-1.32159 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.625 Y3.451 ; move to first perimeter point
-G1 X-1.375 Y3.78 ; move to first perimeter point
-G1 X-1.375 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.89 Y3.829 E.23977 ; perimeter
 G1 X-.89 Y-3.829 E2.06307 ; perimeter
@@ -35256,24 +33585,7 @@ G1 X.075 Y3.405 E.10561 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.467 Y3.405 E-.11091 ; wipe and retract
-G1 X-.467 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.467 Y-3.405 E-.22183 ; wipe and retract
-G1 X.467 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.0931 ; wipe and retract
-;WIPE_END
-G1 E-1.32159 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.375 Y3.451 ; move to first perimeter point
-G1 X10.625 Y3.78 ; move to first perimeter point
-G1 X10.625 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.11 Y3.829 E.23977 ; perimeter
 G1 X11.11 Y-3.829 E2.06307 ; perimeter
@@ -35293,24 +33605,7 @@ G1 X12.075 Y3.405 E.10561 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.533 Y3.405 E-.11091 ; wipe and retract
-G1 X11.533 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.467 Y-3.405 E-.22183 ; wipe and retract
-G1 X12.467 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.0931 ; wipe and retract
-;WIPE_END
-G1 E-1.32159 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.375 Y3.445 ; move to first perimeter point
-G1 X22.625 Y3.727 ; move to first perimeter point
-G1 X22.625 Y4.29 ; move to first perimeter point
-G1 X25.969 Y4.29 ; move to first perimeter point
-G1 X25.969 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.969 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.11 Y3.829 E.77022 ; perimeter
 G1 X23.11 Y-3.829 E2.06307 ; perimeter
@@ -35376,23 +33671,7 @@ G1 X-25.904 Y3.405 E.63336 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.979 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57618 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.553 Y-3.405 E-1.15235 ; wipe and retract
-G1 X-23.553 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.633 Y3.405 E-.0189 ; wipe and retract
-;WIPE_END
-G1 X-23.633 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.649 Y3.441 ; move to first perimeter point
-G1 X-13.351 Y3.779 ; move to first perimeter point
-G1 X-13.351 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.87 Y3.829 E.23438 ; perimeter
 G1 X-12.87 Y-3.829 E2.06307 ; perimeter
@@ -35412,24 +33691,7 @@ G1 X-11.925 Y3.405 E.10022 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.447 Y3.405 E-.10616 ; wipe and retract
-G1 X-12.447 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.553 Y-3.405 E-.21233 ; wipe and retract
-G1 X-11.553 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.08835 ; wipe and retract
-;WIPE_END
-G1 E-1.34059 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.649 Y3.45 ; move to first perimeter point
-G1 X-1.351 Y3.781 ; move to first perimeter point
-G1 X-1.351 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.87 Y3.829 E.23438 ; perimeter
 G1 X-.87 Y-3.829 E2.06307 ; perimeter
@@ -35449,24 +33711,7 @@ G1 X.075 Y3.405 E.10022 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.447 Y3.405 E-.10616 ; wipe and retract
-G1 X-.447 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.447 Y-3.405 E-.21233 ; wipe and retract
-G1 X.447 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.08835 ; wipe and retract
-;WIPE_END
-G1 E-1.34059 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.351 Y3.45 ; move to first perimeter point
-G1 X10.649 Y3.781 ; move to first perimeter point
-G1 X10.649 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.13 Y3.829 E.23438 ; perimeter
 G1 X11.13 Y-3.829 E2.06307 ; perimeter
@@ -35486,24 +33731,7 @@ G1 X12.075 Y3.405 E.10022 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.553 Y3.405 E-.10616 ; wipe and retract
-G1 X11.553 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.447 Y-3.405 E-.21233 ; wipe and retract
-G1 X12.447 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.08835 ; wipe and retract
-;WIPE_END
-G1 E-1.34059 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.351 Y3.444 ; move to first perimeter point
-G1 X22.649 Y3.727 ; move to first perimeter point
-G1 X22.649 Y4.29 ; move to first perimeter point
-G1 X25.979 Y4.29 ; move to first perimeter point
-G1 X25.979 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.979 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.13 Y3.829 E.76752 ; perimeter
 G1 X23.13 Y-3.829 E2.06307 ; perimeter
@@ -36459,23 +34687,7 @@ G1 X-25.912 Y3.405 E.63121 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.987 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57427 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.569 Y-3.405 E-1.14855 ; wipe and retract
-G1 X-23.569 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.673 Y3.405 E-.02461 ; wipe and retract
-;WIPE_END
-G1 X-23.673 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.669 Y3.441 ; move to first perimeter point
-G1 X-13.331 Y3.78 ; move to first perimeter point
-G1 X-13.331 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.854 Y3.829 E.23007 ; perimeter
 G1 X-12.854 Y-3.829 E2.06307 ; perimeter
@@ -36495,24 +34707,7 @@ G1 X-11.925 Y3.405 E.09591 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.431 Y3.405 E-.10236 ; wipe and retract
-G1 X-12.431 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.569 Y-3.405 E-.20473 ; wipe and retract
-G1 X-11.569 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.08455 ; wipe and retract
-;WIPE_END
-G1 E-1.35579 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.669 Y3.45 ; move to first perimeter point
-G1 X-1.331 Y3.781 ; move to first perimeter point
-G1 X-1.331 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.854 Y3.829 E.23007 ; perimeter
 G1 X-.854 Y-3.829 E2.06307 ; perimeter
@@ -36532,24 +34727,7 @@ G1 X.075 Y3.405 E.09591 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.431 Y3.405 E-.10236 ; wipe and retract
-G1 X-.431 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.431 Y-3.405 E-.20473 ; wipe and retract
-G1 X.431 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.08455 ; wipe and retract
-;WIPE_END
-G1 E-1.35579 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.331 Y3.45 ; move to first perimeter point
-G1 X10.669 Y3.781 ; move to first perimeter point
-G1 X10.669 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.146 Y3.829 E.23007 ; perimeter
 G1 X11.146 Y-3.829 E2.06307 ; perimeter
@@ -36569,24 +34747,7 @@ G1 X12.075 Y3.405 E.09591 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.569 Y3.405 E-.10236 ; wipe and retract
-G1 X11.569 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.431 Y-3.405 E-.20473 ; wipe and retract
-G1 X12.431 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.08455 ; wipe and retract
-;WIPE_END
-G1 E-1.35579 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.331 Y3.443 ; move to first perimeter point
-G1 X22.669 Y3.728 ; move to first perimeter point
-G1 X22.669 Y4.29 ; move to first perimeter point
-G1 X25.987 Y4.29 ; move to first perimeter point
-G1 X25.987 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.987 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.146 Y3.829 E.76537 ; perimeter
 G1 X23.146 Y-3.829 E2.06307 ; perimeter
@@ -36652,23 +34813,7 @@ G1 X-25.918 Y3.405 E.62959 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.993 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57285 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.581 Y-3.405 E-1.1457 ; wipe and retract
-G1 X-23.581 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.703 Y3.405 E-.02888 ; wipe and retract
-;WIPE_END
-G1 X-23.703 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.684 Y3.442 ; move to first perimeter point
-G1 X-13.316 Y3.781 ; move to first perimeter point
-G1 X-13.316 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.842 Y3.829 E.22684 ; perimeter
 G1 X-12.842 Y-3.829 E2.06307 ; perimeter
@@ -36688,24 +34833,7 @@ G1 X-11.925 Y3.405 E.09267 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.419 Y3.405 E-.09951 ; wipe and retract
-G1 X-12.419 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.581 Y-3.405 E-.19903 ; wipe and retract
-G1 X-11.581 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.0817 ; wipe and retract
-;WIPE_END
-G1 E-1.36719 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.684 Y3.449 ; move to first perimeter point
-G1 X-1.316 Y3.782 ; move to first perimeter point
-G1 X-1.316 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.842 Y3.829 E.22684 ; perimeter
 G1 X-.842 Y-3.829 E2.06307 ; perimeter
@@ -36725,24 +34853,7 @@ G1 X.075 Y3.405 E.09267 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.419 Y3.405 E-.09951 ; wipe and retract
-G1 X-.419 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.419 Y-3.405 E-.19902 ; wipe and retract
-G1 X.419 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.0817 ; wipe and retract
-;WIPE_END
-G1 E-1.3672 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.316 Y3.449 ; move to first perimeter point
-G1 X10.684 Y3.782 ; move to first perimeter point
-G1 X10.684 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.158 Y3.829 E.22684 ; perimeter
 G1 X11.158 Y-3.829 E2.06307 ; perimeter
@@ -36762,24 +34873,7 @@ G1 X12.075 Y3.405 E.09267 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.581 Y3.405 E-.09951 ; wipe and retract
-G1 X11.581 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.419 Y-3.405 E-.19903 ; wipe and retract
-G1 X12.419 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.0817 ; wipe and retract
-;WIPE_END
-G1 E-1.36719 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.316 Y3.443 ; move to first perimeter point
-G1 X22.684 Y3.728 ; move to first perimeter point
-G1 X22.684 Y4.29 ; move to first perimeter point
-G1 X25.993 Y4.29 ; move to first perimeter point
-G1 X25.993 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.993 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.158 Y3.829 E.76375 ; perimeter
 G1 X23.158 Y-3.829 E2.06307 ; perimeter
@@ -37728,23 +35822,7 @@ G1 X-25.922 Y3.405 E.62851 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.997 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.5719 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.589 Y-3.405 E-1.1438 ; wipe and retract
-G1 X-23.589 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.723 Y3.405 E-.03173 ; wipe and retract
-;WIPE_END
-G1 X-23.723 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.696 Y3.442 ; move to first perimeter point
-G1 X-13.304 Y3.782 ; move to first perimeter point
-G1 X-13.304 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.835 Y3.829 E.22495 ; perimeter
 G1 X-12.835 Y-3.829 E2.06307 ; perimeter
@@ -37765,23 +35843,7 @@ G1 X-11.925 Y3.306 E.09359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.306 E-.01781 ; wipe and retract
-G1 X-12.311 Y3.306 E-.07386 ; wipe and retract
-G1 X-12.311 Y-3.306 E-1.57035 ; wipe and retract
-G1 X-11.689 Y-3.306 E-.14772 ; wipe and retract
-G1 X-11.689 Y3.306 E-1.57035 ; wipe and retract
-G1 X-11.925 Y3.306 E-.05605 ; wipe and retract
-;WIPE_END
-G1 E-1.56386 F6000 ; retract
-G1 X-10.696 Y3.36 F30000 ; move to first perimeter point
-G1 X-1.304 Y3.772 ; move to first perimeter point
-G1 X-1.304 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X-.835 Y3.829 E.22495 ; perimeter
@@ -37803,23 +35865,7 @@ G1 X.075 Y3.306 E.09359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.306 E-.01781 ; wipe and retract
-G1 X-.311 Y3.306 E-.07386 ; wipe and retract
-G1 X-.311 Y-3.306 E-1.57035 ; wipe and retract
-G1 X.311 Y-3.306 E-.14773 ; wipe and retract
-G1 X.311 Y3.306 E-1.57035 ; wipe and retract
-G1 X.075 Y3.306 E-.05605 ; wipe and retract
-;WIPE_END
-G1 E-1.56385 F6000 ; retract
-G1 X1.304 Y3.36 F30000 ; move to first perimeter point
-G1 X10.696 Y3.772 ; move to first perimeter point
-G1 X10.696 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X11.165 Y3.829 E.22495 ; perimeter
@@ -37841,23 +35887,7 @@ G1 X12.075 Y3.306 E.09359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.306 E-.01781 ; wipe and retract
-G1 X11.689 Y3.306 E-.07386 ; wipe and retract
-G1 X11.689 Y-3.306 E-1.57035 ; wipe and retract
-G1 X12.311 Y-3.306 E-.14772 ; wipe and retract
-G1 X12.311 Y3.306 E-1.57035 ; wipe and retract
-G1 X12.075 Y3.306 E-.05605 ; wipe and retract
-;WIPE_END
-G1 E-1.56386 F6000 ; retract
-G1 X13.304 Y3.352 F30000 ; move to first perimeter point
-G1 X22.696 Y3.705 ; move to first perimeter point
-G1 X22.696 Y4.29 ; move to first perimeter point
-G1 X25.997 Y4.29 ; move to first perimeter point
-G1 X25.997 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.997 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X23.165 Y3.829 E.76294 ; perimeter
@@ -37924,23 +35954,7 @@ G1 X-25.924 Y3.405 E.62797 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.999 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57143 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.593 Y-3.405 E-1.14285 ; wipe and retract
-G1 X-23.593 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.733 Y3.405 E-.03315 ; wipe and retract
-;WIPE_END
-G1 X-23.733 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.704 Y3.442 ; move to first perimeter point
-G1 X-13.296 Y3.782 ; move to first perimeter point
-G1 X-13.296 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.831 Y3.829 E.22387 ; perimeter
 G1 X-12.831 Y-3.829 E2.06307 ; perimeter
@@ -37961,23 +35975,7 @@ G1 X-11.925 Y3.308 E.09261 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.308 E-.01781 ; wipe and retract
-G1 X-12.31 Y3.308 E-.07363 ; wipe and retract
-G1 X-12.31 Y-3.308 E-1.5713 ; wipe and retract
-G1 X-11.69 Y-3.308 E-.14725 ; wipe and retract
-G1 X-11.69 Y3.308 E-1.5713 ; wipe and retract
-G1 X-11.925 Y3.308 E-.05581 ; wipe and retract
-;WIPE_END
-G1 E-1.5629 F6000 ; retract
-G1 X-10.704 Y3.361 F30000 ; move to first perimeter point
-G1 X-1.296 Y3.772 ; move to first perimeter point
-G1 X-1.296 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X-.831 Y3.829 E.22387 ; perimeter
@@ -37999,23 +35997,7 @@ G1 X.075 Y3.308 E.09261 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.308 E-.01781 ; wipe and retract
-G1 X-.31 Y3.308 E-.07363 ; wipe and retract
-G1 X-.31 Y-3.308 E-1.5713 ; wipe and retract
-G1 X.31 Y-3.308 E-.14725 ; wipe and retract
-G1 X.31 Y3.308 E-1.5713 ; wipe and retract
-G1 X.075 Y3.308 E-.05581 ; wipe and retract
-;WIPE_END
-G1 E-1.5629 F6000 ; retract
-G1 X1.296 Y3.361 F30000 ; move to first perimeter point
-G1 X10.704 Y3.772 ; move to first perimeter point
-G1 X10.704 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X11.169 Y3.829 E.22387 ; perimeter
@@ -38037,23 +36019,7 @@ G1 X12.075 Y3.308 E.09261 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.308 E-.01781 ; wipe and retract
-G1 X11.69 Y3.308 E-.07363 ; wipe and retract
-G1 X11.69 Y-3.308 E-1.5713 ; wipe and retract
-G1 X12.31 Y-3.308 E-.14725 ; wipe and retract
-G1 X12.31 Y3.308 E-1.5713 ; wipe and retract
-G1 X12.075 Y3.308 E-.05581 ; wipe and retract
-;WIPE_END
-G1 E-1.5629 F6000 ; retract
-G1 X13.296 Y3.354 F30000 ; move to first perimeter point
-G1 X22.704 Y3.705 ; move to first perimeter point
-G1 X22.704 Y4.29 ; move to first perimeter point
-G1 X25.999 Y4.29 ; move to first perimeter point
-G1 X25.999 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.999 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X23.169 Y3.829 E.7624 ; perimeter
@@ -38996,23 +36962,7 @@ G1 X-25.924 Y3.405 E.62797 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.999 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57143 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.593 Y-3.405 E-1.14285 ; wipe and retract
-G1 X-23.593 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.733 Y3.405 E-.03315 ; wipe and retract
-;WIPE_END
-G1 X-23.733 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.708 Y3.442 ; move to first perimeter point
-G1 X-13.292 Y3.782 ; move to first perimeter point
-G1 X-13.292 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.831 Y3.829 E.22387 ; perimeter
 G1 X-12.831 Y-3.829 E2.06307 ; perimeter
@@ -39033,23 +36983,7 @@ G1 X-11.925 Y3.308 E.09261 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.308 E-.01781 ; wipe and retract
-G1 X-12.31 Y3.308 E-.07363 ; wipe and retract
-G1 X-12.31 Y-3.308 E-1.5713 ; wipe and retract
-G1 X-11.69 Y-3.308 E-.14725 ; wipe and retract
-G1 X-11.69 Y3.308 E-1.5713 ; wipe and retract
-G1 X-11.925 Y3.308 E-.05581 ; wipe and retract
-;WIPE_END
-G1 E-1.5629 F6000 ; retract
-G1 X-10.708 Y3.361 F30000 ; move to first perimeter point
-G1 X-1.292 Y3.772 ; move to first perimeter point
-G1 X-1.292 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X-.831 Y3.829 E.22387 ; perimeter
@@ -39071,23 +37005,7 @@ G1 X.075 Y3.308 E.09261 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.308 E-.01781 ; wipe and retract
-G1 X-.31 Y3.308 E-.07363 ; wipe and retract
-G1 X-.31 Y-3.308 E-1.5713 ; wipe and retract
-G1 X.31 Y-3.308 E-.14725 ; wipe and retract
-G1 X.31 Y3.308 E-1.5713 ; wipe and retract
-G1 X.075 Y3.308 E-.05581 ; wipe and retract
-;WIPE_END
-G1 E-1.5629 F6000 ; retract
-G1 X1.292 Y3.361 F30000 ; move to first perimeter point
-G1 X10.708 Y3.772 ; move to first perimeter point
-G1 X10.708 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X11.169 Y3.829 E.22387 ; perimeter
@@ -39109,23 +37027,7 @@ G1 X12.075 Y3.308 E.09261 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.308 E-.01781 ; wipe and retract
-G1 X11.69 Y3.308 E-.07363 ; wipe and retract
-G1 X11.69 Y-3.308 E-1.5713 ; wipe and retract
-G1 X12.31 Y-3.308 E-.14725 ; wipe and retract
-G1 X12.31 Y3.308 E-1.5713 ; wipe and retract
-G1 X12.075 Y3.308 E-.05581 ; wipe and retract
-;WIPE_END
-G1 E-1.5629 F6000 ; retract
-G1 X13.292 Y3.354 F30000 ; move to first perimeter point
-G1 X22.708 Y3.706 ; move to first perimeter point
-G1 X22.708 Y4.29 ; move to first perimeter point
-G1 X25.999 Y4.29 ; move to first perimeter point
-G1 X25.999 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.999 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X23.169 Y3.829 E.7624 ; perimeter
@@ -39192,23 +37094,7 @@ G1 X-25.922 Y3.405 E.62851 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.997 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.5719 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.589 Y-3.405 E-1.1438 ; wipe and retract
-G1 X-23.589 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.723 Y3.405 E-.03173 ; wipe and retract
-;WIPE_END
-G1 X-23.723 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.708 Y3.442 ; move to first perimeter point
-G1 X-13.292 Y3.782 ; move to first perimeter point
-G1 X-13.292 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.835 Y3.829 E.22495 ; perimeter
 G1 X-12.835 Y-3.829 E2.06307 ; perimeter
@@ -39229,23 +37115,7 @@ G1 X-11.925 Y3.306 E.09359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.306 E-.01781 ; wipe and retract
-G1 X-12.311 Y3.306 E-.07386 ; wipe and retract
-G1 X-12.311 Y-3.306 E-1.57035 ; wipe and retract
-G1 X-11.689 Y-3.306 E-.14772 ; wipe and retract
-G1 X-11.689 Y3.306 E-1.57035 ; wipe and retract
-G1 X-11.925 Y3.306 E-.05605 ; wipe and retract
-;WIPE_END
-G1 E-1.56386 F6000 ; retract
-G1 X-10.708 Y3.359 F30000 ; move to first perimeter point
-G1 X-1.292 Y3.772 ; move to first perimeter point
-G1 X-1.292 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X-.835 Y3.829 E.22495 ; perimeter
@@ -39267,23 +37137,7 @@ G1 X.075 Y3.306 E.09359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.306 E-.01781 ; wipe and retract
-G1 X-.311 Y3.306 E-.07386 ; wipe and retract
-G1 X-.311 Y-3.306 E-1.57035 ; wipe and retract
-G1 X.311 Y-3.306 E-.14773 ; wipe and retract
-G1 X.311 Y3.306 E-1.57035 ; wipe and retract
-G1 X.075 Y3.306 E-.05605 ; wipe and retract
-;WIPE_END
-G1 E-1.56385 F6000 ; retract
-G1 X1.292 Y3.359 F30000 ; move to first perimeter point
-G1 X10.708 Y3.772 ; move to first perimeter point
-G1 X10.708 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X11.165 Y3.829 E.22495 ; perimeter
@@ -39305,23 +37159,7 @@ G1 X12.075 Y3.306 E.09359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.306 E-.01781 ; wipe and retract
-G1 X11.689 Y3.306 E-.07386 ; wipe and retract
-G1 X11.689 Y-3.306 E-1.57035 ; wipe and retract
-G1 X12.311 Y-3.306 E-.14772 ; wipe and retract
-G1 X12.311 Y3.306 E-1.57035 ; wipe and retract
-G1 X12.075 Y3.306 E-.05605 ; wipe and retract
-;WIPE_END
-G1 E-1.56386 F6000 ; retract
-G1 X13.292 Y3.352 F30000 ; move to first perimeter point
-G1 X22.708 Y3.705 ; move to first perimeter point
-G1 X22.708 Y4.29 ; move to first perimeter point
-G1 X25.997 Y4.29 ; move to first perimeter point
-G1 X25.997 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.997 Y3.829 F30000 ; move to first perimeter point
 ;WIDTH:0.449999
 G1 F2100
 G1 X23.165 Y3.829 E.76294 ; perimeter
@@ -40271,23 +38109,7 @@ G1 X-25.918 Y3.405 E.62959 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.993 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57285 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.581 Y-3.405 E-1.1457 ; wipe and retract
-G1 X-23.581 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.703 Y3.405 E-.02888 ; wipe and retract
-;WIPE_END
-G1 X-23.703 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.704 Y3.441 ; move to first perimeter point
-G1 X-13.296 Y3.782 ; move to first perimeter point
-G1 X-13.296 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.842 Y3.829 E.22684 ; perimeter
 G1 X-12.842 Y-3.829 E2.06307 ; perimeter
@@ -40307,24 +38129,7 @@ G1 X-11.925 Y3.405 E.09267 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.419 Y3.405 E-.09951 ; wipe and retract
-G1 X-12.419 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.581 Y-3.405 E-.19903 ; wipe and retract
-G1 X-11.581 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.0817 ; wipe and retract
-;WIPE_END
-G1 E-1.36719 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.704 Y3.448 ; move to first perimeter point
-G1 X-1.296 Y3.783 ; move to first perimeter point
-G1 X-1.296 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.842 Y3.829 E.22684 ; perimeter
 G1 X-.842 Y-3.829 E2.06307 ; perimeter
@@ -40344,24 +38149,7 @@ G1 X.075 Y3.405 E.09267 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.419 Y3.405 E-.09951 ; wipe and retract
-G1 X-.419 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.419 Y-3.405 E-.19902 ; wipe and retract
-G1 X.419 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.0817 ; wipe and retract
-;WIPE_END
-G1 E-1.3672 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.296 Y3.448 ; move to first perimeter point
-G1 X10.704 Y3.783 ; move to first perimeter point
-G1 X10.704 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.158 Y3.829 E.22684 ; perimeter
 G1 X11.158 Y-3.829 E2.06307 ; perimeter
@@ -40381,24 +38169,7 @@ G1 X12.075 Y3.405 E.09267 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.581 Y3.405 E-.09951 ; wipe and retract
-G1 X11.581 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.419 Y-3.405 E-.19903 ; wipe and retract
-G1 X12.419 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.0817 ; wipe and retract
-;WIPE_END
-G1 E-1.36719 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.296 Y3.442 ; move to first perimeter point
-G1 X22.704 Y3.729 ; move to first perimeter point
-G1 X22.704 Y4.29 ; move to first perimeter point
-G1 X25.993 Y4.29 ; move to first perimeter point
-G1 X25.993 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.993 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.158 Y3.829 E.76375 ; perimeter
 G1 X23.158 Y-3.829 E2.06307 ; perimeter
@@ -40464,23 +38235,7 @@ G1 X-25.912 Y3.405 E.63121 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.987 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57427 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.569 Y-3.405 E-1.14855 ; wipe and retract
-G1 X-23.569 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.673 Y3.405 E-.02461 ; wipe and retract
-;WIPE_END
-G1 X-23.673 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.696 Y3.44 ; move to first perimeter point
-G1 X-13.304 Y3.781 ; move to first perimeter point
-G1 X-13.304 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.854 Y3.829 E.23007 ; perimeter
 G1 X-12.854 Y-3.829 E2.06307 ; perimeter
@@ -40500,24 +38255,7 @@ G1 X-11.925 Y3.405 E.09591 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.431 Y3.405 E-.10236 ; wipe and retract
-G1 X-12.431 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.569 Y-3.405 E-.20473 ; wipe and retract
-G1 X-11.569 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.08455 ; wipe and retract
-;WIPE_END
-G1 E-1.35579 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.696 Y3.449 ; move to first perimeter point
-G1 X-1.304 Y3.782 ; move to first perimeter point
-G1 X-1.304 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.854 Y3.829 E.23007 ; perimeter
 G1 X-.854 Y-3.829 E2.06307 ; perimeter
@@ -40537,24 +38275,7 @@ G1 X.075 Y3.405 E.09591 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.431 Y3.405 E-.10236 ; wipe and retract
-G1 X-.431 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.431 Y-3.405 E-.20473 ; wipe and retract
-G1 X.431 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.08455 ; wipe and retract
-;WIPE_END
-G1 E-1.35579 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.304 Y3.449 ; move to first perimeter point
-G1 X10.696 Y3.782 ; move to first perimeter point
-G1 X10.696 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.146 Y3.829 E.23007 ; perimeter
 G1 X11.146 Y-3.829 E2.06307 ; perimeter
@@ -40574,24 +38295,7 @@ G1 X12.075 Y3.405 E.09591 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.569 Y3.405 E-.10236 ; wipe and retract
-G1 X11.569 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.431 Y-3.405 E-.20473 ; wipe and retract
-G1 X12.431 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.08455 ; wipe and retract
-;WIPE_END
-G1 E-1.35579 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.304 Y3.442 ; move to first perimeter point
-G1 X22.696 Y3.728 ; move to first perimeter point
-G1 X22.696 Y4.29 ; move to first perimeter point
-G1 X25.987 Y4.29 ; move to first perimeter point
-G1 X25.987 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.987 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.146 Y3.829 E.76537 ; perimeter
 G1 X23.146 Y-3.829 E2.06307 ; perimeter
@@ -41547,23 +39251,7 @@ G1 X-25.904 Y3.405 E.63336 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.979 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57618 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.553 Y-3.405 E-1.15235 ; wipe and retract
-G1 X-23.553 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.633 Y3.405 E-.0189 ; wipe and retract
-;WIPE_END
-G1 X-23.633 Y4.29 F30000 ; move to first perimeter point
-G1 X-22.684 Y3.44 ; move to first perimeter point
-G1 X-13.316 Y3.781 ; move to first perimeter point
-G1 X-13.316 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.87 Y3.829 E.23438 ; perimeter
 G1 X-12.87 Y-3.829 E2.06307 ; perimeter
@@ -41583,24 +39271,7 @@ G1 X-11.925 Y3.405 E.10022 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.447 Y3.405 E-.10616 ; wipe and retract
-G1 X-12.447 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.553 Y-3.405 E-.21233 ; wipe and retract
-G1 X-11.553 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.08835 ; wipe and retract
-;WIPE_END
-G1 E-1.34059 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.684 Y3.449 ; move to first perimeter point
-G1 X-1.316 Y3.782 ; move to first perimeter point
-G1 X-1.316 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.87 Y3.829 E.23438 ; perimeter
 G1 X-.87 Y-3.829 E2.06307 ; perimeter
@@ -41620,24 +39291,7 @@ G1 X.075 Y3.405 E.10022 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.447 Y3.405 E-.10616 ; wipe and retract
-G1 X-.447 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.447 Y-3.405 E-.21233 ; wipe and retract
-G1 X.447 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.08835 ; wipe and retract
-;WIPE_END
-G1 E-1.34059 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.316 Y3.449 ; move to first perimeter point
-G1 X10.684 Y3.782 ; move to first perimeter point
-G1 X10.684 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.13 Y3.829 E.23438 ; perimeter
 G1 X11.13 Y-3.829 E2.06307 ; perimeter
@@ -41657,24 +39311,7 @@ G1 X12.075 Y3.405 E.10022 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.553 Y3.405 E-.10616 ; wipe and retract
-G1 X11.553 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.447 Y-3.405 E-.21233 ; wipe and retract
-G1 X12.447 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.08835 ; wipe and retract
-;WIPE_END
-G1 E-1.34059 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.316 Y3.443 ; move to first perimeter point
-G1 X22.684 Y3.728 ; move to first perimeter point
-G1 X22.684 Y4.29 ; move to first perimeter point
-G1 X25.979 Y4.29 ; move to first perimeter point
-G1 X25.979 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.979 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.13 Y3.829 E.76752 ; perimeter
 G1 X23.13 Y-3.829 E2.06307 ; perimeter
@@ -41740,22 +39377,7 @@ G1 X-25.894 Y3.405 E.63606 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.969 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.57855 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.533 Y-3.405 E-1.1571 ; wipe and retract
-G1 X-23.533 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.583 Y3.405 E-.01178 ; wipe and retract
-;WIPE_END
-G1 X-23.583 Y4.29 F30000 ; move to first perimeter point
-G1 X-13.331 Y3.78 ; move to first perimeter point
-G1 X-13.331 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.89 Y3.829 E.23977 ; perimeter
 G1 X-12.89 Y-3.829 E2.06307 ; perimeter
@@ -41775,24 +39397,7 @@ G1 X-11.925 Y3.405 E.10561 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.467 Y3.405 E-.11091 ; wipe and retract
-G1 X-12.467 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.533 Y-3.405 E-.22183 ; wipe and retract
-G1 X-11.533 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.0931 ; wipe and retract
-;WIPE_END
-G1 E-1.32159 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.669 Y3.45 ; move to first perimeter point
-G1 X-1.331 Y3.781 ; move to first perimeter point
-G1 X-1.331 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.89 Y3.829 E.23977 ; perimeter
 G1 X-.89 Y-3.829 E2.06307 ; perimeter
@@ -41812,24 +39417,7 @@ G1 X.075 Y3.405 E.10561 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.467 Y3.405 E-.11091 ; wipe and retract
-G1 X-.467 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.467 Y-3.405 E-.22183 ; wipe and retract
-G1 X.467 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.0931 ; wipe and retract
-;WIPE_END
-G1 E-1.32159 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.331 Y3.45 ; move to first perimeter point
-G1 X10.669 Y3.781 ; move to first perimeter point
-G1 X10.669 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.11 Y3.829 E.23977 ; perimeter
 G1 X11.11 Y-3.829 E2.06307 ; perimeter
@@ -41849,24 +39437,7 @@ G1 X12.075 Y3.405 E.10561 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.533 Y3.405 E-.11091 ; wipe and retract
-G1 X11.533 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.467 Y-3.405 E-.22183 ; wipe and retract
-G1 X12.467 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.0931 ; wipe and retract
-;WIPE_END
-G1 E-1.32159 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.331 Y3.443 ; move to first perimeter point
-G1 X22.669 Y3.728 ; move to first perimeter point
-G1 X22.669 Y4.29 ; move to first perimeter point
-G1 X25.969 Y4.29 ; move to first perimeter point
-G1 X25.969 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.969 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.11 Y3.829 E.77022 ; perimeter
 G1 X23.11 Y-3.829 E2.06307 ; perimeter
@@ -42916,22 +40487,7 @@ G1 X-25.883 Y3.405 E.63929 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.958 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.58116 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.51 Y-3.405 E-1.16256 ; wipe and retract
-G1 X-23.51 Y3.405 E-1.61738 ; wipe and retract
-G1 X-23.526 Y3.405 E-.00371 ; wipe and retract
-;WIPE_END
-G1 X-22.649 Y3.405 F30000 ; move to first perimeter point
-G1 X-13.351 Y3.779 ; move to first perimeter point
-G1 X-13.351 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.914 Y3.829 E.24623 ; perimeter
 G1 X-12.914 Y-3.829 E2.06307 ; perimeter
@@ -42951,24 +40507,7 @@ G1 X-11.925 Y3.405 E.1118 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.49 Y3.405 E-.11638 ; wipe and retract
-G1 X-12.49 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.51 Y-3.405 E-.23275 ; wipe and retract
-G1 X-11.51 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.09856 ; wipe and retract
-;WIPE_END
-G1 E-1.29974 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.649 Y3.45 ; move to first perimeter point
-G1 X-1.351 Y3.781 ; move to first perimeter point
-G1 X-1.351 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.914 Y3.829 E.24623 ; perimeter
 G1 X-.914 Y-3.829 E2.06307 ; perimeter
@@ -42988,24 +40527,7 @@ G1 X.075 Y3.405 E.1118 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.49 Y3.405 E-.11638 ; wipe and retract
-G1 X-.49 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.49 Y-3.405 E-.23275 ; wipe and retract
-G1 X.49 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.09856 ; wipe and retract
-;WIPE_END
-G1 E-1.29974 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.351 Y3.45 ; move to first perimeter point
-G1 X10.649 Y3.781 ; move to first perimeter point
-G1 X10.649 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.086 Y3.829 E.24623 ; perimeter
 G1 X11.086 Y-3.829 E2.06307 ; perimeter
@@ -43025,24 +40547,7 @@ G1 X12.075 Y3.405 E.1118 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.51 Y3.405 E-.11638 ; wipe and retract
-G1 X11.51 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.49 Y-3.405 E-.23275 ; wipe and retract
-G1 X12.49 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.09856 ; wipe and retract
-;WIPE_END
-G1 E-1.29974 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.351 Y3.444 ; move to first perimeter point
-G1 X22.649 Y3.728 ; move to first perimeter point
-G1 X22.649 Y4.29 ; move to first perimeter point
-G1 X25.958 Y4.29 ; move to first perimeter point
-G1 X25.958 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.958 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.086 Y3.829 E.77372 ; perimeter
 G1 X23.086 Y-3.829 E2.06307 ; perimeter
@@ -43108,21 +40613,7 @@ G1 X-25.869 Y3.405 E.64306 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.944 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.58449 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.482 Y-3.405 E-1.16921 ; wipe and retract
-G1 X-23.482 Y3.379 E-1.61111 ; wipe and retract
-;WIPE_END
-G1 X-22.625 Y3.379 F30000 ; move to first perimeter point
-G1 X-13.375 Y3.775 ; move to first perimeter point
-G1 X-13.375 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.942 Y3.829 E.25378 ; perimeter
 G1 X-12.942 Y-3.829 E2.06307 ; perimeter
@@ -43142,24 +40633,7 @@ G1 X-11.925 Y3.405 E.11934 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.518 Y3.405 E-.12303 ; wipe and retract
-G1 X-12.518 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.482 Y-3.405 E-.24605 ; wipe and retract
-G1 X-11.482 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.10521 ; wipe and retract
-;WIPE_END
-G1 E-1.27314 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.625 Y3.451 ; move to first perimeter point
-G1 X-1.375 Y3.78 ; move to first perimeter point
-G1 X-1.375 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.942 Y3.829 E.25378 ; perimeter
 G1 X-.942 Y-3.829 E2.06307 ; perimeter
@@ -43179,24 +40653,7 @@ G1 X.075 Y3.405 E.11934 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.518 Y3.405 E-.12303 ; wipe and retract
-G1 X-.518 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.518 Y-3.405 E-.24605 ; wipe and retract
-G1 X.518 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.10521 ; wipe and retract
-;WIPE_END
-G1 E-1.27314 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.375 Y3.451 ; move to first perimeter point
-G1 X10.625 Y3.78 ; move to first perimeter point
-G1 X10.625 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.058 Y3.829 E.25378 ; perimeter
 G1 X11.058 Y-3.829 E2.06307 ; perimeter
@@ -43216,24 +40673,7 @@ G1 X12.075 Y3.405 E.11934 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.482 Y3.405 E-.12302 ; wipe and retract
-G1 X11.482 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.518 Y-3.405 E-.24605 ; wipe and retract
-G1 X12.518 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.10521 ; wipe and retract
-;WIPE_END
-G1 E-1.27315 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.375 Y3.445 ; move to first perimeter point
-G1 X22.625 Y3.727 ; move to first perimeter point
-G1 X22.625 Y4.29 ; move to first perimeter point
-G1 X25.944 Y4.29 ; move to first perimeter point
-G1 X25.944 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.944 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.058 Y3.829 E.77749 ; perimeter
 G1 X23.058 Y-3.829 E2.06307 ; perimeter
@@ -44284,21 +41724,7 @@ G1 X-25.852 Y3.405 E.64737 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.927 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.58853 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.449 Y-3.405 E-1.17705 ; wipe and retract
-G1 X-23.449 Y3.329 E-1.59923 ; wipe and retract
-;WIPE_END
-G1 X-22.597 Y3.329 F30000 ; move to first perimeter point
-G1 X-13.403 Y3.767 ; move to first perimeter point
-G1 X-13.403 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-12.974 Y3.829 E.2624 ; perimeter
 G1 X-12.974 Y-3.829 E2.06307 ; perimeter
@@ -44318,24 +41744,7 @@ G1 X-11.925 Y3.405 E.12823 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.551 Y3.405 E-.13086 ; wipe and retract
-G1 X-12.551 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.449 Y-3.405 E-.26173 ; wipe and retract
-G1 X-11.449 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.11305 ; wipe and retract
-;WIPE_END
-G1 E-1.24179 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.597 Y3.452 ; move to first perimeter point
-G1 X-1.403 Y3.779 ; move to first perimeter point
-G1 X-1.403 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-.974 Y3.829 E.2624 ; perimeter
 G1 X-.974 Y-3.829 E2.06307 ; perimeter
@@ -44355,24 +41764,7 @@ G1 X.075 Y3.405 E.12823 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.551 Y3.405 E-.13086 ; wipe and retract
-G1 X-.551 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.551 Y-3.405 E-.26173 ; wipe and retract
-G1 X.551 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.11305 ; wipe and retract
-;WIPE_END
-G1 E-1.24179 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.403 Y3.452 ; move to first perimeter point
-G1 X10.597 Y3.779 ; move to first perimeter point
-G1 X10.597 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X11.026 Y3.829 E.2624 ; perimeter
 G1 X11.026 Y-3.829 E2.06307 ; perimeter
@@ -44392,24 +41784,7 @@ G1 X12.075 Y3.405 E.12823 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.449 Y3.405 E-.13086 ; wipe and retract
-G1 X11.449 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.551 Y-3.405 E-.26173 ; wipe and retract
-G1 X12.551 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.11305 ; wipe and retract
-;WIPE_END
-G1 E-1.24179 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.403 Y3.446 ; move to first perimeter point
-G1 X22.597 Y3.727 ; move to first perimeter point
-G1 X23.149 Y4.29 ; move to first perimeter point
-G1 X25.927 Y4.29 ; move to first perimeter point
-G1 X25.927 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.927 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X23.026 Y3.829 E.78153 ; perimeter
 G1 X23.026 Y-3.829 E2.06307 ; perimeter
@@ -44474,21 +41849,7 @@ G1 X-25.834 Y3.405 E.65222 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.909 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.5928 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.413 Y-3.405 E-1.1856 ; wipe and retract
-G1 X-23.413 Y3.275 E-1.58641 ; wipe and retract
-;WIPE_END
-G1 X-22.565 Y3.275 F30000 ; move to first perimeter point
-G1 X-13.435 Y3.759 ; move to first perimeter point
-G1 X-13.436 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.01 Y3.829 E.27209 ; perimeter
 G1 X-13.01 Y-3.829 E2.06307 ; perimeter
@@ -44508,24 +41869,7 @@ G1 X-11.925 Y3.405 E.13793 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.587 Y3.405 E-.13941 ; wipe and retract
-G1 X-12.587 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.413 Y-3.405 E-.27882 ; wipe and retract
-G1 X-11.413 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.1216 ; wipe and retract
-;WIPE_END
-G1 E-1.2076 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.565 Y3.453 ; move to first perimeter point
-G1 X-1.435 Y3.778 ; move to first perimeter point
-G1 X-1.436 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.01 Y3.829 E.27209 ; perimeter
 G1 X-1.01 Y-3.829 E2.06307 ; perimeter
@@ -44545,24 +41889,7 @@ G1 X.075 Y3.405 E.13793 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.587 Y3.405 E-.13941 ; wipe and retract
-G1 X-.587 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.587 Y-3.405 E-.27883 ; wipe and retract
-G1 X.587 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.1216 ; wipe and retract
-;WIPE_END
-G1 E-1.20759 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.435 Y3.453 ; move to first perimeter point
-G1 X10.565 Y3.778 ; move to first perimeter point
-G1 X10.564 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.99 Y3.829 E.27209 ; perimeter
 G1 X10.99 Y-3.829 E2.06307 ; perimeter
@@ -44582,24 +41909,7 @@ G1 X12.075 Y3.405 E.13793 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.413 Y3.405 E-.13941 ; wipe and retract
-G1 X11.413 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.587 Y-3.405 E-.27882 ; wipe and retract
-G1 X12.587 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.1216 ; wipe and retract
-;WIPE_END
-G1 E-1.2076 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.435 Y3.447 ; move to first perimeter point
-G1 X22.565 Y3.726 ; move to first perimeter point
-G1 X22.564 Y4.29 ; move to first perimeter point
-G1 X25.909 Y4.29 ; move to first perimeter point
-G1 X25.909 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.909 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.99 Y3.829 E.78638 ; perimeter
 G1 X22.99 Y-3.829 E2.06307 ; perimeter
@@ -45650,21 +42960,7 @@ G1 X-25.813 Y3.405 E.65788 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.888 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.59779 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.371 Y-3.405 E-1.19557 ; wipe and retract
-G1 X-23.371 Y3.212 E-1.57145 ; wipe and retract
-;WIPE_END
-G1 X-22.528 Y3.212 F30000 ; move to first perimeter point
-G1 X-13.472 Y3.749 ; move to first perimeter point
-G1 X-13.472 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.052 Y3.829 E.28341 ; perimeter
 G1 X-13.052 Y-3.829 E2.06307 ; perimeter
@@ -45684,24 +42980,7 @@ G1 X-11.925 Y3.405 E.14925 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.629 Y3.405 E-.14939 ; wipe and retract
-G1 X-12.629 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.371 Y-3.405 E-.29877 ; wipe and retract
-G1 X-11.371 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.13158 ; wipe and retract
-;WIPE_END
-G1 E-1.16769 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.528 Y3.455 ; move to first perimeter point
-G1 X-1.472 Y3.776 ; move to first perimeter point
-G1 X-1.472 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.052 Y3.829 E.28341 ; perimeter
 G1 X-1.052 Y-3.829 E2.06307 ; perimeter
@@ -45721,24 +43000,7 @@ G1 X.075 Y3.405 E.14925 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.629 Y3.405 E-.14939 ; wipe and retract
-G1 X-.629 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.629 Y-3.405 E-.29878 ; wipe and retract
-G1 X.629 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.13158 ; wipe and retract
-;WIPE_END
-G1 E-1.16768 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.472 Y3.455 ; move to first perimeter point
-G1 X10.528 Y3.776 ; move to first perimeter point
-G1 X10.528 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.948 Y3.829 E.28341 ; perimeter
 G1 X10.948 Y-3.829 E2.06307 ; perimeter
@@ -45758,24 +43020,7 @@ G1 X12.075 Y3.405 E.14925 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.371 Y3.405 E-.14939 ; wipe and retract
-G1 X11.371 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.629 Y-3.405 E-.29877 ; wipe and retract
-G1 X12.629 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.13157 ; wipe and retract
-;WIPE_END
-G1 E-1.1677 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.472 Y3.448 ; move to first perimeter point
-G1 X22.528 Y3.726 ; move to first perimeter point
-G1 X23.193 Y4.29 ; move to first perimeter point
-G1 X25.888 Y4.29 ; move to first perimeter point
-G1 X25.888 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.888 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.948 Y3.829 E.79204 ; perimeter
 G1 X22.948 Y-3.829 E2.06307 ; perimeter
@@ -45840,21 +43085,7 @@ G1 X-25.791 Y3.405 E.66407 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.866 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.60301 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.326 Y-3.405 E-1.20626 ; wipe and retract
-G1 X-23.326 Y3.145 E-1.55554 ; wipe and retract
-;WIPE_END
-G1 X-22.487 Y3.145 F30000 ; move to first perimeter point
-G1 X-13.513 Y3.737 ; move to first perimeter point
-G1 X-13.513 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.097 Y3.829 E.29553 ; perimeter
 G1 X-13.097 Y-3.829 E2.06307 ; perimeter
@@ -45874,24 +43105,7 @@ G1 X-11.925 Y3.405 E.16137 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.674 Y3.405 E-.16007 ; wipe and retract
-G1 X-12.674 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.326 Y-3.405 E-.32015 ; wipe and retract
-G1 X-11.326 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.14226 ; wipe and retract
-;WIPE_END
-G1 E-1.12495 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.487 Y3.456 ; move to first perimeter point
-G1 X-1.513 Y3.775 ; move to first perimeter point
-G1 X-1.513 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.097 Y3.829 E.29553 ; perimeter
 G1 X-1.097 Y-3.829 E2.06307 ; perimeter
@@ -45911,24 +43125,7 @@ G1 X.075 Y3.405 E.16137 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.674 Y3.405 E-.16008 ; wipe and retract
-G1 X-.674 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.674 Y-3.405 E-.32015 ; wipe and retract
-G1 X.674 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.14226 ; wipe and retract
-;WIPE_END
-G1 E-1.12494 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.513 Y3.456 ; move to first perimeter point
-G1 X10.487 Y3.775 ; move to first perimeter point
-G1 X10.487 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.903 Y3.829 E.29553 ; perimeter
 G1 X10.903 Y-3.829 E2.06307 ; perimeter
@@ -45948,24 +43145,7 @@ G1 X12.075 Y3.405 E.16137 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.326 Y3.405 E-.16007 ; wipe and retract
-G1 X11.326 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.674 Y-3.405 E-.32015 ; wipe and retract
-G1 X12.674 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.14226 ; wipe and retract
-;WIPE_END
-G1 E-1.12495 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.513 Y3.449 ; move to first perimeter point
-G1 X22.487 Y3.725 ; move to first perimeter point
-G1 X22.487 Y4.29 ; move to first perimeter point
-G1 X25.866 Y4.29 ; move to first perimeter point
-G1 X25.866 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.866 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.903 Y3.829 E.79823 ; perimeter
 G1 X22.903 Y-3.829 E2.06307 ; perimeter
@@ -47024,21 +44204,7 @@ G1 X-25.765 Y3.405 E.67081 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.84 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.60919 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.275 Y-3.405 E-1.21837 ; wipe and retract
-G1 X-23.275 Y3.068 E-1.53725 ; wipe and retract
-;WIPE_END
-G1 X-22.442 Y3.068 F30000 ; move to first perimeter point
-G1 X-13.558 Y3.724 ; move to first perimeter point
-G1 X-13.558 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.148 Y3.829 E.30927 ; perimeter
 G1 X-13.148 Y-3.829 E2.06307 ; perimeter
@@ -47058,24 +44224,7 @@ G1 X-11.925 Y3.405 E.17511 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.725 Y3.405 E-.17219 ; wipe and retract
-G1 X-12.725 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.275 Y-3.405 E-.34437 ; wipe and retract
-G1 X-11.275 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.15438 ; wipe and retract
-;WIPE_END
-G1 E-1.07649 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.442 Y3.458 ; move to first perimeter point
-G1 X-1.558 Y3.773 ; move to first perimeter point
-G1 X-1.558 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.148 Y3.829 E.30927 ; perimeter
 G1 X-1.148 Y-3.829 E2.06307 ; perimeter
@@ -47095,24 +44244,7 @@ G1 X.075 Y3.405 E.17511 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.725 Y3.405 E-.17219 ; wipe and retract
-G1 X-.725 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.725 Y-3.405 E-.34438 ; wipe and retract
-G1 X.725 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.15437 ; wipe and retract
-;WIPE_END
-G1 E-1.07649 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.558 Y3.458 ; move to first perimeter point
-G1 X10.442 Y3.773 ; move to first perimeter point
-G1 X10.442 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.852 Y3.829 E.30927 ; perimeter
 G1 X10.852 Y-3.829 E2.06307 ; perimeter
@@ -47132,24 +44264,7 @@ G1 X12.075 Y3.405 E.17511 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.275 Y3.405 E-.17219 ; wipe and retract
-G1 X11.275 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.725 Y-3.405 E-.34437 ; wipe and retract
-G1 X12.725 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.15437 ; wipe and retract
-;WIPE_END
-G1 E-1.0765 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.558 Y3.451 ; move to first perimeter point
-G1 X22.442 Y3.724 ; move to first perimeter point
-G1 X22.442 Y4.29 ; move to first perimeter point
-G1 X25.84 Y4.29 ; move to first perimeter point
-G1 X25.84 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.84 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.852 Y3.829 E.80497 ; perimeter
 G1 X22.852 Y-3.829 E2.06307 ; perimeter
@@ -47214,21 +44329,7 @@ G1 X-25.738 Y3.405 E.67808 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.813 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.6156 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.221 Y-3.405 E-1.2312 ; wipe and retract
-G1 X-23.221 Y2.987 E-1.51801 ; wipe and retract
-;WIPE_END
-G1 X-22.39 Y2.987 F30000 ; move to first perimeter point
-G1 X-13.61 Y3.708 ; move to first perimeter point
-G1 X-13.61 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.203 Y3.829 E.32409 ; perimeter
 G1 X-13.203 Y-3.829 E2.06307 ; perimeter
@@ -47248,24 +44349,7 @@ G1 X-11.925 Y3.405 E.18966 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.779 Y3.405 E-.18501 ; wipe and retract
-G1 X-12.779 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.221 Y-3.405 E-.37002 ; wipe and retract
-G1 X-11.221 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.1672 ; wipe and retract
-;WIPE_END
-G1 E-1.0252 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.39 Y3.46 ; move to first perimeter point
-G1 X-1.61 Y3.771 ; move to first perimeter point
-G1 X-1.61 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.203 Y3.829 E.32409 ; perimeter
 G1 X-1.203 Y-3.829 E2.06307 ; perimeter
@@ -47285,24 +44369,7 @@ G1 X.075 Y3.405 E.18966 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.779 Y3.405 E-.18501 ; wipe and retract
-G1 X-.779 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.779 Y-3.405 E-.37003 ; wipe and retract
-G1 X.779 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.1672 ; wipe and retract
-;WIPE_END
-G1 E-1.02519 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.61 Y3.46 ; move to first perimeter point
-G1 X10.39 Y3.771 ; move to first perimeter point
-G1 X10.39 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.797 Y3.829 E.32409 ; perimeter
 G1 X10.797 Y-3.829 E2.06307 ; perimeter
@@ -47322,24 +44389,7 @@ G1 X12.075 Y3.405 E.18966 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.221 Y3.405 E-.18501 ; wipe and retract
-G1 X11.221 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.779 Y-3.405 E-.37002 ; wipe and retract
-G1 X12.779 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.1672 ; wipe and retract
-;WIPE_END
-G1 E-1.0252 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.61 Y3.452 ; move to first perimeter point
-G1 X22.39 Y3.723 ; move to first perimeter point
-G1 X22.39 Y4.29 ; move to first perimeter point
-G1 X25.813 Y4.29 ; move to first perimeter point
-G1 X25.813 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.813 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.797 Y3.829 E.81251 ; perimeter
 G1 X22.797 Y-3.829 E2.06307 ; perimeter
@@ -48404,21 +45454,7 @@ G1 X-25.707 Y3.405 E.6867 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.782 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.62296 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.158 Y-3.405 E-1.24616 ; wipe and retract
-G1 X-23.158 Y2.893 E-1.49569 ; wipe and retract
-;WIPE_END
-G1 X-22.336 Y2.893 F30000 ; move to first perimeter point
-G1 X-13.664 Y3.689 ; move to first perimeter point
-G1 X-13.664 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.265 Y3.829 E.34079 ; perimeter
 G1 X-13.265 Y-3.829 E2.06307 ; perimeter
@@ -48438,24 +45474,7 @@ G1 X-11.925 Y3.405 E.20663 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.842 Y3.405 E-.19998 ; wipe and retract
-G1 X-12.842 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.158 Y-3.405 E-.39995 ; wipe and retract
-G1 X-11.158 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.18216 ; wipe and retract
-;WIPE_END
-G1 E-.96534 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.336 Y3.461 ; move to first perimeter point
-G1 X-1.664 Y3.77 ; move to first perimeter point
-G1 X-1.664 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.265 Y3.829 E.34079 ; perimeter
 G1 X-1.265 Y-3.829 E2.06307 ; perimeter
@@ -48475,24 +45494,7 @@ G1 X.075 Y3.405 E.20663 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.842 Y3.405 E-.19998 ; wipe and retract
-G1 X-.842 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.842 Y-3.405 E-.39995 ; wipe and retract
-G1 X.842 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.18216 ; wipe and retract
-;WIPE_END
-G1 E-.96534 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.664 Y3.461 ; move to first perimeter point
-G1 X10.336 Y3.77 ; move to first perimeter point
-G1 X10.336 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.735 Y3.829 E.34079 ; perimeter
 G1 X10.735 Y-3.829 E2.06307 ; perimeter
@@ -48512,24 +45514,7 @@ G1 X12.075 Y3.405 E.20663 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.158 Y3.405 E-.19998 ; wipe and retract
-G1 X11.158 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.842 Y-3.405 E-.39995 ; wipe and retract
-G1 X12.842 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.18216 ; wipe and retract
-;WIPE_END
-G1 E-.96534 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.664 Y3.454 ; move to first perimeter point
-G1 X22.336 Y3.722 ; move to first perimeter point
-G1 X22.336 Y4.29 ; move to first perimeter point
-G1 X25.782 Y4.29 ; move to first perimeter point
-G1 X25.782 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.782 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.735 Y3.829 E.82086 ; perimeter
 G1 X22.735 Y-3.829 E2.06307 ; perimeter
@@ -48594,21 +45579,7 @@ G1 X-25.675 Y3.405 E.69532 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.75 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.63056 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.094 Y-3.405 E-1.26136 ; wipe and retract
-G1 X-23.094 Y2.797 E-1.47289 ; wipe and retract
-;WIPE_END
-G1 X-22.273 Y2.797 F30000 ; move to first perimeter point
-G1 X-13.727 Y3.668 ; move to first perimeter point
-G1 X-13.727 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.33 Y3.829 E.3583 ; perimeter
 G1 X-13.33 Y-3.829 E2.06307 ; perimeter
@@ -48628,24 +45599,7 @@ G1 X-11.925 Y3.405 E.22387 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.906 Y3.405 E-.21518 ; wipe and retract
-G1 X-12.906 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.094 Y-3.405 E-.43035 ; wipe and retract
-G1 X-11.094 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.19736 ; wipe and retract
-;WIPE_END
-G1 E-.90454 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.273 Y3.464 ; move to first perimeter point
-G1 X-1.727 Y3.767 ; move to first perimeter point
-G1 X-1.727 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.33 Y3.829 E.3583 ; perimeter
 G1 X-1.33 Y-3.829 E2.06307 ; perimeter
@@ -48665,24 +45619,7 @@ G1 X.075 Y3.405 E.22387 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.906 Y3.405 E-.21518 ; wipe and retract
-G1 X-.906 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.906 Y-3.405 E-.43035 ; wipe and retract
-G1 X.906 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.19736 ; wipe and retract
-;WIPE_END
-G1 E-.90454 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.727 Y3.464 ; move to first perimeter point
-G1 X10.273 Y3.767 ; move to first perimeter point
-G1 X10.273 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.67 Y3.829 E.3583 ; perimeter
 G1 X10.67 Y-3.829 E2.06307 ; perimeter
@@ -48702,24 +45639,7 @@ G1 X12.075 Y3.405 E.22387 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.094 Y3.405 E-.21518 ; wipe and retract
-G1 X11.094 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.906 Y-3.405 E-.43035 ; wipe and retract
-G1 X12.906 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.19736 ; wipe and retract
-;WIPE_END
-G1 E-.90454 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.727 Y3.456 ; move to first perimeter point
-G1 X22.273 Y3.721 ; move to first perimeter point
-G1 X22.273 Y4.29 ; move to first perimeter point
-G1 X25.75 Y4.29 ; move to first perimeter point
-G1 X25.75 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.75 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.67 Y3.829 E.82975 ; perimeter
 G1 X22.67 Y-3.829 E2.06307 ; perimeter
@@ -49924,21 +46844,7 @@ G1 X-25.638 Y3.405 E.70529 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.713 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.63935 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-23.02 Y-3.405 E-1.27894 ; wipe and retract
-G1 X-23.02 Y2.686 E-1.44652 ; wipe and retract
-;WIPE_END
-G1 X-22.209 Y2.686 F30000 ; move to first perimeter point
-G1 X-13.791 Y3.643 ; move to first perimeter point
-G1 X-13.791 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.404 Y3.829 E.37824 ; perimeter
 G1 X-13.404 Y-3.829 E2.06307 ; perimeter
@@ -49958,24 +46864,7 @@ G1 X-11.925 Y3.405 E.24381 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-12.98 Y3.405 E-.23275 ; wipe and retract
-G1 X-12.98 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-11.02 Y-3.405 E-.4655 ; wipe and retract
-G1 X-11.02 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.21494 ; wipe and retract
-;WIPE_END
-G1 E-.83424 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.209 Y3.466 ; move to first perimeter point
-G1 X-1.791 Y3.765 ; move to first perimeter point
-G1 X-1.791 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.404 Y3.829 E.37824 ; perimeter
 G1 X-1.404 Y-3.829 E2.06307 ; perimeter
@@ -49995,24 +46884,7 @@ G1 X.075 Y3.405 E.24381 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-.98 Y3.405 E-.23275 ; wipe and retract
-G1 X-.98 Y-3.405 E-1.61738 ; wipe and retract
-G1 X.98 Y-3.405 E-.4655 ; wipe and retract
-G1 X.98 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.21494 ; wipe and retract
-;WIPE_END
-G1 E-.83424 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.791 Y3.466 ; move to first perimeter point
-G1 X10.209 Y3.765 ; move to first perimeter point
-G1 X10.209 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.596 Y3.829 E.37824 ; perimeter
 G1 X10.596 Y-3.829 E2.06307 ; perimeter
@@ -50032,24 +46904,7 @@ G1 X12.075 Y3.405 E.24381 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X11.02 Y3.405 E-.23275 ; wipe and retract
-G1 X11.02 Y-3.405 E-1.61738 ; wipe and retract
-G1 X12.98 Y-3.405 E-.4655 ; wipe and retract
-G1 X12.98 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.21494 ; wipe and retract
-;WIPE_END
-G1 E-.83424 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.791 Y3.458 ; move to first perimeter point
-G1 X22.209 Y3.72 ; move to first perimeter point
-G1 X22.209 Y4.29 ; move to first perimeter point
-G1 X25.713 Y4.29 ; move to first perimeter point
-G1 X25.713 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.713 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.596 Y3.829 E.83972 ; perimeter
 G1 X22.596 Y-3.829 E2.06307 ; perimeter
@@ -50114,21 +46969,7 @@ G1 X-25.599 Y3.405 E.7158 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.674 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.64861 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.942 Y-3.405 E-1.29746 ; wipe and retract
-G1 X-22.942 Y2.569 E-1.41874 ; wipe and retract
-;WIPE_END
-G1 X-22.135 Y2.569 F30000 ; move to first perimeter point
-G1 X-13.865 Y3.614 ; move to first perimeter point
-G1 X-13.865 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.481 Y3.829 E.39898 ; perimeter
 G1 X-13.481 Y-3.829 E2.06307 ; perimeter
@@ -50148,24 +46989,7 @@ G1 X-11.925 Y3.405 E.26482 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.058 Y3.405 E-.25127 ; wipe and retract
-G1 X-13.058 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.942 Y-3.405 E-.50255 ; wipe and retract
-G1 X-10.942 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.23346 ; wipe and retract
-;WIPE_END
-G1 E-.76015 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.135 Y3.469 ; move to first perimeter point
-G1 X-1.865 Y3.762 ; move to first perimeter point
-G1 X-1.865 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.481 Y3.829 E.39898 ; perimeter
 G1 X-1.481 Y-3.829 E2.06307 ; perimeter
@@ -50185,24 +47009,7 @@ G1 X.075 Y3.405 E.26482 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.058 Y3.405 E-.25128 ; wipe and retract
-G1 X-1.058 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.058 Y-3.405 E-.50255 ; wipe and retract
-G1 X1.058 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.23346 ; wipe and retract
-;WIPE_END
-G1 E-.76014 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.865 Y3.469 ; move to first perimeter point
-G1 X10.135 Y3.762 ; move to first perimeter point
-G1 X10.135 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.519 Y3.829 E.39898 ; perimeter
 G1 X10.519 Y-3.829 E2.06307 ; perimeter
@@ -50222,24 +47029,7 @@ G1 X12.075 Y3.405 E.26482 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.942 Y3.405 E-.25127 ; wipe and retract
-G1 X10.942 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.058 Y-3.405 E-.50255 ; wipe and retract
-G1 X13.058 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.23346 ; wipe and retract
-;WIPE_END
-G1 E-.76015 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.865 Y3.461 ; move to first perimeter point
-G1 X22.135 Y3.718 ; move to first perimeter point
-G1 X22.135 Y4.29 ; move to first perimeter point
-G1 X25.674 Y4.29 ; move to first perimeter point
-G1 X25.674 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.674 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.519 Y3.829 E.84996 ; perimeter
 G1 X22.519 Y-3.829 E2.06307 ; perimeter
@@ -51625,21 +48415,7 @@ G1 X-25.556 Y3.405 E.72711 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.631 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.65883 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.857 Y-3.405 E-1.31765 ; wipe and retract
-G1 X-22.857 Y2.441 E-1.38833 ; wipe and retract
-;WIPE_END
-G1 X-22.057 Y2.441 F30000 ; move to first perimeter point
-G1 X-13.943 Y3.58 ; move to first perimeter point
-G1 X-13.943 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.566 Y3.829 E.42188 ; perimeter
 G1 X-13.566 Y-3.829 E2.06307 ; perimeter
@@ -51659,24 +48435,7 @@ G1 X-11.925 Y3.405 E.28772 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.143 Y3.405 E-.27146 ; wipe and retract
-G1 X-13.143 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.857 Y-3.405 E-.54292 ; wipe and retract
-G1 X-10.857 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.25365 ; wipe and retract
-;WIPE_END
-G1 E-.6794 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-10.057 Y3.471 ; move to first perimeter point
-G1 X-1.943 Y3.76 ; move to first perimeter point
-G1 X-1.943 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.566 Y3.829 E.42188 ; perimeter
 G1 X-1.566 Y-3.829 E2.06307 ; perimeter
@@ -51696,24 +48455,7 @@ G1 X.075 Y3.405 E.28772 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.143 Y3.405 E-.27146 ; wipe and retract
-G1 X-1.143 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.143 Y-3.405 E-.54293 ; wipe and retract
-G1 X1.143 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.25365 ; wipe and retract
-;WIPE_END
-G1 E-.67939 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X1.943 Y3.471 ; move to first perimeter point
-G1 X10.057 Y3.76 ; move to first perimeter point
-G1 X10.057 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.434 Y3.829 E.42188 ; perimeter
 G1 X10.434 Y-3.829 E2.06307 ; perimeter
@@ -51733,24 +48475,7 @@ G1 X12.075 Y3.405 E.28772 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.857 Y3.405 E-.27146 ; wipe and retract
-G1 X10.857 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.143 Y-3.405 E-.54292 ; wipe and retract
-G1 X13.143 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.25365 ; wipe and retract
-;WIPE_END
-G1 E-.6794 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X13.943 Y3.463 ; move to first perimeter point
-G1 X22.057 Y3.717 ; move to first perimeter point
-G1 X22.057 Y4.29 ; move to first perimeter point
-G1 X25.631 Y4.29 ; move to first perimeter point
-G1 X25.631 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.631 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.434 Y3.829 E.86127 ; perimeter
 G1 X22.434 Y-3.829 E2.06307 ; perimeter
@@ -51815,21 +48540,7 @@ G1 X-25.51 Y3.405 E.73977 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.585 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.66975 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.764 Y-3.405 E-1.33974 ; wipe and retract
-G1 X-22.764 Y2.302 E-1.35532 ; wipe and retract
-;WIPE_END
-G1 X-21.972 Y2.302 F30000 ; move to first perimeter point
-G1 X-14.028 Y3.541 ; move to first perimeter point
-G1 X-14.028 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.66 Y3.829 E.44721 ; perimeter
 G1 X-13.66 Y-3.829 E2.06307 ; perimeter
@@ -51849,24 +48560,7 @@ G1 X-11.925 Y3.405 E.31277 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.236 Y3.405 E-.29355 ; wipe and retract
-G1 X-13.236 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.764 Y-3.405 E-.5871 ; wipe and retract
-G1 X-10.764 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.27574 ; wipe and retract
-;WIPE_END
-G1 E-.59104 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.972 Y3.474 ; move to first perimeter point
-G1 X-2.028 Y3.757 ; move to first perimeter point
-G1 X-2.028 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.66 Y3.829 E.44721 ; perimeter
 G1 X-1.66 Y-3.829 E2.06307 ; perimeter
@@ -51886,24 +48580,7 @@ G1 X.075 Y3.405 E.31277 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.236 Y3.405 E-.29355 ; wipe and retract
-G1 X-1.236 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.236 Y-3.405 E-.5871 ; wipe and retract
-G1 X1.236 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.27574 ; wipe and retract
-;WIPE_END
-G1 E-.59104 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.028 Y3.474 ; move to first perimeter point
-G1 X9.972 Y3.757 ; move to first perimeter point
-G1 X9.972 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.34 Y3.829 E.44721 ; perimeter
 G1 X10.34 Y-3.829 E2.06307 ; perimeter
@@ -51923,24 +48600,7 @@ G1 X12.075 Y3.405 E.31277 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.764 Y3.405 E-.29355 ; wipe and retract
-G1 X10.764 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.236 Y-3.405 E-.5871 ; wipe and retract
-G1 X13.236 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.27574 ; wipe and retract
-;WIPE_END
-G1 E-.59104 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.028 Y3.466 ; move to first perimeter point
-G1 X21.972 Y3.715 ; move to first perimeter point
-G1 X21.972 Y4.29 ; move to first perimeter point
-G1 X25.585 Y4.29 ; move to first perimeter point
-G1 X25.585 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.585 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.34 Y3.829 E.87421 ; perimeter
 G1 X22.34 Y-3.829 E2.06307 ; perimeter
@@ -53415,21 +50075,7 @@ G1 X-25.46 Y3.405 E.75298 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.535 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.68163 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.665 Y-3.405 E-1.36325 ; wipe and retract
-G1 X-22.665 Y2.153 E-1.31993 ; wipe and retract
-;WIPE_END
-G1 X-21.879 Y2.153 F30000 ; move to first perimeter point
-G1 X-14.121 Y3.495 ; move to first perimeter point
-G1 X-14.121 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.758 Y3.829 E.47361 ; perimeter
 G1 X-13.758 Y-3.829 E2.06307 ; perimeter
@@ -53449,24 +50095,7 @@ G1 X-11.925 Y3.405 E.33945 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.335 Y3.405 E-.31706 ; wipe and retract
-G1 X-13.335 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.665 Y-3.405 E-.63412 ; wipe and retract
-G1 X-10.665 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.29925 ; wipe and retract
-;WIPE_END
-G1 E-.497 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.879 Y3.478 ; move to first perimeter point
-G1 X-2.121 Y3.753 ; move to first perimeter point
-G1 X-2.121 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.758 Y3.829 E.47361 ; perimeter
 G1 X-1.758 Y-3.829 E2.06307 ; perimeter
@@ -53486,24 +50115,7 @@ G1 X.075 Y3.405 E.33945 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.335 Y3.405 E-.31706 ; wipe and retract
-G1 X-1.335 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.335 Y-3.405 E-.63412 ; wipe and retract
-G1 X1.335 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.29925 ; wipe and retract
-;WIPE_END
-G1 E-.497 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.121 Y3.478 ; move to first perimeter point
-G1 X9.879 Y3.753 ; move to first perimeter point
-G1 X9.879 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.242 Y3.829 E.47361 ; perimeter
 G1 X10.242 Y-3.829 E2.06307 ; perimeter
@@ -53523,24 +50135,7 @@ G1 X12.075 Y3.405 E.33945 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.665 Y3.405 E-.31706 ; wipe and retract
-G1 X10.665 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.335 Y-3.405 E-.63412 ; wipe and retract
-G1 X13.335 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.29925 ; wipe and retract
-;WIPE_END
-G1 E-.497 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.121 Y3.469 ; move to first perimeter point
-G1 X21.879 Y3.714 ; move to first perimeter point
-G1 X21.879 Y4.29 ; move to first perimeter point
-G1 X25.535 Y4.29 ; move to first perimeter point
-G1 X25.535 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.535 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.242 Y3.829 E.88714 ; perimeter
 G1 X22.242 Y-3.829 E2.06307 ; perimeter
@@ -53605,21 +50200,7 @@ G1 X-25.405 Y3.405 E.76779 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.48 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.69469 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.555 Y-3.405 E-1.38938 ; wipe and retract
-G1 X-22.555 Y1.988 E-1.28074 ; wipe and retract
-;WIPE_END
-G1 X-21.781 Y1.988 F30000 ; move to first perimeter point
-G1 X-14.219 Y3.442 ; move to first perimeter point
-G1 X-14.219 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.868 Y3.829 E.50324 ; perimeter
 G1 X-13.868 Y-3.829 E2.06307 ; perimeter
@@ -53639,24 +50220,7 @@ G1 X-11.925 Y3.405 E.36908 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.445 Y3.405 E-.34319 ; wipe and retract
-G1 X-13.445 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.555 Y-3.405 E-.68638 ; wipe and retract
-G1 X-10.555 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.32538 ; wipe and retract
-;WIPE_END
-G1 E-.39248 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.781 Y3.481 ; move to first perimeter point
-G1 X-2.219 Y3.75 ; move to first perimeter point
-G1 X-2.219 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.868 Y3.829 E.50324 ; perimeter
 G1 X-1.868 Y-3.829 E2.06307 ; perimeter
@@ -53676,24 +50240,7 @@ G1 X.075 Y3.405 E.36908 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.445 Y3.405 E-.34319 ; wipe and retract
-G1 X-1.445 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.445 Y-3.405 E-.68638 ; wipe and retract
-G1 X1.445 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.32538 ; wipe and retract
-;WIPE_END
-G1 E-.39248 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.219 Y3.481 ; move to first perimeter point
-G1 X9.781 Y3.75 ; move to first perimeter point
-G1 X9.781 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.132 Y3.829 E.50324 ; perimeter
 G1 X10.132 Y-3.829 E2.06307 ; perimeter
@@ -53713,24 +50260,7 @@ G1 X12.075 Y3.405 E.36908 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.555 Y3.405 E-.34319 ; wipe and retract
-G1 X10.555 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.445 Y-3.405 E-.68638 ; wipe and retract
-G1 X13.445 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.32537 ; wipe and retract
-;WIPE_END
-G1 E-.39249 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.219 Y3.473 ; move to first perimeter point
-G1 X21.781 Y3.712 ; move to first perimeter point
-G1 X21.781 Y4.29 ; move to first perimeter point
-G1 X25.48 Y4.29 ; move to first perimeter point
-G1 X25.48 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.48 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.132 Y3.829 E.90195 ; perimeter
 G1 X22.132 Y-3.829 E2.06307 ; perimeter
@@ -55301,21 +51831,7 @@ G1 X-25.346 Y3.405 E.78396 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.421 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.7087 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.436 Y-3.405 E-1.41764 ; wipe and retract
-G1 X-22.436 Y1.81 E-1.23847 ; wipe and retract
-;WIPE_END
-G1 X-21.67 Y1.81 F30000 ; move to first perimeter point
-G1 X-14.33 Y3.378 ; move to first perimeter point
-G1 X-14.33 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-13.987 Y3.829 E.5353 ; perimeter
 G1 X-13.987 Y-3.829 E2.06307 ; perimeter
@@ -55335,24 +51851,7 @@ G1 X-11.925 Y3.405 E.40114 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.564 Y3.405 E-.37145 ; wipe and retract
-G1 X-13.564 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.436 Y-3.405 E-.7429 ; wipe and retract
-G1 X-10.436 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.35364 ; wipe and retract
-;WIPE_END
-G1 E-.27944 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.67 Y3.485 ; move to first perimeter point
-G1 X-2.33 Y3.746 ; move to first perimeter point
-G1 X-2.33 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-1.987 Y3.829 E.5353 ; perimeter
 G1 X-1.987 Y-3.829 E2.06307 ; perimeter
@@ -55372,24 +51871,7 @@ G1 X.075 Y3.405 E.40114 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.564 Y3.405 E-.37145 ; wipe and retract
-G1 X-1.564 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.564 Y-3.405 E-.7429 ; wipe and retract
-G1 X1.564 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.35364 ; wipe and retract
-;WIPE_END
-G1 E-.27944 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.33 Y3.485 ; move to first perimeter point
-G1 X9.67 Y3.746 ; move to first perimeter point
-G1 X9.67 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X10.013 Y3.829 E.5353 ; perimeter
 G1 X10.013 Y-3.829 E2.06307 ; perimeter
@@ -55409,24 +51891,7 @@ G1 X12.075 Y3.405 E.40114 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.436 Y3.405 E-.37145 ; wipe and retract
-G1 X10.436 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.564 Y-3.405 E-.7429 ; wipe and retract
-G1 X13.564 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.35364 ; wipe and retract
-;WIPE_END
-G1 E-.27944 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.33 Y3.477 ; move to first perimeter point
-G1 X21.67 Y3.71 ; move to first perimeter point
-G1 X21.67 Y4.29 ; move to first perimeter point
-G1 X25.421 Y4.29 ; move to first perimeter point
-G1 X25.421 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.421 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X22.013 Y3.829 E.91812 ; perimeter
 G1 X22.013 Y-3.829 E2.06307 ; perimeter
@@ -55491,21 +51956,7 @@ G1 X-25.282 Y3.405 E.8012 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.357 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.7239 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.308 Y-3.405 E-1.44804 ; wipe and retract
-G1 X-22.308 Y1.618 E-1.19287 ; wipe and retract
-;WIPE_END
-G1 X-21.551 Y1.618 F30000 ; move to first perimeter point
-G1 X-14.449 Y3.304 ; move to first perimeter point
-G1 X-14.449 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.115 Y3.829 E.56978 ; perimeter
 G1 X-14.115 Y-3.829 E2.06307 ; perimeter
@@ -55525,24 +51976,7 @@ G1 X-11.925 Y3.405 E.43562 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.692 Y3.405 E-.40185 ; wipe and retract
-G1 X-13.692 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.308 Y-3.405 E-.8037 ; wipe and retract
-G1 X-10.308 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.38404 ; wipe and retract
-;WIPE_END
-G1 E-.15784 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.551 Y3.489 ; move to first perimeter point
-G1 X-2.449 Y3.742 ; move to first perimeter point
-G1 X-2.449 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.115 Y3.829 E.56978 ; perimeter
 G1 X-2.115 Y-3.829 E2.06307 ; perimeter
@@ -55562,24 +51996,7 @@ G1 X.075 Y3.405 E.43562 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.692 Y3.405 E-.40185 ; wipe and retract
-G1 X-1.692 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.692 Y-3.405 E-.8037 ; wipe and retract
-G1 X1.692 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.38404 ; wipe and retract
-;WIPE_END
-G1 E-.15784 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.449 Y3.489 ; move to first perimeter point
-G1 X9.551 Y3.742 ; move to first perimeter point
-G1 X9.551 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.885 Y3.829 E.56978 ; perimeter
 G1 X9.885 Y-3.829 E2.06307 ; perimeter
@@ -55599,24 +52016,7 @@ G1 X12.075 Y3.405 E.43562 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.308 Y3.405 E-.40185 ; wipe and retract
-G1 X10.308 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.692 Y-3.405 E-.8037 ; wipe and retract
-G1 X13.692 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.38404 ; wipe and retract
-;WIPE_END
-G1 E-.15784 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.449 Y3.481 ; move to first perimeter point
-G1 X21.551 Y3.707 ; move to first perimeter point
-G1 X21.551 Y4.29 ; move to first perimeter point
-G1 X25.357 Y4.29 ; move to first perimeter point
-G1 X25.357 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.357 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.885 Y3.829 E.93536 ; perimeter
 G1 X21.885 Y-3.829 E2.06307 ; perimeter
@@ -57293,21 +53693,7 @@ G1 X-25.211 Y3.405 E.82033 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.286 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.74076 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.166 Y-3.405 E-1.48176 ; wipe and retract
-G1 X-22.166 Y1.405 E-1.14229 ; wipe and retract
-;WIPE_END
-G1 X-21.424 Y1.405 F30000 ; move to first perimeter point
-G1 X-14.576 Y3.214 ; move to first perimeter point
-G1 X-14.577 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.257 Y3.829 E.60804 ; perimeter
 G1 X-14.257 Y-3.829 E2.06307 ; perimeter
@@ -57327,24 +53713,7 @@ G1 X-11.925 Y3.405 E.47388 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.834 Y3.405 E-.43557 ; wipe and retract
-G1 X-13.834 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.166 Y-3.405 E-.87115 ; wipe and retract
-G1 X-10.166 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.925 Y3.405 E-.41776 ; wipe and retract
-;WIPE_END
-G1 E-.02295 F6000 ; retract
-G1 X-11.925 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.424 Y3.494 ; move to first perimeter point
-G1 X-2.576 Y3.737 ; move to first perimeter point
-G1 X-2.577 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.257 Y3.829 E.60804 ; perimeter
 G1 X-2.257 Y-3.829 E2.06307 ; perimeter
@@ -57364,24 +53733,7 @@ G1 X.075 Y3.405 E.47388 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.834 Y3.405 E-.43558 ; wipe and retract
-G1 X-1.834 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.834 Y-3.405 E-.87115 ; wipe and retract
-G1 X1.834 Y3.405 E-1.61738 ; wipe and retract
-G1 X.075 Y3.405 E-.41776 ; wipe and retract
-;WIPE_END
-G1 E-.02294 F6000 ; retract
-G1 X.075 Y4.29 F30000 ; move to first perimeter point
-G1 X2.576 Y3.494 ; move to first perimeter point
-G1 X9.424 Y3.737 ; move to first perimeter point
-G1 X9.423 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.743 Y3.829 E.60804 ; perimeter
 G1 X9.743 Y-3.829 E2.06307 ; perimeter
@@ -57401,24 +53753,7 @@ G1 X12.075 Y3.405 E.47388 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.166 Y3.405 E-.43557 ; wipe and retract
-G1 X10.166 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.834 Y-3.405 E-.87115 ; wipe and retract
-G1 X13.834 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.075 Y3.405 E-.41776 ; wipe and retract
-;WIPE_END
-G1 E-.02295 F6000 ; retract
-G1 X12.075 Y4.29 F30000 ; move to first perimeter point
-G1 X14.576 Y3.485 ; move to first perimeter point
-G1 X21.424 Y3.705 ; move to first perimeter point
-G1 X21.423 Y4.29 ; move to first perimeter point
-G1 X25.286 Y4.29 ; move to first perimeter point
-G1 X25.286 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.286 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.743 Y3.829 E.95449 ; perimeter
 G1 X21.743 Y-3.829 E2.06307 ; perimeter
@@ -57483,21 +53818,7 @@ G1 X-25.132 Y3.405 E.84161 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.207 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.75953 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-22.008 Y-3.405 E-1.51929 ; wipe and retract
-G1 X-22.008 Y1.168 E-1.08599 ; wipe and retract
-;WIPE_END
-G1 X-21.282 Y1.168 F30000 ; move to first perimeter point
-G1 X-14.718 Y3.106 ; move to first perimeter point
-G1 X-14.718 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.415 Y3.829 E.6506 ; perimeter
 G1 X-14.415 Y-3.829 E2.06307 ; perimeter
@@ -57517,23 +53838,7 @@ G1 X-11.925 Y3.405 E.51644 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-13.992 Y3.405 E-.4731 ; wipe and retract
-G1 X-13.992 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-10.008 Y-3.405 E-.9462 ; wipe and retract
-G1 X-10.008 Y3.405 E-1.61738 ; wipe and retract
-G1 X-11.39 Y3.405 E-.32813 ; wipe and retract
-;WIPE_END
-G1 X-11.39 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.282 Y3.483 ; move to first perimeter point
-G1 X-2.718 Y3.728 ; move to first perimeter point
-G1 X-2.718 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.415 Y3.829 E.6506 ; perimeter
 G1 X-2.415 Y-3.829 E2.06307 ; perimeter
@@ -57553,23 +53858,7 @@ G1 X.075 Y3.405 E.51644 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-1.992 Y3.405 E-.4731 ; wipe and retract
-G1 X-1.992 Y-3.405 E-1.61738 ; wipe and retract
-G1 X1.992 Y-3.405 E-.9462 ; wipe and retract
-G1 X1.992 Y3.405 E-1.61738 ; wipe and retract
-G1 X.61 Y3.405 E-.32813 ; wipe and retract
-;WIPE_END
-G1 X.61 Y4.29 F30000 ; move to first perimeter point
-G1 X2.718 Y3.483 ; move to first perimeter point
-G1 X9.282 Y3.728 ; move to first perimeter point
-G1 X9.282 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.585 Y3.829 E.6506 ; perimeter
 G1 X9.585 Y-3.829 E2.06307 ; perimeter
@@ -57589,23 +53878,7 @@ G1 X12.075 Y3.405 E.51644 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X10.008 Y3.405 E-.4731 ; wipe and retract
-G1 X10.008 Y-3.405 E-1.61738 ; wipe and retract
-G1 X13.992 Y-3.405 E-.9462 ; wipe and retract
-G1 X13.992 Y3.405 E-1.61738 ; wipe and retract
-G1 X12.61 Y3.405 E-.32813 ; wipe and retract
-;WIPE_END
-G1 X12.61 Y4.29 F30000 ; move to first perimeter point
-G1 X14.718 Y3.476 ; move to first perimeter point
-G1 X21.282 Y3.697 ; move to first perimeter point
-G1 X21.282 Y4.29 ; move to first perimeter point
-G1 X25.207 Y4.29 ; move to first perimeter point
-G1 X25.207 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.207 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.585 Y3.829 E.97577 ; perimeter
 G1 X21.585 Y-3.829 E2.06307 ; perimeter
@@ -59418,21 +55691,7 @@ G1 X-25.044 Y3.405 E.86505 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-25.119 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y3.405 E-.78043 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.833 Y-3.405 E-1.56085 ; wipe and retract
-G1 X-21.833 Y.905 E-1.02353 ; wipe and retract
-;WIPE_END
-G1 X-21.124 Y.905 F30000 ; move to first perimeter point
-G1 X-14.876 Y2.973 ; move to first perimeter point
-G1 X-14.876 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.59 Y3.829 E.69775 ; perimeter
 G1 X-14.59 Y-3.829 E2.06307 ; perimeter
@@ -59452,23 +55711,7 @@ G1 X-11.925 Y3.405 E.56359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.167 Y3.405 E-.51466 ; wipe and retract
-G1 X-14.167 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.833 Y-3.405 E-1.02932 ; wipe and retract
-G1 X-9.833 Y3.405 E-1.61738 ; wipe and retract
-G1 X-10.69 Y3.405 E-.20345 ; wipe and retract
-;WIPE_END
-G1 X-10.69 Y4.29 F30000 ; move to first perimeter point
-G1 X-9.124 Y3.467 ; move to first perimeter point
-G1 X-2.876 Y3.715 ; move to first perimeter point
-G1 X-2.876 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.59 Y3.829 E.69775 ; perimeter
 G1 X-2.59 Y-3.829 E2.06307 ; perimeter
@@ -59488,23 +55731,7 @@ G1 X.075 Y3.405 E.56359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.167 Y3.405 E-.51466 ; wipe and retract
-G1 X-2.167 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.167 Y-3.405 E-1.02933 ; wipe and retract
-G1 X2.167 Y3.405 E-1.61738 ; wipe and retract
-G1 X1.31 Y3.405 E-.20344 ; wipe and retract
-;WIPE_END
-G1 X1.31 Y4.29 F30000 ; move to first perimeter point
-G1 X2.876 Y3.467 ; move to first perimeter point
-G1 X9.124 Y3.715 ; move to first perimeter point
-G1 X9.124 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.41 Y3.829 E.69775 ; perimeter
 G1 X9.41 Y-3.829 E2.06307 ; perimeter
@@ -59524,23 +55751,7 @@ G1 X12.075 Y3.405 E.56359 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.833 Y3.405 E-.51466 ; wipe and retract
-G1 X9.833 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.167 Y-3.405 E-1.02932 ; wipe and retract
-G1 X14.167 Y3.405 E-1.61738 ; wipe and retract
-G1 X13.31 Y3.405 E-.20345 ; wipe and retract
-;WIPE_END
-G1 X13.31 Y4.29 F30000 ; move to first perimeter point
-G1 X14.876 Y3.461 ; move to first perimeter point
-G1 X21.124 Y3.685 ; move to first perimeter point
-G1 X21.124 Y4.29 ; move to first perimeter point
-G1 X25.119 Y4.29 ; move to first perimeter point
-G1 X25.119 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X25.119 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.41 Y3.829 E.99921 ; perimeter
 G1 X21.41 Y-3.829 E2.06307 ; perimeter
@@ -59603,22 +55814,7 @@ G1 X-28.33 Y3.405 E1.80337 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-28.405 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.636 Y-3.405 E-1.60764 ; wipe and retract
-G1 X-21.636 Y3.405 E-1.61738 ; wipe and retract
-G1 X-22.225 Y3.405 E-.13979 ; wipe and retract
-;WIPE_END
-G1 X-22.225 Y4.29 F30000 ; move to first perimeter point
-G1 X-20.949 Y3.458 ; move to first perimeter point
-G1 X-15.051 Y3.702 ; move to first perimeter point
-G1 X-15.051 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-14.787 Y3.829 E.75082 ; perimeter
 G1 X-14.787 Y-3.829 E2.06307 ; perimeter
@@ -59638,23 +55834,7 @@ G1 X-11.925 Y3.405 E.61666 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.364 Y3.405 E-.56145 ; wipe and retract
-G1 X-14.364 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.636 Y-3.405 E-1.1229 ; wipe and retract
-G1 X-9.636 Y3.405 E-1.61738 ; wipe and retract
-G1 X-9.902 Y3.405 E-.06308 ; wipe and retract
-;WIPE_END
-G1 X-9.902 Y4.29 F30000 ; move to first perimeter point
-G1 X-8.949 Y3.446 ; move to first perimeter point
-G1 X-3.051 Y3.698 ; move to first perimeter point
-G1 X-3.051 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-2.787 Y3.829 E.75082 ; perimeter
 G1 X-2.787 Y-3.829 E2.06307 ; perimeter
@@ -59674,23 +55854,7 @@ G1 X.075 Y3.405 E.61666 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.364 Y3.405 E-.56145 ; wipe and retract
-G1 X-2.364 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.364 Y-3.405 E-1.1229 ; wipe and retract
-G1 X2.364 Y3.405 E-1.61738 ; wipe and retract
-G1 X2.098 Y3.405 E-.06308 ; wipe and retract
-;WIPE_END
-G1 X2.098 Y4.29 F30000 ; move to first perimeter point
-G1 X3.051 Y3.446 ; move to first perimeter point
-G1 X8.949 Y3.698 ; move to first perimeter point
-G1 X8.949 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X9.213 Y3.829 E.75082 ; perimeter
 G1 X9.213 Y-3.829 E2.06307 ; perimeter
@@ -59710,23 +55874,7 @@ G1 X12.075 Y3.405 E.61666 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.636 Y3.405 E-.56145 ; wipe and retract
-G1 X9.636 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.364 Y-3.405 E-1.1229 ; wipe and retract
-G1 X14.364 Y3.405 E-1.61738 ; wipe and retract
-G1 X14.098 Y3.405 E-.06308 ; wipe and retract
-;WIPE_END
-G1 X14.098 Y4.29 F30000 ; move to first perimeter point
-G1 X15.051 Y3.432 ; move to first perimeter point
-G1 X20.949 Y3.602 ; move to first perimeter point
-G1 X29.29 Y4.29 ; move to first perimeter point
-G1 X29.29 Y3.829 ; move to first perimeter point
-G1 X28.829 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X28.829 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X21.213 Y3.829 E2.05176 ; perimeter
 G1 X21.213 Y-3.829 E2.06307 ; perimeter
@@ -61698,22 +57846,7 @@ G1 X-28.33 Y3.405 E1.86452 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-28.405 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.409 Y-3.405 E-1.66155 ; wipe and retract
-G1 X-21.409 Y3.405 E-1.61738 ; wipe and retract
-G1 X-21.771 Y3.405 E-.08588 ; wipe and retract
-;WIPE_END
-G1 X-21.771 Y4.29 F30000 ; move to first perimeter point
-G1 X-20.751 Y3.449 ; move to first perimeter point
-G1 X-15.249 Y3.688 ; move to first perimeter point
-G1 X-15.249 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-15.014 Y3.829 E.81197 ; perimeter
 G1 X-15.014 Y-3.829 E2.06307 ; perimeter
@@ -61733,21 +57866,7 @@ G1 X-11.925 Y3.405 E.67781 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.591 Y3.405 E-.61536 ; wipe and retract
-G1 X-14.591 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.409 Y-3.405 E-1.23073 ; wipe and retract
-G1 X-9.409 Y2.99 E-1.51872 ; wipe and retract
-;WIPE_END
-G1 X-8.751 Y2.99 F30000 ; move to first perimeter point
-G1 X-3.249 Y3.539 ; move to first perimeter point
-G1 X-3.249 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-3.014 Y3.829 E.81197 ; perimeter
 G1 X-3.014 Y-3.829 E2.06307 ; perimeter
@@ -61767,21 +57886,7 @@ G1 X.075 Y3.405 E.67781 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.591 Y3.405 E-.61536 ; wipe and retract
-G1 X-2.591 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.591 Y-3.405 E-1.23073 ; wipe and retract
-G1 X2.591 Y2.99 E-1.51872 ; wipe and retract
-;WIPE_END
-G1 X3.249 Y2.99 F30000 ; move to first perimeter point
-G1 X8.751 Y3.539 ; move to first perimeter point
-G1 X8.751 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X8.986 Y3.829 E.81197 ; perimeter
 G1 X8.986 Y-3.829 E2.06307 ; perimeter
@@ -61801,21 +57906,7 @@ G1 X12.075 Y3.405 E.67781 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.409 Y3.405 E-.61536 ; wipe and retract
-G1 X9.409 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.591 Y-3.405 E-1.23073 ; wipe and retract
-G1 X14.591 Y2.99 E-1.51872 ; wipe and retract
-;WIPE_END
-G1 X15.249 Y2.99 F30000 ; move to first perimeter point
-G1 X20.751 Y3.353 ; move to first perimeter point
-G1 X29.29 Y4.29 ; move to first perimeter point
-G1 X29.29 Y3.829 ; move to first perimeter point
-G1 X28.829 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X28.829 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X20.986 Y3.829 E2.11291 ; perimeter
 G1 X20.986 Y-3.829 E2.06307 ; perimeter
@@ -61876,21 +57967,7 @@ G1 X-28.33 Y3.405 E1.93699 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-28.405 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-21.14 Y-3.405 E-1.72544 ; wipe and retract
-G1 X-21.14 Y3.405 E-1.61738 ; wipe and retract
-G1 X-21.233 Y3.405 E-.02199 ; wipe and retract
-;WIPE_END
-G1 X-20.524 Y3.405 F30000 ; move to first perimeter point
-G1 X-15.476 Y3.669 ; move to first perimeter point
-G1 X-15.476 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-15.283 Y3.829 E.88444 ; perimeter
 G1 X-15.283 Y-3.829 E2.06307 ; perimeter
@@ -61910,21 +57987,7 @@ G1 X-11.925 Y3.405 E.75028 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-14.86 Y3.405 E-.67925 ; wipe and retract
-G1 X-14.86 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-9.14 Y-3.405 E-1.3585 ; wipe and retract
-G1 X-9.14 Y2.183 E-1.32706 ; wipe and retract
-;WIPE_END
-G1 X-8.524 Y2.183 F30000 ; move to first perimeter point
-G1 X-3.476 Y3.203 ; move to first perimeter point
-G1 X-3.476 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-3.283 Y3.829 E.88444 ; perimeter
 G1 X-3.283 Y-3.829 E2.06307 ; perimeter
@@ -61944,21 +58007,7 @@ G1 X.075 Y3.405 E.75028 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-2.86 Y3.405 E-.67925 ; wipe and retract
-G1 X-2.86 Y-3.405 E-1.61738 ; wipe and retract
-G1 X2.86 Y-3.405 E-1.3585 ; wipe and retract
-G1 X2.86 Y2.183 E-1.32706 ; wipe and retract
-;WIPE_END
-G1 X3.476 Y2.183 F30000 ; move to first perimeter point
-G1 X8.524 Y3.203 ; move to first perimeter point
-G1 X8.524 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X8.717 Y3.829 E.88444 ; perimeter
 G1 X8.717 Y-3.829 E2.06307 ; perimeter
@@ -61978,21 +58027,7 @@ G1 X12.075 Y3.405 E.75028 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X9.14 Y3.405 E-.67925 ; wipe and retract
-G1 X9.14 Y-3.405 E-1.61738 ; wipe and retract
-G1 X14.86 Y-3.405 E-1.3585 ; wipe and retract
-G1 X14.86 Y2.183 E-1.32706 ; wipe and retract
-;WIPE_END
-G1 X15.476 Y2.183 F30000 ; move to first perimeter point
-G1 X20.524 Y2.85 ; move to first perimeter point
-G1 X29.29 Y4.29 ; move to first perimeter point
-G1 X29.29 Y3.829 ; move to first perimeter point
-G1 X28.829 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X28.829 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X20.717 Y3.829 E2.18538 ; perimeter
 G1 X20.717 Y-3.829 E2.06307 ; perimeter
@@ -64213,20 +60248,7 @@ G1 X-28.33 Y3.405 E2.02805 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-28.405 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-20.802 Y-3.405 E-1.80571 ; wipe and retract
-G1 X-20.802 Y3.16 E-1.5591 ; wipe and retract
-;WIPE_END
-G1 X-20.255 Y3.16 F30000 ; move to first perimeter point
-G1 X-15.745 Y3.544 ; move to first perimeter point
-G1 X-15.745 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-15.621 Y3.829 E.9755 ; perimeter
 G1 X-15.621 Y-3.829 E2.06307 ; perimeter
@@ -64246,21 +60268,7 @@ G1 X-11.925 Y3.405 E.84134 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-15.198 Y3.405 E-.75953 ; wipe and retract
-G1 X-15.198 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-8.802 Y-3.405 E-1.51905 ; wipe and retract
-G1 X-8.802 Y1.169 E-1.08623 ; wipe and retract
-;WIPE_END
-G1 X-8.255 Y1.169 F30000 ; move to first perimeter point
-G1 X-3.745 Y2.697 ; move to first perimeter point
-G1 X-3.745 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-3.621 Y3.829 E.9755 ; perimeter
 G1 X-3.621 Y-3.829 E2.06307 ; perimeter
@@ -64280,21 +60288,7 @@ G1 X.075 Y3.405 E.84134 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-3.198 Y3.405 E-.75953 ; wipe and retract
-G1 X-3.198 Y-3.405 E-1.61738 ; wipe and retract
-G1 X3.198 Y-3.405 E-1.51905 ; wipe and retract
-G1 X3.198 Y1.169 E-1.08623 ; wipe and retract
-;WIPE_END
-G1 X3.745 Y1.169 F30000 ; move to first perimeter point
-G1 X8.255 Y2.697 ; move to first perimeter point
-G1 X8.255 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X8.379 Y3.829 E.9755 ; perimeter
 G1 X8.379 Y-3.829 E2.06307 ; perimeter
@@ -64314,21 +60308,7 @@ G1 X12.075 Y3.405 E.84134 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X8.802 Y3.405 E-.75953 ; wipe and retract
-G1 X8.802 Y-3.405 E-1.61738 ; wipe and retract
-G1 X15.198 Y-3.405 E-1.51905 ; wipe and retract
-G1 X15.198 Y1.169 E-1.08623 ; wipe and retract
-;WIPE_END
-G1 X15.745 Y1.169 F30000 ; move to first perimeter point
-G1 X20.255 Y2.156 ; move to first perimeter point
-G1 X29.29 Y4.29 ; move to first perimeter point
-G1 X29.29 Y3.829 ; move to first perimeter point
-G1 X28.829 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X28.829 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X20.379 Y3.829 E2.27644 ; perimeter
 G1 X20.379 Y-3.829 E2.06307 ; perimeter
@@ -64388,20 +60368,7 @@ G1 X-28.33 Y3.405 E2.16571 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-28.405 Y3.405 E-.01781 ; wipe and retract
-G1 X-28.405 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-20.291 Y-3.405 E-1.92708 ; wipe and retract
-G1 X-20.291 Y2.649 E-1.43773 ; wipe and retract
-;WIPE_END
-G1 X-19.917 Y2.649 F30000 ; move to first perimeter point
-G1 X-16.083 Y3.248 ; move to first perimeter point
-G1 X-16.083 Y4.29 ; move to first perimeter point
-G1 X-12 Y4.29 ; move to first perimeter point
-G1 X-12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X-12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-16.132 Y3.829 E1.11316 ; perimeter
 G1 X-16.132 Y-3.829 E2.06307 ; perimeter
@@ -64421,21 +60388,7 @@ G1 X-11.925 Y3.405 E.979 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X-12 Y3.405 E-.01781 ; wipe and retract
-G1 X-15.709 Y3.405 E-.88089 ; wipe and retract
-G1 X-15.709 Y-3.405 E-1.61738 ; wipe and retract
-G1 X-8.291 Y-3.405 E-1.76177 ; wipe and retract
-G1 X-8.291 Y-.364 E-.72215 ; wipe and retract
-;WIPE_END
-G1 X-7.917 Y-.364 F30000 ; move to first perimeter point
-G1 X-4.083 Y1.764 ; move to first perimeter point
-G1 X-4.083 Y4.29 ; move to first perimeter point
-G1 X0 Y4.29 ; move to first perimeter point
-G1 X0 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X0 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X-4.132 Y3.829 E1.11316 ; perimeter
 G1 X-4.132 Y-3.829 E2.06307 ; perimeter
@@ -64455,21 +60408,7 @@ G1 X.075 Y3.405 E.979 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X0 Y3.405 E-.01781 ; wipe and retract
-G1 X-3.709 Y3.405 E-.88089 ; wipe and retract
-G1 X-3.709 Y-3.405 E-1.61738 ; wipe and retract
-G1 X3.709 Y-3.405 E-1.76178 ; wipe and retract
-G1 X3.709 Y-.364 E-.72214 ; wipe and retract
-;WIPE_END
-G1 X4.083 Y-.364 F30000 ; move to first perimeter point
-G1 X7.917 Y1.764 ; move to first perimeter point
-G1 X7.917 Y4.29 ; move to first perimeter point
-G1 X12 Y4.29 ; move to first perimeter point
-G1 X12 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X12 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X7.868 Y3.829 E1.11316 ; perimeter
 G1 X7.868 Y-3.829 E2.06307 ; perimeter
@@ -64489,21 +60428,7 @@ G1 X12.075 Y3.405 E.979 ; perimeter
 ; [ END PERIMETERS 2 ]
 ; [ START PERIMETERS COUNT 2 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 1 ]
-G1 E-15 F6000 ; retract
-;WIPE_START
-G1 F24000
-G1 X12 Y3.405 E-.01781 ; wipe and retract
-G1 X8.291 Y3.405 E-.88089 ; wipe and retract
-G1 X8.291 Y-3.405 E-1.61738 ; wipe and retract
-G1 X15.709 Y-3.405 E-1.76177 ; wipe and retract
-G1 X15.709 Y-.364 E-.72215 ; wipe and retract
-;WIPE_END
-G1 X16.083 Y-.364 F30000 ; move to first perimeter point
-G1 X19.917 Y.981 ; move to first perimeter point
-G1 X29.29 Y4.29 ; move to first perimeter point
-G1 X29.29 Y3.829 ; move to first perimeter point
-G1 X28.829 Y3.829 ; move to first perimeter point
-G1 E20 F6000 ;  ; unretract
+G1 X28.829 Y3.829 F30000 ; move to first perimeter point
 G1 F2100
 G1 X19.868 Y3.829 E2.4141 ; perimeter
 G1 X19.868 Y-3.829 E2.06307 ; perimeter
@@ -75004,7 +70929,7 @@ M107; turn off fans
 ; total filament cost = 0.00
 ; total filament used for wipe tower [g] = 0.00
 ; total toolchanges = 80
-; estimated printing time (normal mode) = 1h 11m 11s
+; estimated printing time (normal mode) = 1h 6m 40s
 ; estimated first layer printing time (normal mode) = 5m 19s
 
 ; prusaslicer_config = begin
@@ -75035,6 +70960,7 @@ M107; turn off fans
 ; brim_separation = 0
 ; brim_type = outer_only
 ; brim_width = 6
+; cff_disable_retraction = 1
 ; cff_extruder = 2
 ; cff_infill = 0
 ; cff_infill_acceleration = 0
