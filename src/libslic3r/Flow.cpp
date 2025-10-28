@@ -30,7 +30,7 @@ FlowErrorNegativeFlow::FlowErrorNegativeFlow() :
     FlowError("Flow::mm3_per_mm() produced negative flow. Did you set some extrusion width too small?") {}
 
 // This static method returns a sane extrusion width default.
-float Flow::auto_extrusion_width(FlowRole role, float nozzle_diameter)
+float Flow::auto_extrusion_width(FlowRole role, float nozzle_diameter, float layer_height)
 {
     switch (role) {
     case frSupportMaterial:
@@ -40,11 +40,13 @@ float Flow::auto_extrusion_width(FlowRole role, float nozzle_diameter)
     default:
     case frExternalPerimeter:
     case frPerimeter:
-    case frCFFPerimeter:
-    case frCFFInfill:
     case frSolidInfill:
     case frInfill:
         return 1.125f * nozzle_diameter;
+    case frCFFPerimeter:
+    case frCFFInfill:
+        // TODO assuming nozzle_diameter == filament_diameter
+        return ((0.25 * nozzle_diameter * nozzle_diameter * M_PI) / layer_height) + layer_height * (1 - 0.25 * M_PI);
     }
 }
 
@@ -115,11 +117,17 @@ double Flow::extrusion_width(const std::string& opt_key, const ConfigOptionFloat
 	}
 
 	if (opt->value == 0.) {
+        auto opt_key_layer_height = first_layer ? "first_layer_height" : "layer_height";
+        auto opt_layer_height = config.option(opt_key_layer_height);
+        if (opt_layer_height == nullptr)
+            throw_on_missing_variable(opt_key, opt_key_layer_height);
+        assert(! first_layer || ! static_cast<const ConfigOptionFloatOrPercent*>(opt_layer_height)->percent);
+        float layer_height = opt_layer_height->getFloat();
         // If user left option to 0, calculate a sane default width.
     	auto opt_nozzle_diameters = config.option<ConfigOptionFloats>("nozzle_diameter");
     	if (opt_nozzle_diameters == nullptr)
     		throw_on_missing_variable(opt_key, "nozzle_diameter");
-        return auto_extrusion_width(opt_key_to_flow_role(opt_key), float(opt_nozzle_diameters->get_at(first_printing_extruder)));
+        return auto_extrusion_width(opt_key_to_flow_role(opt_key), float(opt_nozzle_diameters->get_at(first_printing_extruder)), layer_height);
     }
 
 	return opt->value;
@@ -141,7 +149,7 @@ Flow Flow::new_from_config_width(FlowRole role, const ConfigOptionFloatOrPercent
     float w;
     if (! width.percent && width.value == 0.) {
         // If user left option to 0, calculate a sane default width.
-        w = auto_extrusion_width(role, nozzle_diameter);
+        w = auto_extrusion_width(role, nozzle_diameter, height);
     } else {
         // If user set a manual value, use it.
         w = float(width.get_abs_value(height));

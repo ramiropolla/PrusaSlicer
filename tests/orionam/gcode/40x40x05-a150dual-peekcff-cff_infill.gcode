@@ -4,8 +4,8 @@
 
 ; external perimeters extrusion width = 0.50mm
 ; perimeters extrusion width = 0.50mm
-; CFF perimeter extrusion width = 0.45mm
-; CFF infill extrusion width = 0.45mm
+; CFF perimeter extrusion width = 1.60mm
+; CFF infill extrusion width = 1.60mm
 ; infill extrusion width = 0.50mm
 ; solid infill extrusion width = 0.50mm
 ; top infill extrusion width = 0.50mm
@@ -53,48 +53,48 @@ M106 S255 ; enable fan
 ; printing object 40x40x05.stl id:0 copy 0
 G1 E-20 F6000 ; retract
 G1 Z.125 F30000 ; lift
-G1 X0 Y18.904 ; move to first layer point
+G1 X0 Y16.608 ; move to first layer point
 ; [ START PERIMETERS COUNT 3 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 0 ]
 G1 E20 F6000 ;  ; unretract
 ;TYPE:Perimeter
 ;WIDTH:0.499999
 G1 F900
-G1 X-18.904 Y18.904 E.46486 ; perimeter
-G1 X-18.904 Y-18.904 E.92971 ; perimeter
-G1 X18.904 Y-18.904 E.92971 ; perimeter
-G1 X18.904 Y18.904 E.92971 ; perimeter
-G1 X.09 Y18.904 E.46264 ; perimeter
+G1 X-16.608 Y16.608 E.4084 ; perimeter
+G1 X-16.608 Y-16.608 E.81679 ; perimeter
+G1 X16.608 Y-16.608 E.81679 ; perimeter
+G1 X16.608 Y16.608 E.81679 ; perimeter
+G1 X.09 Y16.608 E.40618 ; perimeter
 ; [ END PERIMETER 0 EXTERNAL 0 CFF 0 ]
 ; [ START PERIMETER 1 EXTERNAL 1 CFF 0 ]
-G1 X0 Y19.352 F30000 ; move to first perimeter point
+G1 X0 Y17.63 F30000 ; move to first perimeter point
 ;TYPE:External perimeter
-;WIDTH:0.449999
+;WIDTH:1.59762
 G1 F900
-G1 X-19.352 Y19.352 E.42559 ; perimeter
-G1 X-19.352 Y-19.352 E.85117 ; perimeter
-G1 X19.352 Y-19.352 E.85117 ; perimeter
-G1 X19.352 Y19.352 E.85117 ; perimeter
-G1 X.09 Y19.352 E.42361 ; perimeter
+G1 X-17.63 Y17.63 E1.43918 ; perimeter
+G1 X-17.63 Y-17.63 E2.87837 ; perimeter
+G1 X17.63 Y-17.63 E2.87837 ; perimeter
+G1 X17.63 Y17.63 E2.87837 ; perimeter
+G1 X.09 Y17.63 E1.43184 ; perimeter
 ; [ END PERIMETER 1 EXTERNAL 1 CFF 0 ]
 ; [ START PERIMETER 2 EXTERNAL 0 CFF 1 ]
-G1 X0 Y19.775 F30000 ; move to first perimeter point
+G1 X0 Y19.201 F30000 ; move to first perimeter point
 ;TYPE:CFF perimeter
 G1 F900
-G1 X-19.775 Y19.775 E.43489 ; perimeter
-G1 X-19.775 Y-19.775 E.86978 ; perimeter
-G1 X19.775 Y-19.775 E.86978 ; perimeter
-G1 X19.775 Y19.775 E.86978 ; perimeter
-G1 X.09 Y19.775 E.43291 ; perimeter
+G1 X-19.201 Y19.201 E1.56743 ; perimeter
+G1 X-19.201 Y-19.201 E3.13486 ; perimeter
+G1 X19.201 Y-19.201 E3.13486 ; perimeter
+G1 X19.201 Y19.201 E3.13486 ; perimeter
+G1 X.09 Y19.201 E1.56008 ; perimeter
 ; [ END PERIMETER 2 EXTERNAL 0 CFF 1 ]
 ; [ END PERIMETERS 3 ]
 ; stop printing object 40x40x05.stl id:0 copy 0
 G1 E-15 F6000 ; retract for toolchange
 ;WIPE_START
 G1 F24000
-G1 X0 Y19.775 E-.02138 ; wipe and retract
-G1 X-19.775 Y19.775 E-4.69656 ; wipe and retract
-G1 X-19.775 Y18.587 E-.28206 ; wipe and retract
+G1 X0 Y19.201 E-.02138 ; wipe and retract
+G1 X-19.201 Y19.201 E-4.56024 ; wipe and retract
+G1 X-19.201 Y17.439 E-.41838 ; wipe and retract
 ;WIPE_END
 ; Filament-specific end gcode 
 ;END gcode for filament
@@ -104,1432 +104,388 @@ M104 T2 S210; Set chamber temperature
 M104 T1 S300; Set layer heater temperature
 ; FINISH FILAMENT START G-CODE
 ; [ START INFILL_RANGES COUNT 1 ]
-; [ START INFILL_RANGE 0 COUNT 78 ]
+; [ START INFILL_RANGE 0 COUNT 20 ]
 ; [ START INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
 G1 E-20 F6000 ; retract
-G1 X18.643 Y-18.428 F30000 ; move to print after unknown position
+G1 X16.293 Y-15.553 F30000 ; move to print after unknown position
 G1 E20 F6000 ;  ; unretract
 ; printing object 40x40x05.stl id:0 copy 0
 ;TYPE:CFF infill
-;WIDTH:0.45
+;WIDTH:1.59762
 G1 F900
-; start of CFF line position(18.643, -18.428) direction(-1.000, 0.000)
-G1 X-18.643 Y-18.428 E10.0449 ; cff infill
+; start of CFF line position(16.293, -15.553) direction(-1.000, 0.000)
+G1 X-16.293 Y-15.553 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-18.428
+G1 X-16.193 Y-15.553
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-17.949 F30000 ; move to first cff infill point
+G1 X-16.293 Y-13.916 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -17.949) direction(1.000, 0.000)
-G1 X18.643 Y-17.949 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -13.916) direction(1.000, 0.000)
+G1 X16.293 Y-13.916 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-17.949
+G1 X16.193 Y-13.916
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-17.47 F30000 ; move to first cff infill point
+G1 X16.293 Y-12.279 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -17.470) direction(-1.000, 0.000)
-G1 X-18.643 Y-17.47 E10.0449 ; cff infill
+; start of CFF line position(16.293, -12.279) direction(-1.000, 0.000)
+G1 X-16.293 Y-12.279 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-17.470
+G1 X-16.193 Y-12.279
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-16.992 F30000 ; move to first cff infill point
+G1 X-16.293 Y-10.642 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -16.992) direction(1.000, 0.000)
-G1 X18.643 Y-16.992 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -10.642) direction(1.000, 0.000)
+G1 X16.293 Y-10.642 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-16.992
+G1 X16.193 Y-10.642
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-16.513 F30000 ; move to first cff infill point
+G1 X16.293 Y-9.004 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -16.513) direction(-1.000, 0.000)
-G1 X-18.643 Y-16.513 E10.0449 ; cff infill
+; start of CFF line position(16.293, -9.004) direction(-1.000, 0.000)
+G1 X-16.293 Y-9.004 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-16.513
+G1 X-16.193 Y-9.004
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-16.034 F30000 ; move to first cff infill point
+G1 X-16.293 Y-7.367 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -16.034) direction(1.000, 0.000)
-G1 X18.643 Y-16.034 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -7.367) direction(1.000, 0.000)
+G1 X16.293 Y-7.367 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-16.034
+G1 X16.193 Y-7.367
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-15.556 F30000 ; move to first cff infill point
+G1 X16.293 Y-5.73 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -15.556) direction(-1.000, 0.000)
-G1 X-18.643 Y-15.556 E10.0449 ; cff infill
+; start of CFF line position(16.293, -5.730) direction(-1.000, 0.000)
+G1 X-16.293 Y-5.73 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-15.556
+G1 X-16.193 Y-5.730
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-15.077 F30000 ; move to first cff infill point
+G1 X-16.293 Y-4.093 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -15.077) direction(1.000, 0.000)
-G1 X18.643 Y-15.077 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -4.093) direction(1.000, 0.000)
+G1 X16.293 Y-4.093 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-15.077
+G1 X16.193 Y-4.093
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-14.599 F30000 ; move to first cff infill point
+G1 X16.293 Y-2.456 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -14.599) direction(-1.000, 0.000)
-G1 X-18.643 Y-14.599 E10.0449 ; cff infill
+; start of CFF line position(16.293, -2.456) direction(-1.000, 0.000)
+G1 X-16.293 Y-2.456 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-14.599
+G1 X-16.193 Y-2.456
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-14.12 F30000 ; move to first cff infill point
+G1 X-16.293 Y-.819 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -14.120) direction(1.000, 0.000)
-G1 X18.643 Y-14.12 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -0.819) direction(1.000, 0.000)
+G1 X16.293 Y-.819 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-14.120
+G1 X16.193 Y-0.819
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-13.641 F30000 ; move to first cff infill point
+G1 X16.293 Y.819 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -13.641) direction(-1.000, 0.000)
-G1 X-18.643 Y-13.641 E10.0449 ; cff infill
+; start of CFF line position(16.293, 0.819) direction(-1.000, 0.000)
+G1 X-16.293 Y.819 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-13.641
+G1 X-16.193 Y0.819
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-13.163 F30000 ; move to first cff infill point
+G1 X-16.293 Y2.456 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -13.163) direction(1.000, 0.000)
-G1 X18.643 Y-13.163 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 2.456) direction(1.000, 0.000)
+G1 X16.293 Y2.456 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-13.163
+G1 X16.193 Y2.456
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-12.684 F30000 ; move to first cff infill point
+G1 X16.293 Y4.093 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -12.684) direction(-1.000, 0.000)
-G1 X-18.643 Y-12.684 E10.0449 ; cff infill
+; start of CFF line position(16.293, 4.093) direction(-1.000, 0.000)
+G1 X-16.293 Y4.093 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-12.684
+G1 X-16.193 Y4.093
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-12.205 F30000 ; move to first cff infill point
+G1 X-16.293 Y5.73 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -12.205) direction(1.000, 0.000)
-G1 X18.643 Y-12.205 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 5.730) direction(1.000, 0.000)
+G1 X16.293 Y5.73 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-12.205
+G1 X16.193 Y5.730
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-11.727 F30000 ; move to first cff infill point
+G1 X16.293 Y7.367 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -11.727) direction(-1.000, 0.000)
-G1 X-18.643 Y-11.727 E10.0449 ; cff infill
+; start of CFF line position(16.293, 7.367) direction(-1.000, 0.000)
+G1 X-16.293 Y7.367 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-11.727
+G1 X-16.193 Y7.367
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-11.248 F30000 ; move to first cff infill point
+G1 X-16.293 Y9.005 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -11.248) direction(1.000, 0.000)
-G1 X18.643 Y-11.248 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 9.005) direction(1.000, 0.000)
+G1 X16.293 Y9.005 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-11.248
+G1 X16.193 Y9.005
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-10.769 F30000 ; move to first cff infill point
+G1 X16.293 Y10.642 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -10.769) direction(-1.000, 0.000)
-G1 X-18.643 Y-10.769 E10.0449 ; cff infill
+; start of CFF line position(16.293, 10.642) direction(-1.000, 0.000)
+G1 X-16.293 Y10.642 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-10.769
+G1 X-16.193 Y10.642
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-10.291 F30000 ; move to first cff infill point
+G1 X-16.293 Y12.279 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -10.291) direction(1.000, 0.000)
-G1 X18.643 Y-10.291 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 12.279) direction(1.000, 0.000)
+G1 X16.293 Y12.279 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-10.291
+G1 X16.193 Y12.279
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-9.812 F30000 ; move to first cff infill point
+G1 X16.293 Y13.916 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(18.643, -9.812) direction(-1.000, 0.000)
-G1 X-18.643 Y-9.812 E10.0449 ; cff infill
+; start of CFF line position(16.293, 13.916) direction(-1.000, 0.000)
+G1 X-16.293 Y13.916 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-9.812
+G1 X-16.193 Y13.916
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-9.333 F30000 ; move to first cff infill point
+G1 X-16.293 Y15.553 F30000 ; move to first cff infill point
 G1 F900
-; start of CFF line position(-18.643, -9.333) direction(1.000, 0.000)
-G1 X18.643 Y-9.333 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 15.553) direction(1.000, 0.000)
+G1 X16.293 Y15.553 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-9.333
+G1 X16.193 Y15.553
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-8.855 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -8.855) direction(-1.000, 0.000)
-G1 X-18.643 Y-8.855 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-8.855
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-8.376 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -8.376) direction(1.000, 0.000)
-G1 X18.643 Y-8.376 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-8.376
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-7.898 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -7.898) direction(-1.000, 0.000)
-G1 X-18.643 Y-7.898 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-7.898
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-7.419 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -7.419) direction(1.000, 0.000)
-G1 X18.643 Y-7.419 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-7.419
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-6.94 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -6.940) direction(-1.000, 0.000)
-G1 X-18.643 Y-6.94 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-6.940
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-6.462 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -6.462) direction(1.000, 0.000)
-G1 X18.643 Y-6.462 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-6.462
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-5.983 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -5.983) direction(-1.000, 0.000)
-G1 X-18.643 Y-5.983 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-5.983
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-5.504 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -5.504) direction(1.000, 0.000)
-G1 X18.643 Y-5.504 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-5.504
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-5.026 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -5.026) direction(-1.000, 0.000)
-G1 X-18.643 Y-5.026 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-5.026
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-4.547 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -4.547) direction(1.000, 0.000)
-G1 X18.643 Y-4.547 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-4.547
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-4.068 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -4.068) direction(-1.000, 0.000)
-G1 X-18.643 Y-4.068 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-4.068
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-3.59 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -3.590) direction(1.000, 0.000)
-G1 X18.643 Y-3.59 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-3.590
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-3.111 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -3.111) direction(-1.000, 0.000)
-G1 X-18.643 Y-3.111 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-3.111
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-2.633 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -2.633) direction(1.000, 0.000)
-G1 X18.643 Y-2.633 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-2.633
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-2.154 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -2.154) direction(-1.000, 0.000)
-G1 X-18.643 Y-2.154 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-2.154
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-1.675 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -1.675) direction(1.000, 0.000)
-G1 X18.643 Y-1.675 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-1.675
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-1.197 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -1.197) direction(-1.000, 0.000)
-G1 X-18.643 Y-1.197 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-1.197
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-.718 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, -0.718) direction(1.000, 0.000)
-G1 X18.643 Y-.718 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-0.718
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-.239 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, -0.239) direction(-1.000, 0.000)
-G1 X-18.643 Y-.239 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-0.239
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y.239 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 0.239) direction(1.000, 0.000)
-G1 X18.643 Y.239 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y0.239
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y.718 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 0.718) direction(-1.000, 0.000)
-G1 X-18.643 Y.718 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y0.718
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y1.197 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 1.197) direction(1.000, 0.000)
-G1 X18.643 Y1.197 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y1.197
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y1.675 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 1.675) direction(-1.000, 0.000)
-G1 X-18.643 Y1.675 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y1.675
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y2.154 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 2.154) direction(1.000, 0.000)
-G1 X18.643 Y2.154 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y2.154
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y2.633 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 2.633) direction(-1.000, 0.000)
-G1 X-18.643 Y2.633 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y2.633
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y3.111 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 3.111) direction(1.000, 0.000)
-G1 X18.643 Y3.111 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y3.111
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y3.59 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 3.590) direction(-1.000, 0.000)
-G1 X-18.643 Y3.59 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y3.590
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y4.068 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 4.068) direction(1.000, 0.000)
-G1 X18.643 Y4.068 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y4.068
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y4.547 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 4.547) direction(-1.000, 0.000)
-G1 X-18.643 Y4.547 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y4.547
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y5.026 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 5.026) direction(1.000, 0.000)
-G1 X18.643 Y5.026 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y5.026
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y5.504 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 5.504) direction(-1.000, 0.000)
-G1 X-18.643 Y5.504 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y5.504
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y5.983 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 5.983) direction(1.000, 0.000)
-G1 X18.643 Y5.983 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y5.983
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y6.462 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 6.462) direction(-1.000, 0.000)
-G1 X-18.643 Y6.462 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y6.462
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y6.94 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 6.940) direction(1.000, 0.000)
-G1 X18.643 Y6.94 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y6.940
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y7.419 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 7.419) direction(-1.000, 0.000)
-G1 X-18.643 Y7.419 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y7.419
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y7.898 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 7.898) direction(1.000, 0.000)
-G1 X18.643 Y7.898 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y7.898
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y8.376 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 8.376) direction(-1.000, 0.000)
-G1 X-18.643 Y8.376 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y8.376
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y8.855 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 8.855) direction(1.000, 0.000)
-G1 X18.643 Y8.855 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y8.855
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y9.334 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 9.334) direction(-1.000, 0.000)
-G1 X-18.643 Y9.334 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y9.334
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y9.812 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 9.812) direction(1.000, 0.000)
-G1 X18.643 Y9.812 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y9.812
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y10.291 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 10.291) direction(-1.000, 0.000)
-G1 X-18.643 Y10.291 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y10.291
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y10.769 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 10.769) direction(1.000, 0.000)
-G1 X18.643 Y10.769 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y10.769
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y11.248 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 11.248) direction(-1.000, 0.000)
-G1 X-18.643 Y11.248 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y11.248
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y11.727 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 11.727) direction(1.000, 0.000)
-G1 X18.643 Y11.727 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y11.727
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y12.205 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 12.205) direction(-1.000, 0.000)
-G1 X-18.643 Y12.205 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y12.205
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y12.684 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 12.684) direction(1.000, 0.000)
-G1 X18.643 Y12.684 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y12.684
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y13.163 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 13.163) direction(-1.000, 0.000)
-G1 X-18.643 Y13.163 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y13.163
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y13.641 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 13.641) direction(1.000, 0.000)
-G1 X18.643 Y13.641 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y13.641
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y14.12 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 14.120) direction(-1.000, 0.000)
-G1 X-18.643 Y14.12 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y14.120
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y14.599 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 14.599) direction(1.000, 0.000)
-G1 X18.643 Y14.599 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y14.599
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y15.077 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 15.077) direction(-1.000, 0.000)
-G1 X-18.643 Y15.077 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y15.077
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y15.556 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 15.556) direction(1.000, 0.000)
-G1 X18.643 Y15.556 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y15.556
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y16.035 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 16.035) direction(-1.000, 0.000)
-G1 X-18.643 Y16.035 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y16.035
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y16.513 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 16.513) direction(1.000, 0.000)
-G1 X18.643 Y16.513 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y16.513
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y16.992 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 16.992) direction(-1.000, 0.000)
-G1 X-18.643 Y16.992 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y16.992
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y17.47 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 17.470) direction(1.000, 0.000)
-G1 X18.643 Y17.47 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y17.470
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y17.949 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(18.643, 17.949) direction(-1.000, 0.000)
-G1 X-18.643 Y17.949 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y17.949
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y18.428 F30000 ; move to first cff infill point
-G1 F900
-; start of CFF line position(-18.643, 18.428) direction(1.000, 0.000)
-G1 X18.643 Y18.428 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y18.428
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ END INFILL_RANGE 0 COUNT 78 ]
+; [ END INFILL_RANGE 0 COUNT 20 ]
 ; [ END INFILL_RANGES COUNT 1 ]
 ;LAYER_CHANGE
 ;Z:0.25
 ;HEIGHT:0.125
 G1 Z.25 F30000 ; simple layer change
 M140 S250 ; set bed temperature
-G1 X18.428 Y18.643 ; travel to first layer point
+G1 X15.553 Y16.293 ; travel to first layer point
 ; [ START INFILL_RANGES COUNT 1 ]
-; [ START INFILL_RANGE 0 COUNT 78 ]
+; [ START INFILL_RANGE 0 COUNT 20 ]
 ; [ START INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
 G1 F1200
-; start of CFF line position(18.428, 18.643) direction(0.000, -1.000)
-G1 X18.428 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(15.553, 16.293) direction(0.000, -1.000)
+G1 X15.553 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.428 Y-18.543
+G1 X15.553 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X17.949 Y-18.643 F30000 ; move to first cff infill point
+G1 X13.916 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(17.949, -18.643) direction(0.000, 1.000)
-G1 X17.949 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(13.916, -16.293) direction(0.000, 1.000)
+G1 X13.916 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X17.949 Y18.543
+G1 X13.916 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X17.47 Y18.643 F30000 ; move to first cff infill point
+G1 X12.279 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(17.470, 18.643) direction(0.000, -1.000)
-G1 X17.47 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(12.279, 16.293) direction(0.000, -1.000)
+G1 X12.279 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X17.470 Y-18.543
+G1 X12.279 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X16.992 Y-18.643 F30000 ; move to first cff infill point
+G1 X10.642 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(16.992, -18.643) direction(0.000, 1.000)
-G1 X16.992 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(10.642, -16.293) direction(0.000, 1.000)
+G1 X10.642 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X16.992 Y18.543
+G1 X10.642 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X16.513 Y18.643 F30000 ; move to first cff infill point
+G1 X9.004 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(16.513, 18.643) direction(0.000, -1.000)
-G1 X16.513 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(9.004, 16.293) direction(0.000, -1.000)
+G1 X9.004 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X16.513 Y-18.543
+G1 X9.004 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X16.034 Y-18.643 F30000 ; move to first cff infill point
+G1 X7.367 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(16.034, -18.643) direction(0.000, 1.000)
-G1 X16.034 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(7.367, -16.293) direction(0.000, 1.000)
+G1 X7.367 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X16.034 Y18.543
+G1 X7.367 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X15.556 Y18.643 F30000 ; move to first cff infill point
+G1 X5.73 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(15.556, 18.643) direction(0.000, -1.000)
-G1 X15.556 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(5.730, 16.293) direction(0.000, -1.000)
+G1 X5.73 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X15.556 Y-18.543
+G1 X5.730 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X15.077 Y-18.643 F30000 ; move to first cff infill point
+G1 X4.093 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(15.077, -18.643) direction(0.000, 1.000)
-G1 X15.077 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(4.093, -16.293) direction(0.000, 1.000)
+G1 X4.093 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X15.077 Y18.543
+G1 X4.093 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X14.599 Y18.643 F30000 ; move to first cff infill point
+G1 X2.456 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(14.599, 18.643) direction(0.000, -1.000)
-G1 X14.599 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(2.456, 16.293) direction(0.000, -1.000)
+G1 X2.456 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X14.599 Y-18.543
+G1 X2.456 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X14.12 Y-18.643 F30000 ; move to first cff infill point
+G1 X.819 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(14.120, -18.643) direction(0.000, 1.000)
-G1 X14.12 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(0.819, -16.293) direction(0.000, 1.000)
+G1 X.819 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X14.120 Y18.543
+G1 X0.819 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X13.641 Y18.643 F30000 ; move to first cff infill point
+G1 X-.819 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(13.641, 18.643) direction(0.000, -1.000)
-G1 X13.641 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(-0.819, 16.293) direction(0.000, -1.000)
+G1 X-.819 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X13.641 Y-18.543
+G1 X-0.819 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X13.163 Y-18.643 F30000 ; move to first cff infill point
+G1 X-2.456 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(13.163, -18.643) direction(0.000, 1.000)
-G1 X13.163 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(-2.456, -16.293) direction(0.000, 1.000)
+G1 X-2.456 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X13.163 Y18.543
+G1 X-2.456 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X12.684 Y18.643 F30000 ; move to first cff infill point
+G1 X-4.093 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(12.684, 18.643) direction(0.000, -1.000)
-G1 X12.684 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(-4.093, 16.293) direction(0.000, -1.000)
+G1 X-4.093 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X12.684 Y-18.543
+G1 X-4.093 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X12.205 Y-18.643 F30000 ; move to first cff infill point
+G1 X-5.73 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(12.205, -18.643) direction(0.000, 1.000)
-G1 X12.205 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(-5.730, -16.293) direction(0.000, 1.000)
+G1 X-5.73 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X12.205 Y18.543
+G1 X-5.730 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X11.727 Y18.643 F30000 ; move to first cff infill point
+G1 X-7.367 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(11.727, 18.643) direction(0.000, -1.000)
-G1 X11.727 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(-7.367, 16.293) direction(0.000, -1.000)
+G1 X-7.367 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X11.727 Y-18.543
+G1 X-7.367 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X11.248 Y-18.643 F30000 ; move to first cff infill point
+G1 X-9.005 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(11.248, -18.643) direction(0.000, 1.000)
-G1 X11.248 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(-9.005, -16.293) direction(0.000, 1.000)
+G1 X-9.005 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X11.248 Y18.543
+G1 X-9.005 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X10.769 Y18.643 F30000 ; move to first cff infill point
+G1 X-10.642 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(10.769, 18.643) direction(0.000, -1.000)
-G1 X10.769 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(-10.642, 16.293) direction(0.000, -1.000)
+G1 X-10.642 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X10.769 Y-18.543
+G1 X-10.642 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X10.291 Y-18.643 F30000 ; move to first cff infill point
+G1 X-12.279 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(10.291, -18.643) direction(0.000, 1.000)
-G1 X10.291 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(-12.279, -16.293) direction(0.000, 1.000)
+G1 X-12.279 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X10.291 Y18.543
+G1 X-12.279 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X9.812 Y18.643 F30000 ; move to first cff infill point
+G1 X-13.916 Y16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(9.812, 18.643) direction(0.000, -1.000)
-G1 X9.812 Y-18.643 E10.0449 ; cff infill
+; start of CFF line position(-13.916, 16.293) direction(0.000, -1.000)
+G1 X-13.916 Y-16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X9.812 Y-18.543
+G1 X-13.916 Y-16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X9.334 Y-18.643 F30000 ; move to first cff infill point
+G1 X-15.553 Y-16.293 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(9.334, -18.643) direction(-0.000, 1.000)
-G1 X9.333 Y18.643 E10.0449 ; cff infill
+; start of CFF line position(-15.553, -16.293) direction(0.000, 1.000)
+G1 X-15.553 Y16.293 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X9.333 Y18.543
+G1 X-15.553 Y16.193
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X8.855 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(8.855, 18.643) direction(0.000, -1.000)
-G1 X8.855 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X8.855 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X8.376 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(8.376, -18.643) direction(0.000, 1.000)
-G1 X8.376 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X8.376 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X7.898 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(7.898, 18.643) direction(0.000, -1.000)
-G1 X7.898 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X7.898 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X7.419 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(7.419, -18.643) direction(0.000, 1.000)
-G1 X7.419 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X7.419 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X6.94 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(6.940, 18.643) direction(0.000, -1.000)
-G1 X6.94 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X6.940 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X6.462 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(6.462, -18.643) direction(0.000, 1.000)
-G1 X6.462 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X6.462 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X5.983 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(5.983, 18.643) direction(0.000, -1.000)
-G1 X5.983 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X5.983 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X5.504 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(5.504, -18.643) direction(0.000, 1.000)
-G1 X5.504 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X5.504 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X5.026 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(5.026, 18.643) direction(0.000, -1.000)
-G1 X5.026 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X5.026 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X4.547 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(4.547, -18.643) direction(0.000, 1.000)
-G1 X4.547 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X4.547 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X4.068 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(4.068, 18.643) direction(0.000, -1.000)
-G1 X4.068 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X4.068 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X3.59 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(3.590, -18.643) direction(0.000, 1.000)
-G1 X3.59 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X3.590 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X3.111 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(3.111, 18.643) direction(0.000, -1.000)
-G1 X3.111 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X3.111 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X2.633 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(2.633, -18.643) direction(0.000, 1.000)
-G1 X2.633 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X2.633 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X2.154 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(2.154, 18.643) direction(0.000, -1.000)
-G1 X2.154 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X2.154 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X1.675 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(1.675, -18.643) direction(0.000, 1.000)
-G1 X1.675 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X1.675 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X1.197 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(1.197, 18.643) direction(0.000, -1.000)
-G1 X1.197 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X1.197 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X.718 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(0.718, -18.643) direction(0.000, 1.000)
-G1 X.718 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X0.718 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X.239 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(0.239, 18.643) direction(0.000, -1.000)
-G1 X.239 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X0.239 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-.239 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-0.239, -18.643) direction(0.000, 1.000)
-G1 X-.239 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-0.239 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-.718 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-0.718, 18.643) direction(0.000, -1.000)
-G1 X-.718 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-0.718 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-1.197 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-1.197, -18.643) direction(0.000, 1.000)
-G1 X-1.197 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-1.197 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-1.675 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-1.675, 18.643) direction(0.000, -1.000)
-G1 X-1.675 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-1.675 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-2.154 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-2.154, -18.643) direction(0.000, 1.000)
-G1 X-2.154 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-2.154 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-2.633 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-2.633, 18.643) direction(0.000, -1.000)
-G1 X-2.633 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-2.633 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-3.111 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-3.111, -18.643) direction(0.000, 1.000)
-G1 X-3.111 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-3.111 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-3.59 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-3.590, 18.643) direction(0.000, -1.000)
-G1 X-3.59 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-3.590 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-4.068 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-4.068, -18.643) direction(0.000, 1.000)
-G1 X-4.068 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-4.068 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-4.547 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-4.547, 18.643) direction(0.000, -1.000)
-G1 X-4.547 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-4.547 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-5.026 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-5.026, -18.643) direction(0.000, 1.000)
-G1 X-5.026 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-5.026 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-5.504 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-5.504, 18.643) direction(0.000, -1.000)
-G1 X-5.504 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-5.504 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-5.983 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-5.983, -18.643) direction(0.000, 1.000)
-G1 X-5.983 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-5.983 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-6.462 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-6.462, 18.643) direction(0.000, -1.000)
-G1 X-6.462 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-6.462 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-6.94 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-6.940, -18.643) direction(0.000, 1.000)
-G1 X-6.94 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-6.940 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-7.419 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-7.419, 18.643) direction(0.000, -1.000)
-G1 X-7.419 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-7.419 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-7.898 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-7.898, -18.643) direction(0.000, 1.000)
-G1 X-7.898 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-7.898 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-8.376 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-8.376, 18.643) direction(0.000, -1.000)
-G1 X-8.376 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-8.376 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-8.855 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-8.855, -18.643) direction(0.000, 1.000)
-G1 X-8.855 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-8.855 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-9.334 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-9.334, 18.643) direction(0.000, -1.000)
-G1 X-9.334 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-9.334 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-9.812 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-9.812, -18.643) direction(0.000, 1.000)
-G1 X-9.812 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-9.812 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-10.291 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-10.291, 18.643) direction(0.000, -1.000)
-G1 X-10.291 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-10.291 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-10.769 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-10.769, -18.643) direction(0.000, 1.000)
-G1 X-10.769 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-10.769 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-11.248 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-11.248, 18.643) direction(0.000, -1.000)
-G1 X-11.248 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-11.248 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-11.727 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-11.727, -18.643) direction(0.000, 1.000)
-G1 X-11.727 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-11.727 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-12.205 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-12.205, 18.643) direction(0.000, -1.000)
-G1 X-12.205 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-12.205 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-12.684 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-12.684, -18.643) direction(0.000, 1.000)
-G1 X-12.684 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-12.684 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-13.163 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-13.163, 18.643) direction(0.000, -1.000)
-G1 X-13.163 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-13.163 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-13.641 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-13.641, -18.643) direction(0.000, 1.000)
-G1 X-13.641 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-13.641 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-14.12 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-14.120, 18.643) direction(0.000, -1.000)
-G1 X-14.12 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-14.120 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-14.599 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-14.599, -18.643) direction(0.000, 1.000)
-G1 X-14.599 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-14.599 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-15.077 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-15.077, 18.643) direction(0.000, -1.000)
-G1 X-15.077 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-15.077 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-15.556 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-15.556, -18.643) direction(0.000, 1.000)
-G1 X-15.556 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-15.556 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-16.035 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-16.035, 18.643) direction(0.000, -1.000)
-G1 X-16.035 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-16.035 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-16.513 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-16.513, -18.643) direction(0.000, 1.000)
-G1 X-16.513 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-16.513 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-16.992 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-16.992, 18.643) direction(0.000, -1.000)
-G1 X-16.992 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-16.992 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-17.47 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-17.470, -18.643) direction(0.000, 1.000)
-G1 X-17.47 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-17.470 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-17.949 Y18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-17.949, 18.643) direction(0.000, -1.000)
-G1 X-17.949 Y-18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-17.949 Y-18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.428 Y-18.643 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.428, -18.643) direction(0.000, 1.000)
-G1 X-18.428 Y18.643 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.428 Y18.543
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ END INFILL_RANGE 0 COUNT 78 ]
+; [ END INFILL_RANGE 0 COUNT 20 ]
 ; [ END INFILL_RANGES COUNT 1 ]
 ; stop printing object 40x40x05.stl id:0 copy 0
 G1 E-15 F6000 ; retract for toolchange
 ;WIPE_START
 G1 F24000
-G1 X-18.428 Y-2.41 E-5 ; wipe and retract
+G1 X-15.553 Y-4.76 E-5 ; wipe and retract
 ;WIPE_END
 ; Filament-specific end gcode 
 ;END gcode for filament
@@ -1540,85 +496,93 @@ M104 T1 S300; Set layer heater temperature
 ; FINISH FILAMENT START G-CODE
 ; [ START PERIMETERS COUNT 3 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 0 ]
-G1 X0 Y18.904 F30000 ; move to print after unknown position
+G1 X0 Y16.608 F30000 ; move to print after unknown position
 G1 E20 F6000 ;  ; unretract
 ; printing object 40x40x05.stl id:0 copy 0
 ;TYPE:Perimeter
 ;WIDTH:0.499999
 G1 F2100
-G1 X-18.904 Y18.904 E.46486 ; perimeter
-G1 X-18.904 Y-18.904 E.92971 ; perimeter
-G1 X18.904 Y-18.904 E.92971 ; perimeter
-G1 X18.904 Y18.904 E.92971 ; perimeter
-G1 X.09 Y18.904 E.46264 ; perimeter
+G1 X-16.608 Y16.608 E.4084 ; perimeter
+G1 X-16.608 Y-16.608 E.81679 ; perimeter
+G1 X16.608 Y-16.608 E.81679 ; perimeter
+G1 X16.608 Y16.608 E.81679 ; perimeter
+G1 X.09 Y16.608 E.40618 ; perimeter
 ; [ END PERIMETER 0 EXTERNAL 0 CFF 0 ]
 ; [ START PERIMETER 1 EXTERNAL 1 CFF 0 ]
-G1 X0 Y19.352 F30000 ; move to first perimeter point
+G1 X0 Y17.63 F30000 ; move to first perimeter point
 ;TYPE:External perimeter
-;WIDTH:0.449999
+;WIDTH:1.59762
 G1 F2100
-G1 X-19.352 Y19.352 E.42559 ; perimeter
-G1 X-19.352 Y-19.352 E.85117 ; perimeter
-G1 X19.352 Y-19.352 E.85117 ; perimeter
-G1 X19.352 Y19.352 E.85117 ; perimeter
-G1 X.09 Y19.352 E.42361 ; perimeter
+G1 X-17.63 Y17.63 E1.43918 ; perimeter
+G1 X-17.63 Y-17.63 E2.87837 ; perimeter
+G1 X17.63 Y-17.63 E2.87837 ; perimeter
+G1 X17.63 Y17.63 E2.87837 ; perimeter
+G1 X.09 Y17.63 E1.43184 ; perimeter
 ; [ END PERIMETER 1 EXTERNAL 1 CFF 0 ]
 ; [ START PERIMETER 2 EXTERNAL 0 CFF 1 ]
-G1 X0 Y19.775 F30000 ; move to first perimeter point
+G1 X0 Y19.201 F30000 ; move to first perimeter point
 ;TYPE:CFF perimeter
 G1 F1200
-G1 X-19.775 Y19.775 E.43489 ; perimeter
-G1 X-19.775 Y-19.775 E.86978 ; perimeter
-G1 X19.775 Y-19.775 E.86978 ; perimeter
-G1 X19.775 Y19.775 E.86978 ; perimeter
-G1 X.09 Y19.775 E.43291 ; perimeter
+G1 X-19.201 Y19.201 E1.56743 ; perimeter
+G1 X-19.201 Y-19.201 E3.13486 ; perimeter
+G1 X19.201 Y-19.201 E3.13486 ; perimeter
+G1 X19.201 Y19.201 E3.13486 ; perimeter
+G1 X.09 Y19.201 E1.56008 ; perimeter
 ; [ END PERIMETER 2 EXTERNAL 0 CFF 1 ]
 ; [ END PERIMETERS 3 ]
 ;LAYER_CHANGE
 ;Z:0.375
 ;HEIGHT:0.125
+G1 E-15 F6000 ; retract
+;WIPE_START
+G1 F24000
+G1 X0 Y19.201 E-.02138 ; wipe and retract
+G1 X-19.201 Y19.201 E-4.56024 ; wipe and retract
+G1 X-19.201 Y17.439 E-.41838 ; wipe and retract
+;WIPE_END
 G1 Z.375 F30000 ; simple layer change
-G1 X0 Y18.904 ; travel to first layer point
+G1 X0 Y16.608 ; travel to first layer point
 ; [ START PERIMETERS COUNT 3 ]
 ; [ START PERIMETER 0 EXTERNAL 0 CFF 0 ]
+G1 E20 F6000 ;  ; unretract
 ;TYPE:Perimeter
 ;WIDTH:0.499999
 G1 F2100
-G1 X-18.904 Y18.904 E.46486 ; perimeter
-G1 X-18.904 Y-18.904 E.92971 ; perimeter
-G1 X18.904 Y-18.904 E.92971 ; perimeter
-G1 X18.904 Y18.904 E.92971 ; perimeter
-G1 X.09 Y18.904 E.46264 ; perimeter
+G1 X-16.608 Y16.608 E.4084 ; perimeter
+G1 X-16.608 Y-16.608 E.81679 ; perimeter
+G1 X16.608 Y-16.608 E.81679 ; perimeter
+G1 X16.608 Y16.608 E.81679 ; perimeter
+G1 X.09 Y16.608 E.40618 ; perimeter
 ; [ END PERIMETER 0 EXTERNAL 0 CFF 0 ]
 ; [ START PERIMETER 1 EXTERNAL 1 CFF 0 ]
-G1 X0 Y19.352 F30000 ; move to first perimeter point
+G1 X0 Y17.63 F30000 ; move to first perimeter point
 ;TYPE:External perimeter
-;WIDTH:0.449999
+;WIDTH:1.59762
 G1 F2100
-G1 X-19.352 Y19.352 E.42559 ; perimeter
-G1 X-19.352 Y-19.352 E.85117 ; perimeter
-G1 X19.352 Y-19.352 E.85117 ; perimeter
-G1 X19.352 Y19.352 E.85117 ; perimeter
-G1 X.09 Y19.352 E.42361 ; perimeter
+G1 X-17.63 Y17.63 E1.43918 ; perimeter
+G1 X-17.63 Y-17.63 E2.87837 ; perimeter
+G1 X17.63 Y-17.63 E2.87837 ; perimeter
+G1 X17.63 Y17.63 E2.87837 ; perimeter
+G1 X.09 Y17.63 E1.43184 ; perimeter
 ; [ END PERIMETER 1 EXTERNAL 1 CFF 0 ]
 ; [ START PERIMETER 2 EXTERNAL 0 CFF 1 ]
-G1 X0 Y19.775 F30000 ; move to first perimeter point
+G1 X0 Y19.201 F30000 ; move to first perimeter point
 ;TYPE:CFF perimeter
 G1 F1200
-G1 X-19.775 Y19.775 E.43489 ; perimeter
-G1 X-19.775 Y-19.775 E.86978 ; perimeter
-G1 X19.775 Y-19.775 E.86978 ; perimeter
-G1 X19.775 Y19.775 E.86978 ; perimeter
-G1 X.09 Y19.775 E.43291 ; perimeter
+G1 X-19.201 Y19.201 E1.56743 ; perimeter
+G1 X-19.201 Y-19.201 E3.13486 ; perimeter
+G1 X19.201 Y-19.201 E3.13486 ; perimeter
+G1 X19.201 Y19.201 E3.13486 ; perimeter
+G1 X.09 Y19.201 E1.56008 ; perimeter
 ; [ END PERIMETER 2 EXTERNAL 0 CFF 1 ]
 ; [ END PERIMETERS 3 ]
 ; stop printing object 40x40x05.stl id:0 copy 0
 G1 E-15 F6000 ; retract for toolchange
 ;WIPE_START
 G1 F24000
-G1 X0 Y19.775 E-.02138 ; wipe and retract
-G1 X-19.775 Y19.775 E-4.69656 ; wipe and retract
-G1 X-19.775 Y18.587 E-.28206 ; wipe and retract
+G1 X0 Y19.201 E-.02138 ; wipe and retract
+G1 X-19.201 Y19.201 E-4.56024 ; wipe and retract
+G1 X-19.201 Y17.439 E-.41838 ; wipe and retract
 ;WIPE_END
 ; Filament-specific end gcode 
 ;END gcode for filament
@@ -1628,714 +592,192 @@ M104 T2 S210; Set chamber temperature
 M104 T1 S300; Set layer heater temperature
 ; FINISH FILAMENT START G-CODE
 ; [ START INFILL_RANGES COUNT 1 ]
-; [ START INFILL_RANGE 0 COUNT 78 ]
+; [ START INFILL_RANGE 0 COUNT 20 ]
 ; [ START INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-18.428 F30000 ; move to print after unknown position
+G1 X16.293 Y-15.553 F30000 ; move to print after unknown position
 G1 E20 F6000 ;  ; unretract
 ; printing object 40x40x05.stl id:0 copy 0
 ;TYPE:CFF infill
-;WIDTH:0.45
+;WIDTH:1.59762
 G1 F1200
-; start of CFF line position(18.643, -18.428) direction(-1.000, 0.000)
-G1 X-18.643 Y-18.428 E10.0449 ; cff infill
+; start of CFF line position(16.293, -15.553) direction(-1.000, 0.000)
+G1 X-16.293 Y-15.553 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-18.428
+G1 X-16.193 Y-15.553
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-17.949 F30000 ; move to first cff infill point
+G1 X-16.293 Y-13.916 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -17.949) direction(1.000, 0.000)
-G1 X18.643 Y-17.949 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -13.916) direction(1.000, 0.000)
+G1 X16.293 Y-13.916 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-17.949
+G1 X16.193 Y-13.916
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-17.47 F30000 ; move to first cff infill point
+G1 X16.293 Y-12.279 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -17.470) direction(-1.000, 0.000)
-G1 X-18.643 Y-17.47 E10.0449 ; cff infill
+; start of CFF line position(16.293, -12.279) direction(-1.000, 0.000)
+G1 X-16.293 Y-12.279 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-17.470
+G1 X-16.193 Y-12.279
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-16.992 F30000 ; move to first cff infill point
+G1 X-16.293 Y-10.642 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -16.992) direction(1.000, 0.000)
-G1 X18.643 Y-16.992 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -10.642) direction(1.000, 0.000)
+G1 X16.293 Y-10.642 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-16.992
+G1 X16.193 Y-10.642
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-16.513 F30000 ; move to first cff infill point
+G1 X16.293 Y-9.004 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -16.513) direction(-1.000, 0.000)
-G1 X-18.643 Y-16.513 E10.0449 ; cff infill
+; start of CFF line position(16.293, -9.004) direction(-1.000, 0.000)
+G1 X-16.293 Y-9.004 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-16.513
+G1 X-16.193 Y-9.004
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-16.034 F30000 ; move to first cff infill point
+G1 X-16.293 Y-7.367 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -16.034) direction(1.000, 0.000)
-G1 X18.643 Y-16.034 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -7.367) direction(1.000, 0.000)
+G1 X16.293 Y-7.367 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-16.034
+G1 X16.193 Y-7.367
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-15.556 F30000 ; move to first cff infill point
+G1 X16.293 Y-5.73 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -15.556) direction(-1.000, 0.000)
-G1 X-18.643 Y-15.556 E10.0449 ; cff infill
+; start of CFF line position(16.293, -5.730) direction(-1.000, 0.000)
+G1 X-16.293 Y-5.73 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-15.556
+G1 X-16.193 Y-5.730
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-15.077 F30000 ; move to first cff infill point
+G1 X-16.293 Y-4.093 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -15.077) direction(1.000, 0.000)
-G1 X18.643 Y-15.077 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -4.093) direction(1.000, 0.000)
+G1 X16.293 Y-4.093 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-15.077
+G1 X16.193 Y-4.093
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-14.599 F30000 ; move to first cff infill point
+G1 X16.293 Y-2.456 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -14.599) direction(-1.000, 0.000)
-G1 X-18.643 Y-14.599 E10.0449 ; cff infill
+; start of CFF line position(16.293, -2.456) direction(-1.000, 0.000)
+G1 X-16.293 Y-2.456 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-14.599
+G1 X-16.193 Y-2.456
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-14.12 F30000 ; move to first cff infill point
+G1 X-16.293 Y-.819 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -14.120) direction(1.000, 0.000)
-G1 X18.643 Y-14.12 E10.0449 ; cff infill
+; start of CFF line position(-16.293, -0.819) direction(1.000, 0.000)
+G1 X16.293 Y-.819 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-14.120
+G1 X16.193 Y-0.819
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-13.641 F30000 ; move to first cff infill point
+G1 X16.293 Y.819 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -13.641) direction(-1.000, 0.000)
-G1 X-18.643 Y-13.641 E10.0449 ; cff infill
+; start of CFF line position(16.293, 0.819) direction(-1.000, 0.000)
+G1 X-16.293 Y.819 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-13.641
+G1 X-16.193 Y0.819
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-13.163 F30000 ; move to first cff infill point
+G1 X-16.293 Y2.456 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -13.163) direction(1.000, 0.000)
-G1 X18.643 Y-13.163 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 2.456) direction(1.000, 0.000)
+G1 X16.293 Y2.456 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-13.163
+G1 X16.193 Y2.456
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-12.684 F30000 ; move to first cff infill point
+G1 X16.293 Y4.093 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -12.684) direction(-1.000, 0.000)
-G1 X-18.643 Y-12.684 E10.0449 ; cff infill
+; start of CFF line position(16.293, 4.093) direction(-1.000, 0.000)
+G1 X-16.293 Y4.093 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-12.684
+G1 X-16.193 Y4.093
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-12.205 F30000 ; move to first cff infill point
+G1 X-16.293 Y5.73 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -12.205) direction(1.000, 0.000)
-G1 X18.643 Y-12.205 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 5.730) direction(1.000, 0.000)
+G1 X16.293 Y5.73 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-12.205
+G1 X16.193 Y5.730
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-11.727 F30000 ; move to first cff infill point
+G1 X16.293 Y7.367 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -11.727) direction(-1.000, 0.000)
-G1 X-18.643 Y-11.727 E10.0449 ; cff infill
+; start of CFF line position(16.293, 7.367) direction(-1.000, 0.000)
+G1 X-16.293 Y7.367 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-11.727
+G1 X-16.193 Y7.367
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-11.248 F30000 ; move to first cff infill point
+G1 X-16.293 Y9.005 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -11.248) direction(1.000, 0.000)
-G1 X18.643 Y-11.248 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 9.005) direction(1.000, 0.000)
+G1 X16.293 Y9.005 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-11.248
+G1 X16.193 Y9.005
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-10.769 F30000 ; move to first cff infill point
+G1 X16.293 Y10.642 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -10.769) direction(-1.000, 0.000)
-G1 X-18.643 Y-10.769 E10.0449 ; cff infill
+; start of CFF line position(16.293, 10.642) direction(-1.000, 0.000)
+G1 X-16.293 Y10.642 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-10.769
+G1 X-16.193 Y10.642
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-10.291 F30000 ; move to first cff infill point
+G1 X-16.293 Y12.279 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -10.291) direction(1.000, 0.000)
-G1 X18.643 Y-10.291 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 12.279) direction(1.000, 0.000)
+G1 X16.293 Y12.279 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-10.291
+G1 X16.193 Y12.279
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-9.812 F30000 ; move to first cff infill point
+G1 X16.293 Y13.916 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.643, -9.812) direction(-1.000, 0.000)
-G1 X-18.643 Y-9.812 E10.0449 ; cff infill
+; start of CFF line position(16.293, 13.916) direction(-1.000, 0.000)
+G1 X-16.293 Y13.916 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X-18.543 Y-9.812
+G1 X-16.193 Y13.916
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-9.333 F30000 ; move to first cff infill point
+G1 X-16.293 Y15.553 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(-18.643, -9.333) direction(1.000, 0.000)
-G1 X18.643 Y-9.333 E10.0449 ; cff infill
+; start of CFF line position(-16.293, 15.553) direction(1.000, 0.000)
+G1 X16.293 Y15.553 E32.586 ; cff infill
 ; cool down for N seconds
-G1 X18.543 Y-9.333
+G1 X16.193 Y15.553
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-8.855 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -8.855) direction(-1.000, 0.000)
-G1 X-18.643 Y-8.855 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-8.855
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-8.376 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -8.376) direction(1.000, 0.000)
-G1 X18.643 Y-8.376 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-8.376
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-7.898 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -7.898) direction(-1.000, 0.000)
-G1 X-18.643 Y-7.898 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-7.898
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-7.419 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -7.419) direction(1.000, 0.000)
-G1 X18.643 Y-7.419 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-7.419
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-6.94 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -6.940) direction(-1.000, 0.000)
-G1 X-18.643 Y-6.94 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-6.940
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-6.462 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -6.462) direction(1.000, 0.000)
-G1 X18.643 Y-6.462 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-6.462
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-5.983 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -5.983) direction(-1.000, 0.000)
-G1 X-18.643 Y-5.983 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-5.983
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-5.504 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -5.504) direction(1.000, 0.000)
-G1 X18.643 Y-5.504 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-5.504
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-5.026 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -5.026) direction(-1.000, 0.000)
-G1 X-18.643 Y-5.026 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-5.026
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-4.547 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -4.547) direction(1.000, 0.000)
-G1 X18.643 Y-4.547 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-4.547
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-4.068 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -4.068) direction(-1.000, 0.000)
-G1 X-18.643 Y-4.068 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-4.068
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-3.59 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -3.590) direction(1.000, 0.000)
-G1 X18.643 Y-3.59 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-3.590
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-3.111 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -3.111) direction(-1.000, 0.000)
-G1 X-18.643 Y-3.111 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-3.111
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-2.633 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -2.633) direction(1.000, 0.000)
-G1 X18.643 Y-2.633 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-2.633
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-2.154 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -2.154) direction(-1.000, 0.000)
-G1 X-18.643 Y-2.154 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-2.154
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-1.675 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -1.675) direction(1.000, 0.000)
-G1 X18.643 Y-1.675 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-1.675
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-1.197 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -1.197) direction(-1.000, 0.000)
-G1 X-18.643 Y-1.197 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-1.197
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y-.718 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, -0.718) direction(1.000, 0.000)
-G1 X18.643 Y-.718 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y-0.718
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y-.239 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, -0.239) direction(-1.000, 0.000)
-G1 X-18.643 Y-.239 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y-0.239
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y.239 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 0.239) direction(1.000, 0.000)
-G1 X18.643 Y.239 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y0.239
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y.718 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 0.718) direction(-1.000, 0.000)
-G1 X-18.643 Y.718 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y0.718
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y1.197 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 1.197) direction(1.000, 0.000)
-G1 X18.643 Y1.197 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y1.197
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y1.675 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 1.675) direction(-1.000, 0.000)
-G1 X-18.643 Y1.675 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y1.675
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y2.154 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 2.154) direction(1.000, 0.000)
-G1 X18.643 Y2.154 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y2.154
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y2.633 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 2.633) direction(-1.000, 0.000)
-G1 X-18.643 Y2.633 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y2.633
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y3.111 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 3.111) direction(1.000, 0.000)
-G1 X18.643 Y3.111 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y3.111
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y3.59 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 3.590) direction(-1.000, 0.000)
-G1 X-18.643 Y3.59 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y3.590
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y4.068 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 4.068) direction(1.000, 0.000)
-G1 X18.643 Y4.068 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y4.068
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y4.547 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 4.547) direction(-1.000, 0.000)
-G1 X-18.643 Y4.547 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y4.547
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y5.026 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 5.026) direction(1.000, 0.000)
-G1 X18.643 Y5.026 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y5.026
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y5.504 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 5.504) direction(-1.000, 0.000)
-G1 X-18.643 Y5.504 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y5.504
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y5.983 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 5.983) direction(1.000, 0.000)
-G1 X18.643 Y5.983 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y5.983
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y6.462 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 6.462) direction(-1.000, 0.000)
-G1 X-18.643 Y6.462 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y6.462
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y6.94 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 6.940) direction(1.000, 0.000)
-G1 X18.643 Y6.94 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y6.940
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y7.419 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 7.419) direction(-1.000, 0.000)
-G1 X-18.643 Y7.419 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y7.419
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y7.898 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 7.898) direction(1.000, 0.000)
-G1 X18.643 Y7.898 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y7.898
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y8.376 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 8.376) direction(-1.000, 0.000)
-G1 X-18.643 Y8.376 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y8.376
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y8.855 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 8.855) direction(1.000, 0.000)
-G1 X18.643 Y8.855 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y8.855
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y9.334 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 9.334) direction(-1.000, 0.000)
-G1 X-18.643 Y9.334 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y9.334
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y9.812 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 9.812) direction(1.000, 0.000)
-G1 X18.643 Y9.812 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y9.812
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y10.291 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 10.291) direction(-1.000, 0.000)
-G1 X-18.643 Y10.291 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y10.291
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y10.769 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 10.769) direction(1.000, 0.000)
-G1 X18.643 Y10.769 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y10.769
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y11.248 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 11.248) direction(-1.000, 0.000)
-G1 X-18.643 Y11.248 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y11.248
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y11.727 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 11.727) direction(1.000, 0.000)
-G1 X18.643 Y11.727 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y11.727
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y12.205 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 12.205) direction(-1.000, 0.000)
-G1 X-18.643 Y12.205 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y12.205
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y12.684 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 12.684) direction(1.000, 0.000)
-G1 X18.643 Y12.684 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y12.684
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y13.163 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 13.163) direction(-1.000, 0.000)
-G1 X-18.643 Y13.163 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y13.163
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y13.641 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 13.641) direction(1.000, 0.000)
-G1 X18.643 Y13.641 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y13.641
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y14.12 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 14.120) direction(-1.000, 0.000)
-G1 X-18.643 Y14.12 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y14.120
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y14.599 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 14.599) direction(1.000, 0.000)
-G1 X18.643 Y14.599 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y14.599
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y15.077 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 15.077) direction(-1.000, 0.000)
-G1 X-18.643 Y15.077 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y15.077
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y15.556 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 15.556) direction(1.000, 0.000)
-G1 X18.643 Y15.556 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y15.556
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y16.035 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 16.035) direction(-1.000, 0.000)
-G1 X-18.643 Y16.035 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y16.035
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y16.513 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 16.513) direction(1.000, 0.000)
-G1 X18.643 Y16.513 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y16.513
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y16.992 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 16.992) direction(-1.000, 0.000)
-G1 X-18.643 Y16.992 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y16.992
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y17.47 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 17.470) direction(1.000, 0.000)
-G1 X18.643 Y17.47 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y17.470
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.643 Y17.949 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(18.643, 17.949) direction(-1.000, 0.000)
-G1 X-18.643 Y17.949 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X-18.543 Y17.949
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.643 Y18.428 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.643, 18.428) direction(1.000, 0.000)
-G1 X18.643 Y18.428 E10.0449 ; cff infill
-; cool down for N seconds
-G1 X18.543 Y18.428
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ END INFILL_RANGE 0 COUNT 78 ]
+; [ END INFILL_RANGE 0 COUNT 20 ]
 ; [ END INFILL_RANGES COUNT 1 ]
 ;LAYER_CHANGE
 ;Z:0.5
@@ -2343,777 +785,245 @@ G1 X18.543 Y18.428
 G1 E-15 F6000 ; retract
 ;WIPE_START
 G1 F24000
-G1 X-2.41 Y18.428 E-5 ; wipe and retract
+G1 X-4.76 Y15.553 E-5 ; wipe and retract
 ;WIPE_END
 G1 Z.5 F30000 ; simple layer change
-G1 X-2.41 Y19.29 ; travel to first layer point
-G1 X10.039 Y19.29 ; travel to first layer point
-G1 X19.749 Y19.963 ; travel to first layer point
+G1 X15.79 Y19.29 ; travel to first layer point
+G1 X19.187 Y19.908 ; travel to first layer point
 ; [ START INFILL_RANGES COUNT 1 ]
-; [ START INFILL_RANGE 0 COUNT 84 ]
+; [ START INFILL_RANGE 0 COUNT 25 ]
 ; [ START INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
 G1 E20 F6000 ;  ; unretract
 G1 F1200
-; start of CFF line position(19.749, 19.963) direction(0.000, -1.000)
-G1 X19.749 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(19.187, 19.908) direction(0.000, -1.000)
+G1 X19.187 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X19.749 Y-19.863
+G1 X19.187 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 0 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X19.273 Y-19.963 F30000 ; move to first cff infill point
+G1 X17.588 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(19.273, -19.963) direction(0.000, 1.000)
-G1 X19.273 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(17.588, -19.908) direction(0.000, 1.000)
+G1 X17.588 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X19.273 Y19.863
+G1 X17.588 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 1 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.797 Y19.963 F30000 ; move to first cff infill point
+G1 X15.989 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.797, 19.963) direction(0.000, -1.000)
-G1 X18.797 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(15.989, 19.908) direction(0.000, -1.000)
+G1 X15.989 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X18.797 Y-19.863
+G1 X15.989 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 2 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X18.321 Y-19.963 F30000 ; move to first cff infill point
+G1 X14.39 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(18.321, -19.963) direction(0.000, 1.000)
-G1 X18.321 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(14.390, -19.908) direction(0.000, 1.000)
+G1 X14.39 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X18.321 Y19.863
+G1 X14.390 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 3 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X17.845 Y19.963 F30000 ; move to first cff infill point
+G1 X12.791 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(17.845, 19.963) direction(0.000, -1.000)
-G1 X17.845 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(12.791, 19.908) direction(0.000, -1.000)
+G1 X12.791 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X17.845 Y-19.863
+G1 X12.791 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 4 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X17.369 Y-19.963 F30000 ; move to first cff infill point
+G1 X11.192 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(17.369, -19.963) direction(0.000, 1.000)
-G1 X17.369 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(11.192, -19.908) direction(0.000, 1.000)
+G1 X11.192 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X17.369 Y19.863
+G1 X11.192 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 5 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X16.893 Y19.963 F30000 ; move to first cff infill point
+G1 X9.594 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(16.893, 19.963) direction(0.000, -1.000)
-G1 X16.893 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(9.594, 19.908) direction(0.000, -1.000)
+G1 X9.594 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X16.893 Y-19.863
+G1 X9.594 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 6 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X16.418 Y-19.963 F30000 ; move to first cff infill point
+G1 X7.995 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(16.418, -19.963) direction(0.000, 1.000)
-G1 X16.418 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(7.995, -19.908) direction(0.000, 1.000)
+G1 X7.995 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X16.418 Y19.863
+G1 X7.995 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 7 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X15.942 Y19.963 F30000 ; move to first cff infill point
+G1 X6.396 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(15.942, 19.963) direction(0.000, -1.000)
-G1 X15.942 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(6.396, 19.908) direction(0.000, -1.000)
+G1 X6.396 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X15.942 Y-19.863
+G1 X6.396 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 8 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X15.466 Y-19.963 F30000 ; move to first cff infill point
+G1 X4.797 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(15.466, -19.963) direction(0.000, 1.000)
-G1 X15.466 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(4.797, -19.908) direction(0.000, 1.000)
+G1 X4.797 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X15.466 Y19.863
+G1 X4.797 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 9 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X14.99 Y19.963 F30000 ; move to first cff infill point
+G1 X3.198 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(14.990, 19.963) direction(0.000, -1.000)
-G1 X14.99 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(3.198, 19.908) direction(0.000, -1.000)
+G1 X3.198 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X14.990 Y-19.863
+G1 X3.198 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 10 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X14.514 Y-19.963 F30000 ; move to first cff infill point
+G1 X1.599 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(14.514, -19.963) direction(0.000, 1.000)
-G1 X14.514 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(1.599, -19.908) direction(0.000, 1.000)
+G1 X1.599 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X14.514 Y19.863
+G1 X1.599 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 11 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X14.038 Y19.963 F30000 ; move to first cff infill point
+G1 X0 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(14.038, 19.963) direction(0.000, -1.000)
-G1 X14.038 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(-0.000, 19.908) direction(0.000, -1.000)
+G1 X0 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X14.038 Y-19.863
+G1 X-0.000 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 12 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X13.562 Y-19.963 F30000 ; move to first cff infill point
+G1 X-1.599 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(13.562, -19.963) direction(0.000, 1.000)
-G1 X13.562 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(-1.599, -19.908) direction(0.000, 1.000)
+G1 X-1.599 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X13.562 Y19.863
+G1 X-1.599 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 13 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X13.086 Y19.963 F30000 ; move to first cff infill point
+G1 X-3.198 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(13.086, 19.963) direction(0.000, -1.000)
-G1 X13.086 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(-3.198, 19.908) direction(0.000, -1.000)
+G1 X-3.198 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X13.086 Y-19.863
+G1 X-3.198 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 14 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X12.611 Y-19.963 F30000 ; move to first cff infill point
+G1 X-4.797 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(12.611, -19.963) direction(0.000, 1.000)
-G1 X12.611 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(-4.797, -19.908) direction(0.000, 1.000)
+G1 X-4.797 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X12.611 Y19.863
+G1 X-4.797 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 15 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X12.135 Y19.963 F30000 ; move to first cff infill point
+G1 X-6.396 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(12.135, 19.963) direction(0.000, -1.000)
-G1 X12.135 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(-6.396, 19.908) direction(0.000, -1.000)
+G1 X-6.396 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X12.135 Y-19.863
+G1 X-6.396 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 16 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X11.659 Y-19.963 F30000 ; move to first cff infill point
+G1 X-7.995 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(11.659, -19.963) direction(0.000, 1.000)
-G1 X11.659 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(-7.995, -19.908) direction(0.000, 1.000)
+G1 X-7.995 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X11.659 Y19.863
+G1 X-7.995 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 17 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X11.183 Y19.963 F30000 ; move to first cff infill point
+G1 X-9.594 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(11.183, 19.963) direction(0.000, -1.000)
-G1 X11.183 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(-9.594, 19.908) direction(0.000, -1.000)
+G1 X-9.594 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X11.183 Y-19.863
+G1 X-9.594 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 18 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X10.707 Y-19.963 F30000 ; move to first cff infill point
+G1 X-11.193 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(10.707, -19.963) direction(0.000, 1.000)
-G1 X10.707 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(-11.193, -19.908) direction(0.000, 1.000)
+G1 X-11.193 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X10.707 Y19.863
+G1 X-11.193 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 19 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X10.231 Y19.963 F30000 ; move to first cff infill point
+G1 X-12.791 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(10.231, 19.963) direction(0.000, -1.000)
-G1 X10.231 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(-12.791, 19.908) direction(0.000, -1.000)
+G1 X-12.791 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X10.231 Y-19.863
+G1 X-12.791 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 20 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X9.755 Y-19.963 F30000 ; move to first cff infill point
+G1 X-14.39 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(9.755, -19.963) direction(0.000, 1.000)
-G1 X9.755 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(-14.390, -19.908) direction(0.000, 1.000)
+G1 X-14.39 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X9.755 Y19.863
+G1 X-14.390 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 21 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X9.279 Y19.963 F30000 ; move to first cff infill point
+G1 X-15.989 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(9.279, 19.963) direction(0.000, -1.000)
-G1 X9.279 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(-15.989, 19.908) direction(0.000, -1.000)
+G1 X-15.989 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X9.279 Y-19.863
+G1 X-15.989 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 22 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X8.804 Y-19.963 F30000 ; move to first cff infill point
+G1 X-17.588 Y-19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(8.804, -19.963) direction(0.000, 1.000)
-G1 X8.804 Y19.963 E10.75612 ; cff infill
+; start of CFF line position(-17.588, -19.908) direction(0.000, 1.000)
+G1 X-17.588 Y19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X8.804 Y19.863
+G1 X-17.588 Y19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 23 EXTERNAL 0 SOLID 0 CFF 1 ]
 ; [ START INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X8.328 Y19.963 F30000 ; move to first cff infill point
+G1 X-19.187 Y19.908 F30000 ; move to first cff infill point
 G1 F1200
-; start of CFF line position(8.328, 19.963) direction(0.000, -1.000)
-G1 X8.328 Y-19.963 E10.75612 ; cff infill
+; start of CFF line position(-19.187, 19.908) direction(0.000, -1.000)
+G1 X-19.187 Y-19.908 E39.816 ; cff infill
 ; cool down for N seconds
-G1 X8.328 Y-19.863
+G1 X-19.187 Y-19.808
 ; heat up again and wait for M seconds
 ; [ END INFILL_PATH 24 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X7.852 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(7.852, -19.963) direction(0.000, 1.000)
-G1 X7.852 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X7.852 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 25 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X7.376 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(7.376, 19.963) direction(0.000, -1.000)
-G1 X7.376 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X7.376 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 26 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X6.9 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(6.900, -19.963) direction(0.000, 1.000)
-G1 X6.9 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X6.900 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 27 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X6.424 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(6.424, 19.963) direction(0.000, -1.000)
-G1 X6.424 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X6.424 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 28 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X5.948 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(5.948, -19.963) direction(0.000, 1.000)
-G1 X5.948 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X5.948 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 29 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X5.472 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(5.472, 19.963) direction(0.000, -1.000)
-G1 X5.472 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X5.472 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 30 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X4.997 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(4.997, -19.963) direction(0.000, 1.000)
-G1 X4.997 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X4.997 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 31 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X4.521 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(4.521, 19.963) direction(0.000, -1.000)
-G1 X4.521 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X4.521 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 32 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X4.045 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(4.045, -19.963) direction(0.000, 1.000)
-G1 X4.045 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X4.045 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 33 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X3.569 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(3.569, 19.963) direction(0.000, -1.000)
-G1 X3.569 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X3.569 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 34 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X3.093 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(3.093, -19.963) direction(0.000, 1.000)
-G1 X3.093 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X3.093 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 35 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X2.617 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(2.617, 19.963) direction(0.000, -1.000)
-G1 X2.617 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X2.617 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 36 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X2.141 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(2.141, -19.963) direction(0.000, 1.000)
-G1 X2.141 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X2.141 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 37 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X1.666 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(1.666, 19.963) direction(0.000, -1.000)
-G1 X1.666 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X1.666 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 38 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X1.19 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(1.190, -19.963) direction(0.000, 1.000)
-G1 X1.19 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X1.190 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 39 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X.714 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(0.714, 19.963) direction(0.000, -1.000)
-G1 X.714 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X0.714 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 40 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X.238 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(0.238, -19.963) direction(0.000, 1.000)
-G1 X.238 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X0.238 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 41 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-.238 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-0.238, 19.963) direction(0.000, -1.000)
-G1 X-.238 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-0.238 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 42 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-.714 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-0.714, -19.963) direction(0.000, 1.000)
-G1 X-.714 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-0.714 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 43 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-1.19 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-1.190, 19.963) direction(0.000, -1.000)
-G1 X-1.19 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-1.190 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 44 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-1.666 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-1.666, -19.963) direction(0.000, 1.000)
-G1 X-1.666 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-1.666 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 45 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-2.141 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-2.141, 19.963) direction(0.000, -1.000)
-G1 X-2.141 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-2.141 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 46 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-2.617 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-2.617, -19.963) direction(0.000, 1.000)
-G1 X-2.617 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-2.617 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 47 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-3.093 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-3.093, 19.963) direction(0.000, -1.000)
-G1 X-3.093 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-3.093 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 48 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-3.569 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-3.569, -19.963) direction(0.000, 1.000)
-G1 X-3.569 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-3.569 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 49 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-4.045 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-4.045, 19.963) direction(0.000, -1.000)
-G1 X-4.045 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-4.045 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 50 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-4.521 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-4.521, -19.963) direction(0.000, 1.000)
-G1 X-4.521 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-4.521 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 51 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-4.997 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-4.997, 19.963) direction(0.000, -1.000)
-G1 X-4.997 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-4.997 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 52 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-5.473 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-5.473, -19.963) direction(0.000, 1.000)
-G1 X-5.473 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-5.473 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 53 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-5.948 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-5.948, 19.963) direction(0.000, -1.000)
-G1 X-5.948 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-5.948 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 54 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-6.424 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-6.424, -19.963) direction(0.000, 1.000)
-G1 X-6.424 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-6.424 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 55 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-6.9 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-6.900, 19.963) direction(0.000, -1.000)
-G1 X-6.9 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-6.900 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 56 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-7.376 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-7.376, -19.963) direction(0.000, 1.000)
-G1 X-7.376 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-7.376 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 57 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-7.852 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-7.852, 19.963) direction(0.000, -1.000)
-G1 X-7.852 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-7.852 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 58 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-8.328 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-8.328, -19.963) direction(0.000, 1.000)
-G1 X-8.328 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-8.328 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 59 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-8.804 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-8.804, 19.963) direction(0.000, -1.000)
-G1 X-8.804 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-8.804 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 60 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-9.28 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-9.280, -19.963) direction(0.000, 1.000)
-G1 X-9.28 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-9.280 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 61 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-9.755 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-9.755, 19.963) direction(0.000, -1.000)
-G1 X-9.755 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-9.755 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 62 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-10.231 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-10.231, -19.963) direction(0.000, 1.000)
-G1 X-10.231 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-10.231 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 63 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-10.707 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-10.707, 19.963) direction(0.000, -1.000)
-G1 X-10.707 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-10.707 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 64 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-11.183 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-11.183, -19.963) direction(0.000, 1.000)
-G1 X-11.183 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-11.183 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 65 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-11.659 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-11.659, 19.963) direction(0.000, -1.000)
-G1 X-11.659 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-11.659 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 66 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-12.135 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-12.135, -19.963) direction(0.000, 1.000)
-G1 X-12.135 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-12.135 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 67 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-12.611 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-12.611, 19.963) direction(0.000, -1.000)
-G1 X-12.611 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-12.611 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 68 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-13.086 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-13.086, -19.963) direction(0.000, 1.000)
-G1 X-13.086 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-13.086 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 69 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-13.562 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-13.562, 19.963) direction(0.000, -1.000)
-G1 X-13.562 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-13.562 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 70 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-14.038 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-14.038, -19.963) direction(0.000, 1.000)
-G1 X-14.038 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-14.038 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 71 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-14.514 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-14.514, 19.963) direction(0.000, -1.000)
-G1 X-14.514 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-14.514 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 72 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-14.99 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-14.990, -19.963) direction(0.000, 1.000)
-G1 X-14.99 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-14.990 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 73 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-15.466 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-15.466, 19.963) direction(0.000, -1.000)
-G1 X-15.466 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-15.466 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 74 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-15.942 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-15.942, -19.963) direction(0.000, 1.000)
-G1 X-15.942 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-15.942 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 75 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-16.418 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-16.418, 19.963) direction(0.000, -1.000)
-G1 X-16.418 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-16.418 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 76 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-16.893 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-16.893, -19.963) direction(0.000, 1.000)
-G1 X-16.893 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-16.893 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 77 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 78 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-17.369 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-17.369, 19.963) direction(0.000, -1.000)
-G1 X-17.369 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-17.369 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 78 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 79 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-17.845 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-17.845, -19.963) direction(0.000, 1.000)
-G1 X-17.845 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-17.845 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 79 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 80 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.321 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.321, 19.963) direction(0.000, -1.000)
-G1 X-18.321 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-18.321 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 80 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 81 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-18.797 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-18.797, -19.963) direction(0.000, 1.000)
-G1 X-18.797 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-18.797 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 81 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 82 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-19.273 Y19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-19.273, 19.963) direction(0.000, -1.000)
-G1 X-19.273 Y-19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-19.273 Y-19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 82 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ START INFILL_PATH 83 EXTERNAL 0 SOLID 0 CFF 1 ]
-G1 X-19.749 Y-19.963 F30000 ; move to first cff infill point
-G1 F1200
-; start of CFF line position(-19.749, -19.963) direction(0.000, 1.000)
-G1 X-19.749 Y19.963 E10.75612 ; cff infill
-; cool down for N seconds
-G1 X-19.749 Y19.863
-; heat up again and wait for M seconds
-; [ END INFILL_PATH 83 EXTERNAL 0 SOLID 0 CFF 1 ]
-; [ END INFILL_RANGE 0 COUNT 84 ]
+; [ END INFILL_RANGE 0 COUNT 25 ]
 ; [ END INFILL_RANGES COUNT 1 ]
 ; stop printing object 40x40x05.stl id:0 copy 0
 G1 E-15 F6000 ; retract
 ;WIPE_START
 G1 F24000;_WIPE
-G1 X-19.749 Y-1.09 E-5 ; wipe and retract
+G1 X-19.187 Y1.145 E-5 ; wipe and retract
 ;WIPE_END
 M107 ; disable fan
 ;TYPE:Custom
@@ -3141,15 +1051,15 @@ M107; turn off fans
 
 ; FINISH PRINTER END G-CODE
 ; objects_info = {"objects":[{"name":"40x40x05.stl id:0 copy 0","polygon":[[20.000,20.000],[-20.000,20.000],[-20.000,-20.000],[20.000,-20.000]]}]}
-; filament used [mm] = 31.79, 3254.02
-; filament used [cm3] = 0.08, 0.64
-; filament used [g] = 0.10, 0.84
-; total filament used [g] = 0.94
+; filament used [mm] = 81.91, 2950.56
+; filament used [cm3] = 0.20, 0.58
+; filament used [g] = 0.26, 0.76
+; total filament used [g] = 1.02
 ; total filament cost = 0.00
 ; total filament used for wipe tower [g] = 0.00
 ; total toolchanges = 3
-; estimated printing time (normal mode) = 12m 16s
-; estimated first layer printing time (normal mode) = 3m 50s
+; estimated printing time (normal mode) = 3m 52s
+; estimated first layer printing time (normal mode) = 1m 16s
 
 ; prusaslicer_config = begin
 ; arc_fitting = disabled
@@ -3184,10 +1094,10 @@ M107; turn off fans
 ; cff_extruder = 2
 ; cff_infill = 1
 ; cff_infill_acceleration = 0
-; cff_infill_extrusion_width = 0.45
+; cff_infill_extrusion_width = 0
 ; cff_infill_speed = 20
 ; cff_perimeter_acceleration = 0
-; cff_perimeter_extrusion_width = 0.45
+; cff_perimeter_extrusion_width = 0
 ; cff_perimeter_speed = 20
 ; cff_perimeters = 2
 ; cff_sol_gcode = ; start of CFF line position({position[0]}, {position[1]}) direction({direction[0]}, {direction[1]})

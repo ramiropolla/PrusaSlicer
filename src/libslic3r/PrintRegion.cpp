@@ -61,7 +61,7 @@ Flow PrintRegion::flow(const PrintObject &object, FlowRole role, double layer_he
         throw Slic3r::InvalidArgument("Unknown role");
     }
 
-    if (config_width.value == 0)
+    if (config_width.value == 0 && role != frCFFPerimeter && role != frCFFInfill)
         config_width = object.config().extrusion_width;
     
     // Get the configured nozzle_diameter for the extruder associated to the flow role requested.

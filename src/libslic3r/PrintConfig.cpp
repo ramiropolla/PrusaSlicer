@@ -3185,9 +3185,11 @@ void PrintConfigDef::init_fff_params()
     def->label = L("CFF perimeter extrusion width");
     def->category = L("CFF");
     def->tooltip = L("Set this to a non-zero value to set a manual extrusion width for CFF perimeters. "
-                   "You may want to use thinner extrudates to get more accurate surfaces. "
-                   "If left zero, default extrusion width will be used if set, otherwise 1.125 x nozzle diameter will be used. "
-                   "If expressed as percentage (for example 200%) it will be computed over layer height.");
+                     "If left zero, the extrusion width will be calculated based on the filament "
+                     "diameter and layer height using the rounded-rectangle model:\n"
+                     " Af [filament cross-section] = pi * d * d / 4\n"
+                     " Ae [extrusion cross-section] = h * (w - h) + ((pi * h * h) / 4)\n"
+                     " w [extrusion width] = ((d * d * pi / 4) / h) + h * (1 - pi / 4)");
     def->sidetext = L("mm or %");
     def->min = 0;
     def->max_literal = 50;
@@ -3224,8 +3226,11 @@ void PrintConfigDef::init_fff_params()
     def->label = L("CFF infill extrusion width");
     def->category = L("CFF");
     def->tooltip = L("Set this to a non-zero value to set a manual extrusion width for infill for CFF surfaces. "
-                   "If left zero, default extrusion width will be used if set, otherwise 1.125 x nozzle diameter will be used. "
-                   "If expressed as percentage (for example 90%) it will be computed over layer height.");
+                     "If left zero, the extrusion width will be calculated based on the filament "
+                     "diameter and layer height using the rounded-rectangle model:\n"
+                     " Af [filament cross-section] = pi * d * d / 4\n"
+                     " Ae [extrusion cross-section] = h * (w - h) + ((pi * h * h) / 4)\n"
+                     " w [extrusion width] = ((d * d * pi / 4) / h) + h * (1 - pi / 4)");
     def->sidetext = L("mm or %");
     def->min = 0;
     def->max_literal = 50;
