@@ -3677,7 +3677,7 @@ std::string GCodeGenerator::_extrude(
     auto  it   = path.begin();
     auto  end  = path.end();
 
-    if (path_attr.role.is_cff_infill()) {
+    if (path_attr.role.is_cff()) {
         DynamicConfig config;
         Vec2d direction(0., 0.);
         if (auto next = it + 1; next != end) {
@@ -3737,7 +3737,7 @@ std::string GCodeGenerator::_extrude(
         }
     }
 
-    if (path_attr.role.is_cff_infill()) {
+    if (path_attr.role.is_cff()) {
         Vec2d direction = (prev - prevprev).normalized();
         DynamicConfig config;
         config.set_key_value("direction", new ConfigOptionFloats({ direction.x(), direction.y() }));

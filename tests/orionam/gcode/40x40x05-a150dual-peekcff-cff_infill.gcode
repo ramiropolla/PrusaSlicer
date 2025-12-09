@@ -81,11 +81,15 @@ G1 X.09 Y17.63 E1.43184 ; perimeter
 G1 X0 Y19.201 F30000 ; move to first perimeter point
 ;TYPE:CFF perimeter
 G1 F900
+; start of CFF line position(0.000, 19.201) direction(-1.000, 0.000)
 G1 X-19.201 Y19.201 E1.56743 ; perimeter
 G1 X-19.201 Y-19.201 E3.13486 ; perimeter
 G1 X19.201 Y-19.201 E3.13486 ; perimeter
 G1 X19.201 Y19.201 E3.13486 ; perimeter
 G1 X.09 Y19.201 E1.56008 ; perimeter
+; cool down for N seconds
+G1 X0.190 Y19.201
+; heat up again and wait for M seconds
 ; [ END PERIMETER 2 EXTERNAL 0 CFF 1 ]
 ; [ END PERIMETERS 3 ]
 ; stop printing object 40x40x05.stl id:0 copy 0
@@ -523,11 +527,15 @@ G1 X.09 Y17.63 E1.43184 ; perimeter
 G1 X0 Y19.201 F30000 ; move to first perimeter point
 ;TYPE:CFF perimeter
 G1 F1200
+; start of CFF line position(0.000, 19.201) direction(-1.000, 0.000)
 G1 X-19.201 Y19.201 E1.56743 ; perimeter
 G1 X-19.201 Y-19.201 E3.13486 ; perimeter
 G1 X19.201 Y-19.201 E3.13486 ; perimeter
 G1 X19.201 Y19.201 E3.13486 ; perimeter
 G1 X.09 Y19.201 E1.56008 ; perimeter
+; cool down for N seconds
+G1 X0.190 Y19.201
+; heat up again and wait for M seconds
 ; [ END PERIMETER 2 EXTERNAL 0 CFF 1 ]
 ; [ END PERIMETERS 3 ]
 ;LAYER_CHANGE
@@ -569,11 +577,15 @@ G1 X.09 Y17.63 E1.43184 ; perimeter
 G1 X0 Y19.201 F30000 ; move to first perimeter point
 ;TYPE:CFF perimeter
 G1 F1200
+; start of CFF line position(0.000, 19.201) direction(-1.000, 0.000)
 G1 X-19.201 Y19.201 E1.56743 ; perimeter
 G1 X-19.201 Y-19.201 E3.13486 ; perimeter
 G1 X19.201 Y-19.201 E3.13486 ; perimeter
 G1 X19.201 Y19.201 E3.13486 ; perimeter
 G1 X.09 Y19.201 E1.56008 ; perimeter
+; cool down for N seconds
+G1 X0.190 Y19.201
+; heat up again and wait for M seconds
 ; [ END PERIMETER 2 EXTERNAL 0 CFF 1 ]
 ; [ END PERIMETERS 3 ]
 ; stop printing object 40x40x05.stl id:0 copy 0
