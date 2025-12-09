@@ -17,6 +17,7 @@ TESTS += cube-a150dual-peekcff-cff
 TESTS += benchy-a150dual-peekcff-cff
 TESTS += crenellation-a150dual-peekcff-cff-nosupport
 TESTS += 40x40x05-a150dual-peekcff-cff_infill
+TESTS += wedge-a150dual-peekcff-cff-nosupport
 
 .PHONY: tests
 tests: $(TESTS)
