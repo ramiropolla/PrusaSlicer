@@ -331,6 +331,8 @@ set(SLIC3R_SOURCES
     PointGrid.hpp
     PNGReadWrite.hpp
     PNGReadWrite.cpp
+    # PythonScript.cpp
+    # PythonScript.hpp
     QuadricEdgeCollapse.cpp
     QuadricEdgeCollapse.hpp
     Semver.cpp
