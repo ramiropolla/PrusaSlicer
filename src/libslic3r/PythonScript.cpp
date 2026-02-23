@@ -390,7 +390,7 @@ static PyType_Spec Opaque_spec = {
 #endif
 
 /*********************************************************************/
-int ff_python_call_func(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl)
+int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     std::vector<FFPythonObject *> argv;

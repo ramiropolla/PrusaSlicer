@@ -170,7 +170,7 @@ FFPythonContext *ff_python_init(const char *script_fname);
 void ff_python_uninit(FFPythonContext **ppy_ctx);
 
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required);
-int ff_python_call_func(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl);
+int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl);
 
 #if 0
 FFPythonObject *ff_python_from_json(FFPythonContext *py_ctx, json_t *jso);
@@ -178,6 +178,16 @@ json_t *ff_python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, FFPythonObj
 #endif
 
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj);
+
+/*********************************************************************/
+static inline int ff_python_call_func(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, ...)
+{
+    va_list vl;
+    va_start(vl, py_func);
+    int ret = ff_python_call_func_va(py_ctx, ppy_ret, py_func, vl);
+    va_end(vl);
+    return ret;
+}
 
 /*********************************************************************/
 static inline PyObject *Py_None_New(FFPythonContext *py_ctx)
