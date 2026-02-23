@@ -154,7 +154,11 @@ static int dlsyms_python(PythonFunctions *pyfuncs, void *libpython_so)
     *(void **) &pyfuncs->PyErr_Print             = dlsym(libpython_so, "PyErr_Print");
     *(void **) &pyfuncs->PyErr_SetString         = dlsym(libpython_so, "PyErr_SetString");
     *(void **) &pyfuncs->PyEval_GetBuiltins      = dlsym(libpython_so, "PyEval_GetBuiltins");
+    *(void **) &pyfuncs->PyEval_RestoreThread    = dlsym(libpython_so, "PyEval_RestoreThread");
+    *(void **) &pyfuncs->PyEval_SaveThread       = dlsym(libpython_so, "PyEval_SaveThread");
     *(void **) &pyfuncs->PyFloat_FromDouble      = dlsym(libpython_so, "PyFloat_FromDouble");
+    *(void **) &pyfuncs->PyGILState_Ensure       = dlsym(libpython_so, "PyGILState_Ensure");
+    *(void **) &pyfuncs->PyGILState_Release      = dlsym(libpython_so, "PyGILState_Release");
     *(void **) &pyfuncs->PyImport_ExecCodeModule = dlsym(libpython_so, "PyImport_ExecCodeModule");
     *(void **) &pyfuncs->PyImport_ImportModule   = dlsym(libpython_so, "PyImport_ImportModule");
     *(void **) &pyfuncs->PyList_Append           = dlsym(libpython_so, "PyList_Append");
@@ -402,6 +406,7 @@ int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FF
             break;
         argv.push_back(arg);
     }
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
     PyObject *py_args = pyfuncs->PyTuple_New(argv.size());
     for ( size_t i = 0; i < argv.size(); i++ )
     {
@@ -422,6 +427,7 @@ int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FF
         else
             pyfuncs->Py_DecRef(pyret);
     }
+    pyfuncs->PyGILState_Release(gstate);
     return ret;
 }
 
@@ -662,6 +668,8 @@ FFPythonContext *ff_python_init(const char *script_fname)
 
     py_ctx->PyNone_Type      = pyfuncs->PyObject_Type(py_ctx->Py_None);
 
+    py_ctx->main_thread_state = pyfuncs->PyEval_SaveThread();
+
     ret = 0;
 
 end:
@@ -679,7 +687,7 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
     FFPythonContext *py_ctx = *ppy_ctx;
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
 
-    /* TODO atomic count */
+    pyfuncs->PyEval_RestoreThread(py_ctx->main_thread_state);
     pyfuncs->Py_Finalize();
     dlclose(py_ctx->libpython_so);
     delete py_ctx;
@@ -690,6 +698,7 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
     PyObject *py_func = pyfuncs->PyObject_GetAttrString(py_ctx->_module, func_name);
     if ( py_func == nullptr
       || !pyfuncs->PyCallable_Check(py_func) )
@@ -707,6 +716,7 @@ FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_nam
             pyfuncs->Py_DecRef(py_func);
         py_func = nullptr;
     }
+    pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) py_func;
 }
 
@@ -728,5 +738,7 @@ json_t *ff_python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, FFPythonObj
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
     pyfuncs->Py_DecRef((PyObject *) py_obj);
+    pyfuncs->PyGILState_Release(gstate);
 }

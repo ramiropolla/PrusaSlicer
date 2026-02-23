@@ -45,6 +45,8 @@ typedef struct PyObject {
     void *ob_type;
 } PyObject;
 
+typedef int PyGILState_STATE;
+
 typedef size_t Py_ssize_t;
 
 typedef PyObject *(*PyCFunction)(PyObject *, PyObject *);
@@ -71,48 +73,52 @@ typedef struct {
 } PyType_Spec;
 
 typedef struct PythonFunctions {
-    PyObject   *(*PyBool_FromLong)(long v);
-    PyObject   *(*PyCFunction_NewEx)(PyMethodDef *ml, PyObject *self, PyObject *_module);
-    int         (*PyCallable_Check)(PyObject *o);
-    PyObject   *(*PyDict_GetItemString)(PyObject *p, const char *key);
-    PyObject   *(*PyDict_New)(void);
-    int         (*PyDict_Next)(PyObject *p, size_t *ppos, PyObject **pkey, PyObject **pvalue);
-    int         (*PyDict_SetItemString)(PyObject *p, const char *key, PyObject *val);
-    void        (*PyErr_Clear)(void);
-    void        (*PyErr_Print)(void);
-    void        (*PyErr_SetString)(PyObject *type, const char *message);
-    PyObject   *(*PyEval_GetBuiltins)(void);
-    PyObject   *(*PyFloat_FromDouble)(double v);
-    PyObject   *(*PyImport_ExecCodeModule)(const char *name, PyObject *co);
-    PyObject   *(*PyImport_ImportModule)(const char *name);
-    int         (*PyList_Append)(PyObject *list, PyObject *item);
-    PyObject   *(*PyList_GetItem)(PyObject *list, Py_ssize_t index);
-    PyObject   *(*PyList_New)(Py_ssize_t len);
-    int         (*PyList_SetItem)(PyObject *list, Py_ssize_t index, PyObject *item);
-    size_t      (*PyList_Size)(PyObject *list);
-    long        (*PyLong_AsLong)(PyObject *obj);
-    long long   (*PyLong_AsLongLong)(PyObject *obj);
-    size_t      (*PyLong_AsSize_t)(PyObject *obj);
-    PyObject   *(*PyLong_FromLong)(long v);
-    PyObject   *(*PyLong_FromLongLong)(long long v);
-    PyObject   *(*PyModule_GetDict)(PyObject *_module);
-    PyObject   *(*PyObject_CallFunction)(PyObject *callable, const char *format, ...);
-    PyObject   *(*PyObject_GetAttrString)(PyObject *o, const char *attr_name);
-    PyObject   *(*PyObject_Init)(PyObject *op, PyObject *type);
-    void       *(*PyObject_Malloc)(size_t n);
-    PyObject   *(*PyObject_Type)(PyObject *o);
-    PyObject   *(*PyTuple_GetItem)(PyObject *p, Py_ssize_t pos);
-    PyObject   *(*PyTuple_New)(Py_ssize_t len);
-    int        *(*PyTuple_SetItem)(PyObject *p, Py_ssize_t pos, PyObject *o);
-    Py_ssize_t  (*PyTuple_Size)(PyObject *p);
-    PyObject   *(*PyType_FromSpec)(PyType_Spec *spec);
-    const char *(*PyUnicode_AsUTF8AndSize)(PyObject *unicode, Py_ssize_t *size);
-    PyObject   *(*PyUnicode_FromString)(const char *u);
-    PyObject   *(*Py_CompileString)(const char *str, const char *filename, int start);
-    void        (*Py_DecRef)(PyObject *o);
-    void        (*Py_Finalize)(void);
-    void        (*Py_IncRef)(PyObject *o);
-    void        (*Py_Initialize)(void);
+    PyObject         *(*PyBool_FromLong)(long v);
+    PyObject         *(*PyCFunction_NewEx)(PyMethodDef *ml, PyObject *self, PyObject *_module);
+    int               (*PyCallable_Check)(PyObject *o);
+    PyObject         *(*PyDict_GetItemString)(PyObject *p, const char *key);
+    PyObject         *(*PyDict_New)(void);
+    int               (*PyDict_Next)(PyObject *p, size_t *ppos, PyObject **pkey, PyObject **pvalue);
+    int               (*PyDict_SetItemString)(PyObject *p, const char *key, PyObject *val);
+    void              (*PyErr_Clear)(void);
+    void              (*PyErr_Print)(void);
+    void              (*PyErr_SetString)(PyObject *type, const char *message);
+    PyObject         *(*PyEval_GetBuiltins)(void);
+    void              (*PyEval_RestoreThread)(void *);
+    void             *(*PyEval_SaveThread)(void);
+    PyObject         *(*PyFloat_FromDouble)(double v);
+    PyGILState_STATE  (*PyGILState_Ensure)(void);
+    void              (*PyGILState_Release)(PyGILState_STATE);
+    PyObject         *(*PyImport_ExecCodeModule)(const char *name, PyObject *co);
+    PyObject         *(*PyImport_ImportModule)(const char *name);
+    int               (*PyList_Append)(PyObject *list, PyObject *item);
+    PyObject         *(*PyList_GetItem)(PyObject *list, Py_ssize_t index);
+    PyObject         *(*PyList_New)(Py_ssize_t len);
+    int               (*PyList_SetItem)(PyObject *list, Py_ssize_t index, PyObject *item);
+    size_t            (*PyList_Size)(PyObject *list);
+    long              (*PyLong_AsLong)(PyObject *obj);
+    long long         (*PyLong_AsLongLong)(PyObject *obj);
+    size_t            (*PyLong_AsSize_t)(PyObject *obj);
+    PyObject         *(*PyLong_FromLong)(long v);
+    PyObject         *(*PyLong_FromLongLong)(long long v);
+    PyObject         *(*PyModule_GetDict)(PyObject *_module);
+    PyObject         *(*PyObject_CallFunction)(PyObject *callable, const char *format, ...);
+    PyObject         *(*PyObject_GetAttrString)(PyObject *o, const char *attr_name);
+    PyObject         *(*PyObject_Init)(PyObject *op, PyObject *type);
+    void             *(*PyObject_Malloc)(size_t n);
+    PyObject         *(*PyObject_Type)(PyObject *o);
+    PyObject         *(*PyTuple_GetItem)(PyObject *p, Py_ssize_t pos);
+    PyObject         *(*PyTuple_New)(Py_ssize_t len);
+    int              *(*PyTuple_SetItem)(PyObject *p, Py_ssize_t pos, PyObject *o);
+    Py_ssize_t        (*PyTuple_Size)(PyObject *p);
+    PyObject         *(*PyType_FromSpec)(PyType_Spec *spec);
+    const char       *(*PyUnicode_AsUTF8AndSize)(PyObject *unicode, Py_ssize_t *size);
+    PyObject         *(*PyUnicode_FromString)(const char *u);
+    PyObject         *(*Py_CompileString)(const char *str, const char *filename, int start);
+    void              (*Py_DecRef)(PyObject *o);
+    void              (*Py_Finalize)(void);
+    void              (*Py_IncRef)(PyObject *o);
+    void              (*Py_Initialize)(void);
 } PythonFunctions;
 
 /*********************************************************************/
@@ -145,6 +151,8 @@ typedef struct FFPythonContext {
 
     PyObject *_module;
     PyObject *numpy;
+
+    void *main_thread_state;
 
 } FFPythonContext;
 
