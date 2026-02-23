@@ -65,6 +65,8 @@ public:
     FlowErrorMissingVariable(const std::string& what_arg) : FlowError(what_arg) {}
 };
 
+struct PythonFlowAccessor;
+
 class Flow
 {
 public:
@@ -145,6 +147,8 @@ private:
     float       m_spacing { 0 };
     float       m_nozzle_diameter { 0 };
     bool        m_bridge { false };
+
+    friend struct PythonFlowAccessor;
 };
 
 extern Flow support_material_flow(const PrintObject *object, float layer_height = 0.f);
