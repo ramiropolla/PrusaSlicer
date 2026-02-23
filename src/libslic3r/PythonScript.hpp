@@ -119,9 +119,6 @@ typedef struct PythonFunctions {
 typedef struct FFPythonContext {
     /* common from FFScriptContext */
     const char *script_fname;
-    int script_is_py;
-    int script_is_js;
-    int flags;
 
     /* python */
     void *libpython_so;
@@ -169,7 +166,7 @@ typedef struct {
 } py_Opaque;
 
 /*********************************************************************/
-FFPythonContext *ff_python_init(const char *script_fname, int flags);
+FFPythonContext *ff_python_init(const char *script_fname);
 void ff_python_uninit(FFPythonContext **ppy_ctx);
 
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required);

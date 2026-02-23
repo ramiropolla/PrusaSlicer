@@ -580,7 +580,7 @@ static std::optional<std::string> script_read_file(const char *script_fname)
 }
 
 /*********************************************************************/
-FFPythonContext *ff_python_init(const char *script_fname, int flags)
+FFPythonContext *ff_python_init(const char *script_fname)
 {
     FFPythonContext *py_ctx = new FFPythonContext();
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
@@ -591,8 +591,6 @@ FFPythonContext *ff_python_init(const char *script_fname, int flags)
 
     /* init context */
     py_ctx->script_fname = script_fname;
-    py_ctx->script_is_py = 1;
-    py_ctx->flags = flags;
 
     py_ctx->libpython_so = dlopen_python();
     if ( py_ctx->libpython_so == nullptr )
