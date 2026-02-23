@@ -32,6 +32,7 @@
 #define Py_mp_ass_subscript 3
 #define Py_mp_length 4
 #define Py_mp_subscript 5
+#define Py_tp_getset 73
 #define Py_tp_repr 66
 
 #define Py_TPFLAGS_BASETYPE         (1UL << 10)
@@ -71,6 +72,14 @@ typedef struct {
     unsigned int flags;
     PyType_Slot *slots; /* terminated by slot==0. */
 } PyType_Spec;
+
+typedef struct {
+    const char *name;
+    PyObject   *(*get)(PyObject *, void *);
+    int         (*set)(PyObject *, PyObject *, void *);
+    const char *doc;
+    void       *closure;
+} PyGetSetDef;
 
 typedef struct PythonFunctions {
     PyObject         *(*PyBool_FromLong)(long v);
@@ -151,6 +160,10 @@ typedef struct FFPythonContext {
 
     PyObject *_module;
     PyObject *numpy;
+
+    /* PrusaSlicer types */
+    PyObject *PS_FlowType;
+    PyObject *PS_ParametersType;
 
     void *main_thread_state;
 

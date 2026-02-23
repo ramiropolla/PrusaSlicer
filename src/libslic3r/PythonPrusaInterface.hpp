@@ -1,0 +1,31 @@
+/*
+ * Copyright (C) 2026 Ramiro Polla
+ *
+ * FFmpeg is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * FFmpeg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with FFmpeg; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ */
+
+#ifndef slic3r_PythonPrusaInterface_hpp_
+#define slic3r_PythonPrusaInterface_hpp_
+
+struct FFPythonContext;
+struct PyObject;
+typedef PyObject FFPythonObject;
+
+namespace Slic3r::PerimeterGenerator { struct Parameters; }
+
+void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx);
+FFPythonObject *ff_python_wrap_PerimeterGenerator_Parameters(FFPythonContext *py_ctx, const Slic3r::PerimeterGenerator::Parameters *params);
+
+#endif

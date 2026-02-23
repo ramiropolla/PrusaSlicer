@@ -23,6 +23,7 @@
 #include <vector>
 
 #include <boost/log/trivial.hpp>
+#include "PythonPrusaInterface.hpp"
 #include "PythonScript.hpp"
 
 /*********************************************************************/
@@ -667,6 +668,8 @@ FFPythonContext *ff_python_init(const char *script_fname)
     pyfuncs->Py_DecRef(builtins);
 
     py_ctx->PyNone_Type      = pyfuncs->PyObject_Type(py_ctx->Py_None);
+
+    ff_python_create_prusaslicer_types(py_ctx);
 
     py_ctx->main_thread_state = pyfuncs->PyEval_SaveThread();
 

@@ -38,6 +38,7 @@
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/libslic3r.h"
 #include "LayerRegion.hpp"
+#include "PythonPrusaInterface.hpp"
 #include "PythonScript.hpp"
 
 namespace Slic3r {
@@ -146,8 +147,11 @@ void LayerRegion::make_perimeters(
         auto perimeters_begin      = uint32_t(m_perimeters.size());
         auto gap_fills_begin       = uint32_t(m_thin_fills.size());
         auto fill_expolygons_begin = uint32_t(fill_expolygons.size());
-        if (py_ctx != nullptr && py_func_dummy != nullptr)
-            ff_python_call_func(py_ctx, nullptr, py_func_dummy, nullptr);
+        if (py_ctx != nullptr && py_func_dummy != nullptr) {
+            FFPythonObject *py_params = ff_python_wrap_PerimeterGenerator_Parameters(py_ctx, &params);
+            ff_python_call_func(py_ctx, nullptr, py_func_dummy, py_params, nullptr);
+            ff_python_free_obj(py_ctx, py_params);
+        }
         if (this->layer()->object()->config().perimeter_generator.value == PerimeterGeneratorType::Arachne && !spiral_vase)
             PerimeterGenerator::process_arachne(
                 // input:
