@@ -47,7 +47,9 @@
 #include <set>
 #include <tcbspan/span.hpp>
 
-#include "PythonScript.hpp"
+struct FFPythonContext;
+struct PyObject;
+typedef PyObject FFPythonObject;
 
 namespace Slic3r {
 

@@ -22,6 +22,7 @@
 ///|/
 #include "Exception.hpp"
 #include "Print.hpp"
+#include "PythonScript.hpp"
 #include "BoundingBox.hpp"
 #include "Brim.hpp"
 #include "ClipperUtils.hpp"
