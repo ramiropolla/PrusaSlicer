@@ -268,7 +268,7 @@ static PyType_Slot py_ArrayOfInts_slots[] = {
     { Py_mp_length, (void *) array_of_ints_len },
     { Py_mp_subscript, (void *) array_of_ints_subscript },
     { Py_tp_repr, (void *) array_of_ints_repr },
-    { 0, 0 },
+    { 0, nullptr },
 };
 
 #if 0
@@ -343,7 +343,7 @@ static PyType_Slot py_Uint8FFPtr_slots[] = {
     { Py_mp_ass_subscript, (void *) uint8carray_ass_subscript },
     { Py_mp_length, (void *) uint8carray_len },
     { Py_mp_subscript, (void *) uint8carray_subscript },
-    { 0, 0 },
+    { 0, nullptr },
 };
 
 static PyObject *new_Uint8FFPtr(FFPythonContext *py_ctx, size_t len, void *ptr)
@@ -370,7 +370,7 @@ static PyType_Spec Uint8FFPtr_spec = {
 /*********************************************************************/
 #if 0
 static PyType_Slot py_Opaque_slots[] = {
-    { 0, 0 },
+    { 0, nullptr },
 };
 
 static PyObject *new_Opaque(FFPythonContext *py_ctx, void *ptr)
