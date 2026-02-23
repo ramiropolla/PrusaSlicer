@@ -16,7 +16,6 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
-#include <cstddef>
 #include "PerimeterGenerator.hpp"
 #include "PythonPrusaInterface.hpp"
 #include "PythonScript.hpp"
@@ -30,54 +29,34 @@ typedef struct {
     const void *ptr;
 } py_wrapper;
 
-enum FieldType { FT_BOOL, FT_DOUBLE, FT_FLOAT, FT_FLOW, FT_INT };
-
-typedef struct {
-    FieldType type;
-    size_t    offset;
-} FieldDesc;
+#define EPTR(val) ((void *)(intptr_t) val)
 
 static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow);
 
-static PyObject *py_get(PyObject *self, void *closure)
+/*********************************************************************/
+enum FlowField { Flow_BRIDGE, Flow_HEIGHT, Flow_NOZZLE_DIAMETER, Flow_SPACING, Flow_WIDTH };
+
+static PyObject *py_Flow_get(PyObject *self, void *closure)
 {
     py_wrapper *s = (py_wrapper *) self;
     FFPythonContext *c = s->py_ctx;
-    const FieldDesc *d = (const FieldDesc *) closure;
-    const char *base = (const char *) s->ptr;
-    switch (d->type) {
-    case FT_BOOL:   return c->pyfuncs.PyBool_FromLong  (*(const bool   *)(base + d->offset));
-    case FT_DOUBLE: return c->pyfuncs.PyFloat_FromDouble(*(const double *)(base + d->offset));
-    case FT_FLOAT:  return c->pyfuncs.PyFloat_FromDouble(*(const float  *)(base + d->offset));
-    case FT_FLOW:   return new_py_Flow(c,               (const Flow    *)(base + d->offset));
-    case FT_INT:    return c->pyfuncs.PyLong_FromLong   (*(const int    *)(base + d->offset));
+    const Flow *flow = (const Flow *) s->ptr;
+    switch ((FlowField)(intptr_t) closure) {
+    case Flow_BRIDGE:          return c->pyfuncs.PyBool_FromLong  (flow->bridge());
+    case Flow_HEIGHT:          return c->pyfuncs.PyFloat_FromDouble(flow->height());
+    case Flow_NOZZLE_DIAMETER: return c->pyfuncs.PyFloat_FromDouble(flow->nozzle_diameter());
+    case Flow_SPACING:         return c->pyfuncs.PyFloat_FromDouble(flow->spacing());
+    case Flow_WIDTH:           return c->pyfuncs.PyFloat_FromDouble(flow->width());
     }
     return nullptr;
 }
 
-/*********************************************************************/
-namespace Slic3r {
-struct PythonFlowAccessor {
-    static constexpr size_t bridge          = offsetof(Flow, m_bridge);
-    static constexpr size_t height          = offsetof(Flow, m_height);
-    static constexpr size_t nozzle_diameter = offsetof(Flow, m_nozzle_diameter);
-    static constexpr size_t spacing         = offsetof(Flow, m_spacing);
-    static constexpr size_t width           = offsetof(Flow, m_width);
-};
-} // namespace Slic3r
-
-static const FieldDesc flow_bridge          = { FT_BOOL,  Slic3r::PythonFlowAccessor::bridge };
-static const FieldDesc flow_height          = { FT_FLOAT, Slic3r::PythonFlowAccessor::height };
-static const FieldDesc flow_nozzle_diameter = { FT_FLOAT, Slic3r::PythonFlowAccessor::nozzle_diameter };
-static const FieldDesc flow_spacing         = { FT_FLOAT, Slic3r::PythonFlowAccessor::spacing };
-static const FieldDesc flow_width           = { FT_FLOAT, Slic3r::PythonFlowAccessor::width };
-
 static PyGetSetDef py_Flow_getset[] = {
-    { "bridge",          py_get, nullptr, nullptr, (void *) &flow_bridge },
-    { "height",          py_get, nullptr, nullptr, (void *) &flow_height },
-    { "nozzle_diameter", py_get, nullptr, nullptr, (void *) &flow_nozzle_diameter },
-    { "spacing",         py_get, nullptr, nullptr, (void *) &flow_spacing },
-    { "width",           py_get, nullptr, nullptr, (void *) &flow_width },
+    { "bridge",          py_Flow_get, nullptr, nullptr, EPTR(Flow_BRIDGE) },
+    { "height",          py_Flow_get, nullptr, nullptr, EPTR(Flow_HEIGHT) },
+    { "nozzle_diameter", py_Flow_get, nullptr, nullptr, EPTR(Flow_NOZZLE_DIAMETER) },
+    { "spacing",         py_Flow_get, nullptr, nullptr, EPTR(Flow_SPACING) },
+    { "width",           py_Flow_get, nullptr, nullptr, EPTR(Flow_WIDTH) },
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
@@ -105,34 +84,59 @@ static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow)
 }
 
 /*********************************************************************/
-static const FieldDesc params_cff_infill_flow     = { FT_FLOW,   offsetof(PerimeterGenerator::Parameters, cff_infill_flow) };
-static const FieldDesc params_cff_perimeter_flow  = { FT_FLOW,   offsetof(PerimeterGenerator::Parameters, cff_perimeter_flow) };
-static const FieldDesc params_ext_mm3_per_mm      = { FT_DOUBLE, offsetof(PerimeterGenerator::Parameters, ext_mm3_per_mm) };
-static const FieldDesc params_ext_perimeter_flow  = { FT_FLOW,   offsetof(PerimeterGenerator::Parameters, ext_perimeter_flow) };
-static const FieldDesc params_layer_height        = { FT_DOUBLE, offsetof(PerimeterGenerator::Parameters, layer_height) };
-static const FieldDesc params_layer_id            = { FT_INT,    offsetof(PerimeterGenerator::Parameters, layer_id) };
-static const FieldDesc params_mm3_per_mm          = { FT_DOUBLE, offsetof(PerimeterGenerator::Parameters, mm3_per_mm) };
-static const FieldDesc params_mm3_per_mm_overhang = { FT_DOUBLE, offsetof(PerimeterGenerator::Parameters, mm3_per_mm_overhang) };
-static const FieldDesc params_overhang_flow       = { FT_FLOW,   offsetof(PerimeterGenerator::Parameters, overhang_flow) };
-static const FieldDesc params_perimeter_flow      = { FT_FLOW,   offsetof(PerimeterGenerator::Parameters, perimeter_flow) };
-static const FieldDesc params_scaled_resolution   = { FT_DOUBLE, offsetof(PerimeterGenerator::Parameters, scaled_resolution) };
-static const FieldDesc params_solid_infill_flow   = { FT_FLOW,   offsetof(PerimeterGenerator::Parameters, solid_infill_flow) };
-static const FieldDesc params_spiral_vase         = { FT_BOOL,   offsetof(PerimeterGenerator::Parameters, spiral_vase) };
+enum ParametersField {
+    Parameters_CFF_INFILL_FLOW,
+    Parameters_CFF_PERIMETER_FLOW,
+    Parameters_EXT_MM3_PER_MM,
+    Parameters_EXT_PERIMETER_FLOW,
+    Parameters_LAYER_HEIGHT,
+    Parameters_LAYER_ID,
+    Parameters_MM3_PER_MM,
+    Parameters_MM3_PER_MM_OVERHANG,
+    Parameters_OVERHANG_FLOW,
+    Parameters_PERIMETER_FLOW,
+    Parameters_SCALED_RESOLUTION,
+    Parameters_SOLID_INFILL_FLOW,
+    Parameters_SPIRAL_VASE,
+};
+
+static PyObject *py_Parameters_get(PyObject *self, void *closure)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    const PerimeterGenerator::Parameters *params = (const PerimeterGenerator::Parameters *) s->ptr;
+    switch ((ParametersField)(intptr_t) closure) {
+    case Parameters_CFF_INFILL_FLOW:     return new_py_Flow(c, &params->cff_infill_flow);
+    case Parameters_CFF_PERIMETER_FLOW:  return new_py_Flow(c, &params->cff_perimeter_flow);
+    case Parameters_EXT_MM3_PER_MM:      return c->pyfuncs.PyFloat_FromDouble(params->ext_mm3_per_mm);
+    case Parameters_EXT_PERIMETER_FLOW:  return new_py_Flow(c, &params->ext_perimeter_flow);
+    case Parameters_LAYER_HEIGHT:        return c->pyfuncs.PyFloat_FromDouble(params->layer_height);
+    case Parameters_LAYER_ID:            return c->pyfuncs.PyLong_FromLong   (params->layer_id);
+    case Parameters_MM3_PER_MM:          return c->pyfuncs.PyFloat_FromDouble(params->mm3_per_mm);
+    case Parameters_MM3_PER_MM_OVERHANG: return c->pyfuncs.PyFloat_FromDouble(params->mm3_per_mm_overhang);
+    case Parameters_OVERHANG_FLOW:       return new_py_Flow(c, &params->overhang_flow);
+    case Parameters_PERIMETER_FLOW:      return new_py_Flow(c, &params->perimeter_flow);
+    case Parameters_SCALED_RESOLUTION:   return c->pyfuncs.PyFloat_FromDouble(params->scaled_resolution);
+    case Parameters_SOLID_INFILL_FLOW:   return new_py_Flow(c, &params->solid_infill_flow);
+    case Parameters_SPIRAL_VASE:         return c->pyfuncs.PyBool_FromLong   (params->spiral_vase);
+    }
+    return nullptr;
+}
 
 static PyGetSetDef py_Parameters_getset[] = {
-    { "cff_infill_flow",     py_get, nullptr, nullptr, (void *) &params_cff_infill_flow },
-    { "cff_perimeter_flow",  py_get, nullptr, nullptr, (void *) &params_cff_perimeter_flow },
-    { "ext_mm3_per_mm",      py_get, nullptr, nullptr, (void *) &params_ext_mm3_per_mm },
-    { "ext_perimeter_flow",  py_get, nullptr, nullptr, (void *) &params_ext_perimeter_flow },
-    { "layer_height",        py_get, nullptr, nullptr, (void *) &params_layer_height },
-    { "layer_id",            py_get, nullptr, nullptr, (void *) &params_layer_id },
-    { "mm3_per_mm",          py_get, nullptr, nullptr, (void *) &params_mm3_per_mm },
-    { "mm3_per_mm_overhang", py_get, nullptr, nullptr, (void *) &params_mm3_per_mm_overhang },
-    { "overhang_flow",       py_get, nullptr, nullptr, (void *) &params_overhang_flow },
-    { "perimeter_flow",      py_get, nullptr, nullptr, (void *) &params_perimeter_flow },
-    { "scaled_resolution",   py_get, nullptr, nullptr, (void *) &params_scaled_resolution },
-    { "solid_infill_flow",   py_get, nullptr, nullptr, (void *) &params_solid_infill_flow },
-    { "spiral_vase",         py_get, nullptr, nullptr, (void *) &params_spiral_vase },
+    { "cff_infill_flow",     py_Parameters_get, nullptr, nullptr, EPTR(Parameters_CFF_INFILL_FLOW) },
+    { "cff_perimeter_flow",  py_Parameters_get, nullptr, nullptr, EPTR(Parameters_CFF_PERIMETER_FLOW) },
+    { "ext_mm3_per_mm",      py_Parameters_get, nullptr, nullptr, EPTR(Parameters_EXT_MM3_PER_MM) },
+    { "ext_perimeter_flow",  py_Parameters_get, nullptr, nullptr, EPTR(Parameters_EXT_PERIMETER_FLOW) },
+    { "layer_height",        py_Parameters_get, nullptr, nullptr, EPTR(Parameters_LAYER_HEIGHT) },
+    { "layer_id",            py_Parameters_get, nullptr, nullptr, EPTR(Parameters_LAYER_ID) },
+    { "mm3_per_mm",          py_Parameters_get, nullptr, nullptr, EPTR(Parameters_MM3_PER_MM) },
+    { "mm3_per_mm_overhang", py_Parameters_get, nullptr, nullptr, EPTR(Parameters_MM3_PER_MM_OVERHANG) },
+    { "overhang_flow",       py_Parameters_get, nullptr, nullptr, EPTR(Parameters_OVERHANG_FLOW) },
+    { "perimeter_flow",      py_Parameters_get, nullptr, nullptr, EPTR(Parameters_PERIMETER_FLOW) },
+    { "scaled_resolution",   py_Parameters_get, nullptr, nullptr, EPTR(Parameters_SCALED_RESOLUTION) },
+    { "solid_infill_flow",   py_Parameters_get, nullptr, nullptr, EPTR(Parameters_SOLID_INFILL_FLOW) },
+    { "spiral_vase",         py_Parameters_get, nullptr, nullptr, EPTR(Parameters_SPIRAL_VASE) },
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
