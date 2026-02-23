@@ -1,7 +1,5 @@
 /*
- * Copyright (C) 2020-2024 Ramiro Polla
- *
- * This file is part of FFmpeg.
+ * Copyright (C) 2020-2026 Ramiro Polla
  *
  * FFmpeg is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -19,10 +17,13 @@
  */
 
 /*********************************************************************/
-#include "libavutil/bprint.h"
-#include "libavutil/error.h"
-#include "libavutil/mem.h"
-#include "libavutil/script.h"
+#include <filesystem>
+#include <fstream>
+#include <optional>
+#include <vector>
+
+#include <boost/log/trivial.hpp>
+#include "PythonScript.hpp"
 
 /*********************************************************************/
 #ifdef _WIN32
@@ -33,40 +34,29 @@
 #endif
 
 /*********************************************************************/
-static const AVClass python_class = {
-    .class_name = "python",
-    .item_name  = av_default_item_name,
-    .version    = LIBAVUTIL_VERSION_INT,
-};
-
-/*********************************************************************/
 #ifdef _WIN32
-static char *dup_wchar_to_utf8(wchar_t *w)
+static std::string wchar_to_utf8(wchar_t *w)
 {
-    char *s = NULL;
-    int l = WideCharToMultiByte(CP_UTF8, 0, w, -1, 0, 0, 0, 0);
-    s = av_malloc(l);
-    if (s)
-        WideCharToMultiByte(CP_UTF8, 0, w, -1, s, l, 0, 0);
+    int l = WideCharToMultiByte(CP_UTF8, 0, w, -1, nullptr, 0, nullptr, nullptr);
+    std::string s(l - 1, '\0');
+    WideCharToMultiByte(CP_UTF8, 0, w, -1, s.data(), l, nullptr, nullptr);
     return s;
 }
 #endif
 
 static void *dlopen_python(void)
 {
-    void *libpython_so = NULL;
-    char *path = getenv("FFGLITCH_LIBPYTHON_PATH");
-    if ( path != NULL )
+    void *libpython_so = nullptr;
+    char *path = getenv("PRUSASLICER_LIBPYTHON_PATH");
+    if ( path != nullptr )
     {
-        av_log(NULL, AV_LOG_VERBOSE, "Trying to load libpython \"%s\" (from FFGLITCH_LIBPYTHON_PATH environment variable)...", path);
+        BOOST_LOG_TRIVIAL(info) << "Trying to load libpython \"" << path << "\" (from PRUSASLICER_LIBPYTHON_PATH environment variable)...";
 #if defined(_WIN32)
-        libpython_so = LoadLibraryExA(path, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+        libpython_so = LoadLibraryExA(path, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
 #else
         libpython_so = dlopen(path, RTLD_LAZY | RTLD_GLOBAL);
 #endif
-        if ( libpython_so == NULL )
-            av_log(NULL, AV_LOG_VERBOSE, " not");
-        av_log(NULL, AV_LOG_VERBOSE, " found\n");
+        BOOST_LOG_TRIVIAL(info) << ((libpython_so == nullptr) ? " not" : "") << " found";
     }
     else
     {
@@ -85,25 +75,20 @@ static void *dlopen_python(void)
             "Python/Python35/python3.dll",
         };
         wchar_t *appdata;
-        char *appdata_utf8;
-        if ( SHGetKnownFolderPath(&FOLDERID_UserProgramFiles, KF_FLAG_DEFAULT, NULL, &appdata) != 0 )
+        if ( SHGetKnownFolderPath(&FOLDERID_UserProgramFiles, KF_FLAG_DEFAULT, nullptr, &appdata) != 0 )
         {
-            av_log(NULL, AV_LOG_FATAL, "SHGetKnownFolderPath() failed\n");
-            return NULL;
+            BOOST_LOG_TRIVIAL(error) << "SHGetKnownFolderPath() failed";
+            return nullptr;
         }
-        appdata_utf8 = dup_wchar_to_utf8(appdata);
+        std::string appdata_utf8 = wchar_to_utf8(appdata);
         CoTaskMemFree(appdata);
-        for ( int i = 0; i < FF_ARRAY_ELEMS(paths) && (libpython_so == NULL); i++ )
+        for ( int i = 0; i < sizeof(paths) / sizeof(paths[0]) && (libpython_so == nullptr); i++ )
         {
-            char path[4096];
-            snprintf(path, sizeof(path), "%s/%s", appdata_utf8, paths[i]);
-            av_log(NULL, AV_LOG_VERBOSE, "Trying to load libpython \"%s\" ...", path);
-            libpython_so = LoadLibraryExA(path, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
-            if ( libpython_so == NULL )
-                av_log(NULL, AV_LOG_VERBOSE, " not");
-            av_log(NULL, AV_LOG_VERBOSE, " found\n");
+            std::string path = appdata_utf8 + "/" + paths[i];
+            BOOST_LOG_TRIVIAL(info) << "Trying to load libpython \"" << path << "\" ...";
+            libpython_so = LoadLibraryExA(path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+            BOOST_LOG_TRIVIAL(info) << ((libpython_so == nullptr) ? " not" : "") << " found";
         }
-        av_freep(&appdata_utf8);
 #else
         static const char *paths[] = {
 #if defined(__APPLE__)
@@ -143,14 +128,12 @@ static void *dlopen_python(void)
             "libpython3.5.so.1",
 #endif
         };
-        for ( size_t i = 0; i < FF_ARRAY_ELEMS(paths) && (libpython_so == NULL); i++ )
+        for ( size_t i = 0; i < sizeof(paths) / sizeof(paths[0]) && (libpython_so == nullptr); i++ )
         {
             const char *path = paths[i];
-            av_log(NULL, AV_LOG_VERBOSE, "Trying to load libpython \"%s\" ...", path);
+            BOOST_LOG_TRIVIAL(info) << "Trying to load libpython \"" << path << "\" ...";
             libpython_so = dlopen(path, RTLD_LAZY | RTLD_GLOBAL);
-            if ( libpython_so == NULL )
-                av_log(NULL, AV_LOG_VERBOSE, " not");
-            av_log(NULL, AV_LOG_VERBOSE, " found\n");
+            BOOST_LOG_TRIVIAL(info) << ((libpython_so == nullptr) ? " not" : "") << " found";
         }
 #endif
     }
@@ -226,11 +209,11 @@ static PyObject *array_of_ints_subscript(PyObject *self, PyObject *key)
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     size_t i = pyfuncs->PyLong_AsSize_t(key);
     if ( i == (size_t) -1 )
-        return NULL;
+        return nullptr;
     if ( i > _self->len )
     {
         pyfuncs->PyErr_SetString(py_ctx->PyExc_IndexError, "index out of range");
-        return NULL;
+        return nullptr;
     }
     return pyfuncs->PyLong_FromLong(_self->ptr[i]);
 }
@@ -260,43 +243,43 @@ static PyObject *array_of_ints_repr(PyObject *self)
     py_ArrayOfInts *_self = (py_ArrayOfInts *) self;
     FFPythonContext *py_ctx = _self->py_ctx;
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    AVBPrint bp;
+    std::string str;
     PyObject *ret;
     size_t len = _self->len;
     int32_t *ptr = _self->ptr;
-    av_bprint_init(&bp, 1, AV_BPRINT_SIZE_UNLIMITED);
-    av_bprint_chars(&bp, '[', 1);
+    str += '[';
     for ( size_t i = 0; i < len; i++ )
     {
         if ( i != 0 )
-            av_bprint_chars(&bp, ',', 1);
-        av_bprintf(&bp, "%d", ptr[i]);
+            str += ',';
+        str += ptr[i];
     }
-    av_bprint_chars(&bp, ']', 1);
-    ret = pyfuncs->PyUnicode_FromString(bp.str);
-    av_bprint_finalize(&bp, NULL);
+    str += ']';
+    ret = pyfuncs->PyUnicode_FromString(str.c_str());
     return ret;
 }
 
 static PyType_Slot py_ArrayOfInts_slots[] = {
-    { Py_mp_ass_subscript, array_of_ints_ass_subscript },
-    { Py_mp_length, array_of_ints_len },
-    { Py_mp_subscript, array_of_ints_subscript },
-    { Py_tp_repr, array_of_ints_repr },
+    { Py_mp_ass_subscript, (void *) array_of_ints_ass_subscript },
+    { Py_mp_length, (void *) array_of_ints_len },
+    { Py_mp_subscript, (void *) array_of_ints_subscript },
+    { Py_tp_repr, (void *) array_of_ints_repr },
     { 0, 0 },
 };
 
+#if 0
 static PyObject *new_ArrayOfInts(FFPythonContext *py_ctx, int32_t *ptr, size_t len)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    void *obj = pyfuncs->PyObject_Malloc(sizeof(py_ArrayOfInts) + (len * sizeof(int32_t)));
-    PyObject *py_obj = pyfuncs->PyObject_Init(obj, py_ctx->ArrayOfInts);
+    PyObject *obj = (PyObject *) pyfuncs->PyObject_Malloc(sizeof(py_ArrayOfInts) + (len * sizeof(int32_t)));
+    PyObject *py_obj = (PyObject *) pyfuncs->PyObject_Init(obj, py_ctx->ArrayOfInts);
     py_ArrayOfInts *py_arr = (py_ArrayOfInts *) py_obj;
     py_arr->py_ctx = py_ctx;
     py_arr->len = len;
     memcpy(py_arr->ptr, ptr, len * sizeof(int32_t));
     return py_obj;
 }
+#endif
 
 static PyType_Spec ArrayOfInts_spec = {
     "ArrayOfInts",
@@ -307,6 +290,7 @@ static PyType_Spec ArrayOfInts_spec = {
 };
 
 /*********************************************************************/
+#if 0
 static size_t uint8carray_len(PyObject *self)
 {
     py_Uint8FFPtr *_self = (py_Uint8FFPtr *) self;
@@ -320,11 +304,11 @@ static PyObject *uint8carray_subscript(PyObject *self, PyObject *key)
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     size_t i = pyfuncs->PyLong_AsSize_t(key);
     if ( i == (size_t) -1 )
-        return NULL;
+        return nullptr;
     if ( i > _self->len )
     {
         pyfuncs->PyErr_SetString(py_ctx->PyExc_IndexError, "index out of range");
-        return NULL;
+        return nullptr;
     }
     return pyfuncs->PyLong_FromLong(_self->ptr[i]);
 }
@@ -377,8 +361,10 @@ static PyType_Spec Uint8FFPtr_spec = {
     Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
     py_Uint8FFPtr_slots
 };
+#endif
 
 /*********************************************************************/
+#if 0
 static PyType_Slot py_Opaque_slots[] = {
     { 0, 0 },
 };
@@ -401,79 +387,51 @@ static PyType_Spec Opaque_spec = {
     Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
     py_Opaque_slots
 };
-
-/*********************************************************************/
-static PyObject *py_aoi_cache_get(FFPythonContext *py_ctx, int32_t *array_of_ints, size_t len)
-{
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    PyObject *py_obj;
-    if ( py_ctx->aoi_cache_offset[len] == py_ctx->aoi_cache_len[len] )
-    {
-        GROW_ARRAY(py_ctx->aoi_cache[len], py_ctx->aoi_cache_len[len]);
-        py_obj = new_ArrayOfInts(py_ctx, array_of_ints, len);
-        py_ctx->aoi_cache[len][py_ctx->aoi_cache_offset[len]++] = py_obj;
-    }
-    else
-    {
-        py_ArrayOfInts *py_arr;
-        int32_t *ptr;
-        py_obj = py_ctx->aoi_cache[len][py_ctx->aoi_cache_offset[len]++];
-        py_arr = (py_ArrayOfInts *) py_obj;
-        ptr = py_arr->ptr;
-        for ( size_t i = 0; i < len; i++ )
-            ptr[i] = array_of_ints[i];
-    }
-    pyfuncs->Py_IncRef(py_obj);
-    return py_obj;
-}
+#endif
 
 /*********************************************************************/
 int ff_python_call_func(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    PyObject *py_args;
-    PyObject *pyret;
-    FFPythonObject **argv = NULL;
-    int argc = 0;
+    std::vector<FFPythonObject *> argv;
     int ret = 0;
     while ( 42 )
     {
         FFPythonObject *arg = va_arg(vl, FFPythonObject *);
-        if ( arg == NULL )
+        if ( arg == nullptr )
             break;
-        GROW_ARRAY(argv, argc);
-        argv[argc-1] = arg;
+        argv.push_back(arg);
     }
-    py_args = pyfuncs->PyTuple_New(argc);
-    for ( size_t i = 0; i < argc; i++ )
+    PyObject *py_args = pyfuncs->PyTuple_New(argv.size());
+    for ( size_t i = 0; i < argv.size(); i++ )
     {
         pyfuncs->Py_IncRef(argv[i]);
         pyfuncs->PyTuple_SetItem(py_args, i, argv[i]);
     }
-    pyret = pyfuncs->PyObject_CallFunction((PyObject *) py_func, "O", py_args);
+    PyObject *pyret = pyfuncs->PyObject_CallFunction((PyObject *) py_func, "O", py_args);
     pyfuncs->Py_DecRef(py_args);
-    if ( pyret == NULL )
+    if ( pyret == nullptr )
     {
         pyfuncs->PyErr_Print();
         ret = -1;
     }
     else
     {
-        if ( ppy_ret != NULL )
+        if ( ppy_ret != nullptr )
             *ppy_ret = (FFPythonObject *) pyret;
         else
             pyfuncs->Py_DecRef(pyret);
     }
-    av_free(argv);
     return ret;
 }
 
+#if 0
 /*********************************************************************/
 static PyObject *python_from_json(FFPythonContext *py_ctx, json_t *jso)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    PyObject *val = NULL;
-    if ( jso == NULL )
+    PyObject *val = nullptr;
+    if ( jso == nullptr )
         return Py_None_New(py_ctx);
     switch ( JSON_TYPE(jso->flags) )
     {
@@ -506,50 +464,7 @@ static PyObject *python_from_json(FFPythonContext *py_ctx, json_t *jso)
         {
             size_t len = json_array_length(jso);
             int32_t *array_of_ints = jso->array_of_ints;
-            if ( len < MAX_AOI_CACHE_LEN && (py_ctx->flags & FFSCRIPT_FLAGS_AOI_CACHE) != 0 )
-                val = py_aoi_cache_get(py_ctx, array_of_ints, len);
-            else
-                val = new_ArrayOfInts(py_ctx, array_of_ints, len);
-        }
-        break;
-    case JSON_TYPE_MV_2DARRAY:
-        {
-            json_mv2darray_t *mv2d = jso->mv2darray;
-            const size_t width = mv2d->width;
-            const size_t height = mv2d->height;
-            const uint8_t *nb_blocks_array = mv2d->nb_blocks_array;
-            val = pyfuncs->PyList_New(height);
-            for ( size_t i = 0; i < height; i++ )
-            {
-                PyObject *val_i = pyfuncs->PyList_New(width);
-                for ( size_t j = 0; j < width; j++ )
-                {
-                    size_t idx = i * width + j;
-                    uint8_t nb_blocks = nb_blocks_array[idx];
-                    PyObject *val_j;
-                    if ( nb_blocks == 0 )
-                    {
-                        val_j = Py_None_New(py_ctx);
-                    }
-                    else if ( nb_blocks == 1 )
-                    {
-                        int32_t *mv = &mv2d->mvs[0][idx << 1];
-                        val_j = py_aoi_cache_get(py_ctx, mv, 2);
-                    }
-                    else
-                    {
-                        val_j = pyfuncs->PyList_New(nb_blocks);
-                        for ( size_t k = 0; k < nb_blocks; k++ )
-                        {
-                            int32_t *mv = &mv2d->mvs[k][idx << 1];
-                            PyObject *val_k = py_aoi_cache_get(py_ctx, mv, 2);
-                            pyfuncs->PyList_SetItem(val_j, k, val_k);
-                        }
-                    }
-                    pyfuncs->PyList_SetItem(val_i, j, val_j);
-                }
-                pyfuncs->PyList_SetItem(val, i, val_i);
-            }
+            val = new_ArrayOfInts(py_ctx, array_of_ints, len);
         }
         break;
     case JSON_TYPE_STRING:
@@ -565,11 +480,13 @@ static PyObject *python_from_json(FFPythonContext *py_ctx, json_t *jso)
         val = pyfuncs->PyBool_FromLong(jso->val);
         break;
     }
-    if ( val == NULL )
+    if ( val == nullptr )
         val = Py_None_New(py_ctx);
     return val;
 }
+#endif
 
+#if 0
 /*********************************************************************/
 static json_t *python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, PyObject *val)
 {
@@ -577,7 +494,7 @@ static json_t *python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, PyObjec
     if ( val->ob_type == py_ctx->PyLong_Type )
         return json_int_new(jctx, pyfuncs->PyLong_AsLongLong(val));
     if ( val->ob_type == py_ctx->PyUnicode_Type )
-        return json_string_new(jctx, pyfuncs->PyUnicode_AsUTF8AndSize(val, NULL));
+        return json_string_new(jctx, pyfuncs->PyUnicode_AsUTF8AndSize(val, nullptr));
     if ( val->ob_type == py_ctx->PyBool_Type )
         return json_bool_new(jctx, (val == py_ctx->Py_True));
     if ( val->ob_type == py_ctx->ArrayOfInts )
@@ -638,76 +555,89 @@ static json_t *python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, PyObjec
         size_t pos = 0;
         while ( pyfuncs->PyDict_Next(val, &pos, &key, &value) )
         {
-            const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(key, NULL);
+            const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(key, nullptr);
             json_object_add(object, str, python_to_json(jctx, py_ctx, value));
         }
         json_object_done(jctx, object);
         return object;
     }
-    return NULL;
+    return nullptr;
+}
+#endif
+
+/*********************************************************************/
+static std::optional<std::string> script_read_file(const char *script_fname)
+{
+    std::ifstream f(std::filesystem::u8path(script_fname), std::ios::binary);
+    if ( !f )
+        return std::nullopt;
+    std::string buf;
+    f.seekg(0, std::ios::end);
+    buf.resize(f.tellg());
+    f.seekg(0);
+    f.read(buf.data(), buf.size());
+    return buf;
 }
 
 /*********************************************************************/
 FFPythonContext *ff_python_init(const char *script_fname, int flags)
 {
-    FFPythonContext *py_ctx = av_mallocz(sizeof(FFPythonContext));
+    FFPythonContext *py_ctx = new FFPythonContext();
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     PyObject *pysrc;
     PyObject *builtins;
-    uint8_t *buf = NULL;
-    size_t len;
-    int ret = AVERROR(EINVAL);
+    std::optional<std::string> buf;
+    int ret = EINVAL;
 
     /* init context */
-    py_ctx->class = &python_class;
     py_ctx->script_fname = script_fname;
     py_ctx->script_is_py = 1;
     py_ctx->flags = flags;
 
     py_ctx->libpython_so = dlopen_python();
-    if ( py_ctx->libpython_so == NULL )
+    if ( py_ctx->libpython_so == nullptr )
     {
-        av_log(py_ctx, AV_LOG_FATAL, "Could not find libpython in the usual places.\n");
-        av_log(py_ctx, AV_LOG_FATAL, "Try specifying the path to libpython using the FFGLITCH_LIBPYTHON_PATH environment variable.\n");
+        BOOST_LOG_TRIVIAL(error) << "Could not find libpython in the usual places.";
+        BOOST_LOG_TRIVIAL(error) << "Try specifying the path to libpython using the PRUSASLICER_LIBPYTHON_PATH environment variable.";
         goto end;
     }
 
     if ( !dlsyms_python(&py_ctx->pyfuncs, py_ctx->libpython_so) )
     {
-        av_log(py_ctx, AV_LOG_FATAL, "Could not load all necessary functions from libpython.\n");
+        BOOST_LOG_TRIVIAL(error) << "Could not load all necessary functions from libpython.";
         goto end;
     }
 
     /* load file */
-    buf = ff_script_read_file(script_fname, &len);
-    if ( buf == NULL )
+    buf = script_read_file(script_fname);
+    if ( !buf )
     {
-        av_log(py_ctx, AV_LOG_FATAL, "Could not open script file %s\n", script_fname);
+        BOOST_LOG_TRIVIAL(error) << "Could not open script file " << script_fname;
         goto end;
     }
 
     pyfuncs->Py_Initialize();
 
-    pysrc = pyfuncs->Py_CompileString((const char *) buf, script_fname, Py_file_input);
-    if ( pysrc == NULL )
+    pysrc = pyfuncs->Py_CompileString(buf->c_str(), script_fname, Py_file_input);
+    if ( pysrc == nullptr )
     {
-        av_log(py_ctx, AV_LOG_FATAL, "Could not compile script file %s\n", script_fname);
+        BOOST_LOG_TRIVIAL(error) << "Could not compile script file " << script_fname;
         pyfuncs->PyErr_Print();
         goto end;
     }
 
     py_ctx->numpy = pyfuncs->PyImport_ImportModule("numpy");
-    if ( py_ctx->numpy == NULL )
+    if ( py_ctx->numpy == nullptr )
     {
-        av_log(py_ctx, AV_LOG_FATAL, "Could not import numpy\n");
+        BOOST_LOG_TRIVIAL(error) << "Could not import numpy";
         pyfuncs->PyErr_Print();
         goto end;
     }
 
-    py_ctx->module = pyfuncs->PyImport_ExecCodeModule("ffglitch", pysrc);
-    if ( py_ctx->module == NULL )
+    py_ctx->_module = pyfuncs->PyImport_ExecCodeModule("ffglitch", pysrc);
+    if ( py_ctx->_module == nullptr )
     {
-        av_log(py_ctx, AV_LOG_FATAL, "Could not eval script file %s\n", script_fname);
+        BOOST_LOG_TRIVIAL(error) << "Could not eval script file " << script_fname;
         pyfuncs->PyErr_Print();
         goto end;
     }
@@ -715,10 +645,10 @@ FFPythonContext *ff_python_init(const char *script_fname, int flags)
 
     /* custom ffglitch types */
     py_ctx->ArrayOfInts    = pyfuncs->PyType_FromSpec(&ArrayOfInts_spec);
-    py_ctx->Opaque         = pyfuncs->PyType_FromSpec(&Opaque_spec);
-    py_ctx->Uint8FFPtr     = pyfuncs->PyType_FromSpec(&Uint8FFPtr_spec);
-    py_ctx->new_Opaque     = new_Opaque;
-    py_ctx->new_Uint8FFPtr = new_Uint8FFPtr;
+    // py_ctx->Opaque         = pyfuncs->PyType_FromSpec(&Opaque_spec);
+    // py_ctx->Uint8FFPtr     = pyfuncs->PyType_FromSpec(&Uint8FFPtr_spec);
+    // py_ctx->new_Opaque     = new_Opaque;
+    // py_ctx->new_Uint8FFPtr = new_Uint8FFPtr;
 
     builtins = pyfuncs->PyEval_GetBuiltins();
     py_ctx->PyBool_Type      = pyfuncs->PyDict_GetItemString(builtins, "bool");
@@ -737,10 +667,10 @@ FFPythonContext *ff_python_init(const char *script_fname, int flags)
     ret = 0;
 
 end:
-    av_free(buf);
-
-    if ( ret != 0 )
-        av_freep(&py_ctx);
+    if ( ret != 0 ) {
+        delete py_ctx;
+        py_ctx = nullptr;
+    }
 
     return py_ctx;
 }
@@ -751,52 +681,42 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
     FFPythonContext *py_ctx = *ppy_ctx;
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
 
-    /* free array_of_ints cache */
-    for ( size_t i = 0; i < MAX_AOI_CACHE_LEN; i++ )
-    {
-        for ( size_t j = 0; j < py_ctx->aoi_cache_len[i]; j++ )
-            pyfuncs->Py_DecRef(py_ctx->aoi_cache[i][j]);
-        av_freep(&py_ctx->aoi_cache[i]);
-    }
-
     /* TODO atomic count */
     pyfuncs->Py_Finalize();
     dlclose(py_ctx->libpython_so);
-    av_freep(ppy_ctx);
+    delete py_ctx;
+    *ppy_ctx = nullptr;
 }
 
 /*********************************************************************/
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    PyObject *py_func = pyfuncs->PyObject_GetAttrString(py_ctx->module, func_name);
-    if ( py_func == NULL
+    PyObject *py_func = pyfuncs->PyObject_GetAttrString(py_ctx->_module, func_name);
+    if ( py_func == nullptr
       || !pyfuncs->PyCallable_Check(py_func) )
     {
         if ( required )
         {
-            av_log(py_ctx, AV_LOG_FATAL, "Could not find function %s() in %s\n", func_name, py_ctx->script_fname);
+            BOOST_LOG_TRIVIAL(error) << "Could not find function " << func_name << "() in " << py_ctx->script_fname;
             pyfuncs->PyErr_Print();
         }
         else
         {
             pyfuncs->PyErr_Clear();
         }
-        if ( py_func != NULL )
+        if ( py_func != nullptr )
             pyfuncs->Py_DecRef(py_func);
-        py_func = NULL;
+        py_func = nullptr;
     }
     return (FFPythonObject *) py_func;
 }
 
+#if 0
 /*********************************************************************/
 FFPythonObject *ff_python_from_json(FFPythonContext *py_ctx, json_t *jso)
 {
-    PyObject *py_obj;
-    if ( (py_ctx->flags & FFSCRIPT_FLAGS_AOI_CACHE) != 0 )
-        memset(py_ctx->aoi_cache_offset, 0x00, sizeof(py_ctx->aoi_cache_offset));
-    py_obj = python_from_json(py_ctx, jso);
-    return (FFPythonObject *) py_obj;
+    return (FFPythonObject *) python_from_json(py_ctx, jso);
 }
 
 /*********************************************************************/
@@ -804,6 +724,7 @@ json_t *ff_python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, FFPythonObj
 {
     return python_to_json(jctx, py_ctx, (PyObject *) val);
 }
+#endif
 
 /*********************************************************************/
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj)

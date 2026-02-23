@@ -1,7 +1,5 @@
 /*
- * Copyright (C) 2020-2024 Ramiro Polla
- *
- * This file is part of FFmpeg.
+ * Copyright (C) 2020-2026 Ramiro Polla
  *
  * FFmpeg is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -25,8 +23,7 @@
 #include <stdarg.h>
 
 /*********************************************************************/
-#include "libavutil/json.h"
-#include "libavutil/log.h"
+// #include "libavutil/json.h"
 
 /*********************************************************************/
 #define Py_single_input 256
@@ -75,7 +72,7 @@ typedef struct {
 
 typedef struct PythonFunctions {
     PyObject   *(*PyBool_FromLong)(long v);
-    PyObject   *(*PyCFunction_NewEx)(PyMethodDef *ml, PyObject *self, PyObject *module);
+    PyObject   *(*PyCFunction_NewEx)(PyMethodDef *ml, PyObject *self, PyObject *_module);
     int         (*PyCallable_Check)(PyObject *o);
     PyObject   *(*PyDict_GetItemString)(PyObject *p, const char *key);
     PyObject   *(*PyDict_New)(void);
@@ -98,7 +95,7 @@ typedef struct PythonFunctions {
     size_t      (*PyLong_AsSize_t)(PyObject *obj);
     PyObject   *(*PyLong_FromLong)(long v);
     PyObject   *(*PyLong_FromLongLong)(long long v);
-    PyObject   *(*PyModule_GetDict)(PyObject *module);
+    PyObject   *(*PyModule_GetDict)(PyObject *_module);
     PyObject   *(*PyObject_CallFunction)(PyObject *callable, const char *format, ...);
     PyObject   *(*PyObject_GetAttrString)(PyObject *o, const char *attr_name);
     PyObject   *(*PyObject_Init)(PyObject *op, PyObject *type);
@@ -121,7 +118,6 @@ typedef struct PythonFunctions {
 /*********************************************************************/
 typedef struct FFPythonContext {
     /* common from FFScriptContext */
-    const AVClass *class;
     const char *script_fname;
     int script_is_py;
     int script_is_js;
@@ -150,14 +146,9 @@ typedef struct FFPythonContext {
     PyObject *(*new_Uint8FFPtr)(struct FFPythonContext *, size_t, void *);
     PyObject *(*new_Opaque)(struct FFPythonContext *, void *);
 
-    PyObject *module;
+    PyObject *_module;
     PyObject *numpy;
 
-    /* array_of_ints cache */
-#define MAX_AOI_CACHE_LEN 256
-    PyObject **aoi_cache[MAX_AOI_CACHE_LEN];
-    int aoi_cache_len[MAX_AOI_CACHE_LEN];
-    int aoi_cache_offset[MAX_AOI_CACHE_LEN];
 } FFPythonContext;
 
 typedef PyObject FFPythonObject;
@@ -184,8 +175,11 @@ void ff_python_uninit(FFPythonContext **ppy_ctx);
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required);
 int ff_python_call_func(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl);
 
+#if 0
 FFPythonObject *ff_python_from_json(FFPythonContext *py_ctx, json_t *jso);
 json_t *ff_python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, FFPythonObject *val);
+#endif
+
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj);
 
 /*********************************************************************/
