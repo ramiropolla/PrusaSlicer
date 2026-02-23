@@ -38,6 +38,7 @@
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/libslic3r.h"
 #include "LayerRegion.hpp"
+#include "PythonScript.hpp"
 
 namespace Slic3r {
 
@@ -137,10 +138,16 @@ void LayerRegion::make_perimeters(
     // Cache for offsetted lower_slices
     Polygons          lower_layer_polygons_cache;
 
+    const Print *print = this->layer()->object()->print();
+    FFPythonContext *py_ctx = print->py_ctx();
+    FFPythonObject  *py_func_dummy = print->py_func_dummy();
+
     for (const Surface &surface : slices) {
         auto perimeters_begin      = uint32_t(m_perimeters.size());
         auto gap_fills_begin       = uint32_t(m_thin_fills.size());
         auto fill_expolygons_begin = uint32_t(fill_expolygons.size());
+        if (py_ctx != nullptr && py_func_dummy != nullptr)
+            ff_python_call_func(py_ctx, nullptr, py_func_dummy, nullptr);
         if (this->layer()->object()->config().perimeter_generator.value == PerimeterGeneratorType::Arachne && !spiral_vase)
             PerimeterGenerator::process_arachne(
                 // input:

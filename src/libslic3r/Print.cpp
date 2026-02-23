@@ -905,6 +905,29 @@ void Print::process()
 
     BOOST_LOG_TRIVIAL(info) << "Starting the slicing process." << log_memory_info();
 
+    struct PyGuard {
+        FFPythonContext *&ctx;
+        FFPythonObject  *&func;
+        PyGuard(FFPythonContext *&ctx, FFPythonObject *&func, const char *script_fname)
+            : ctx(ctx), func(func)
+        {
+            if (script_fname == nullptr || script_fname[0] == '\0')
+                return;
+            ctx = ff_python_init(script_fname);
+            if (ctx == nullptr)
+                BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_init failed).";
+            else
+                func = ff_python_get_func(ctx, "dummy", 1);
+        }
+        ~PyGuard() {
+            if (func != nullptr)
+                ff_python_free_obj(ctx, func);
+            func = nullptr;
+            if (ctx != nullptr)
+                ff_python_uninit(&ctx);
+        }
+    } py_guard{m_py_ctx, m_py_func_dummy, "/tmp/hello_world.py"};
+
     tbb::parallel_for(tbb::blocked_range<size_t>(0, m_objects.size(), 1), [this](const tbb::blocked_range<size_t> &range) {
         for (size_t idx = range.begin(); idx < range.end(); ++idx) {
             m_objects[idx]->make_perimeters();

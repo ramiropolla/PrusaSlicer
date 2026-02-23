@@ -47,6 +47,8 @@
 #include <set>
 #include <tcbspan/span.hpp>
 
+#include "PythonScript.hpp"
+
 namespace Slic3r {
 
 class GCodeGenerator;
@@ -677,6 +679,10 @@ public:
     const PrintStatistics&      print_statistics() const { return m_print_statistics; }
     PrintStatistics&            print_statistics() { return m_print_statistics; }
 
+    // Python scripting context, valid only during process().
+    FFPythonContext    *py_ctx()        const { return m_py_ctx; }
+    FFPythonObject     *py_func_dummy() const { return m_py_func_dummy; }
+
     // Wipe tower support.
     bool                        has_wipe_tower() const;
     const WipeTowerData&        wipe_tower_data(size_t extruders_cnt = 0) const;
@@ -750,6 +756,9 @@ private:
 
     ConflictResultOpt m_conflict_result;
     std::optional<std::pair<std::string, std::string>> m_sequential_collision_detected; // names of objects (hit first when printing second)
+
+    FFPythonContext *m_py_ctx        = nullptr;
+    FFPythonObject  *m_py_func_dummy = nullptr;
 };
 
 } /* slic3r_Print_hpp_ */
