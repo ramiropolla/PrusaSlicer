@@ -34,7 +34,16 @@ typedef struct {
 static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow);
 
 /*********************************************************************/
-enum FlowField { Flow_BRIDGE, Flow_HEIGHT, Flow_NOZZLE_DIAMETER, Flow_SPACING, Flow_WIDTH };
+enum FlowField {
+    Flow_WIDTH,
+    Flow_SCALED_WIDTH,
+    Flow_HEIGHT,
+    Flow_SPACING,
+    Flow_SCALED_SPACING,
+    Flow_NOZZLE_DIAMETER,
+    Flow_BRIDGE,
+    Flow_MM3_PER_MM,
+};
 
 static PyObject *py_Flow_get(PyObject *self, void *closure)
 {
@@ -42,21 +51,27 @@ static PyObject *py_Flow_get(PyObject *self, void *closure)
     FFPythonContext *c = s->py_ctx;
     const Flow *flow = (const Flow *) s->ptr;
     switch ((FlowField)(intptr_t) closure) {
-    case Flow_BRIDGE:          return c->pyfuncs.PyBool_FromLong  (flow->bridge());
-    case Flow_HEIGHT:          return c->pyfuncs.PyFloat_FromDouble(flow->height());
-    case Flow_NOZZLE_DIAMETER: return c->pyfuncs.PyFloat_FromDouble(flow->nozzle_diameter());
-    case Flow_SPACING:         return c->pyfuncs.PyFloat_FromDouble(flow->spacing());
     case Flow_WIDTH:           return c->pyfuncs.PyFloat_FromDouble(flow->width());
+    case Flow_SCALED_WIDTH:    return c->pyfuncs.PyLong_FromLong   (flow->scaled_width());
+    case Flow_HEIGHT:          return c->pyfuncs.PyFloat_FromDouble(flow->height());
+    case Flow_SPACING:         return c->pyfuncs.PyFloat_FromDouble(flow->spacing());
+    case Flow_SCALED_SPACING:  return c->pyfuncs.PyLong_FromLong   (flow->scaled_spacing());
+    case Flow_NOZZLE_DIAMETER: return c->pyfuncs.PyFloat_FromDouble(flow->nozzle_diameter());
+    case Flow_BRIDGE:          return c->pyfuncs.PyBool_FromLong   (flow->bridge());
+    case Flow_MM3_PER_MM:      return c->pyfuncs.PyFloat_FromDouble(flow->mm3_per_mm());
     }
     return nullptr;
 }
 
 static PyGetSetDef py_Flow_getset[] = {
-    { "bridge",          py_Flow_get, nullptr, nullptr, EPTR(Flow_BRIDGE) },
-    { "height",          py_Flow_get, nullptr, nullptr, EPTR(Flow_HEIGHT) },
-    { "nozzle_diameter", py_Flow_get, nullptr, nullptr, EPTR(Flow_NOZZLE_DIAMETER) },
-    { "spacing",         py_Flow_get, nullptr, nullptr, EPTR(Flow_SPACING) },
     { "width",           py_Flow_get, nullptr, nullptr, EPTR(Flow_WIDTH) },
+    { "scaled_width",    py_Flow_get, nullptr, nullptr, EPTR(Flow_SCALED_WIDTH) },
+    { "height",          py_Flow_get, nullptr, nullptr, EPTR(Flow_HEIGHT) },
+    { "spacing",         py_Flow_get, nullptr, nullptr, EPTR(Flow_SPACING) },
+    { "scaled_spacing",  py_Flow_get, nullptr, nullptr, EPTR(Flow_SCALED_SPACING) },
+    { "nozzle_diameter", py_Flow_get, nullptr, nullptr, EPTR(Flow_NOZZLE_DIAMETER) },
+    { "bridge",          py_Flow_get, nullptr, nullptr, EPTR(Flow_BRIDGE) },
+    { "mm3_per_mm",      py_Flow_get, nullptr, nullptr, EPTR(Flow_MM3_PER_MM) },
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
