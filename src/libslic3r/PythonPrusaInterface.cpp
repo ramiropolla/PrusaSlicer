@@ -935,8 +935,6 @@ static PyObject *new_py_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *ex
 }
 
 /*********************************************************************/
-// Surface: wraps const Surface *, exposes all fields and predicate methods.
-// Order matches Surface class declaration order in Surface.hpp.
 static py_getset<Surface, 15> py_Surface_getset = {
     "Surface",
     py_get_field<Surface, int>        { "surface_type",     [](auto *self)          { return (int) self->surface_type; } },
@@ -957,7 +955,6 @@ static py_getset<Surface, 15> py_Surface_getset = {
 };
 
 /*********************************************************************/
-// Order matches PerimeterGenerator::Parameters field declaration order.
 using PS_Parameters = PerimeterGenerator::Parameters;
 
 static py_getset<PS_Parameters, 16> py_Parameters_getset = {
