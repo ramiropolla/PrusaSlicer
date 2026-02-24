@@ -124,6 +124,18 @@ struct py_getset {
         return py_repr_from_getset(self, _self->getset, _self->type_name);
     }
 
+    PyObject *py_new(FFPythonContext *py_ctx, const T *self)
+    {
+        PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+        py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
+        pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_FlowType);
+        obj->py_ctx = py_ctx;
+        obj->ptr = self;
+        obj->type_name = m_spec.name;
+        obj->getset = m_getset;
+        return (PyObject *) obj;
+    }
+
     template <typename RT>
     void add_field(size_t i, const py_get_field<T, RT> &field)
     {
@@ -157,8 +169,6 @@ struct py_getset {
 };
 
 /*********************************************************************/
-static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow);
-static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRegionConfig *config);
 static PyObject *new_py_PrintObjectConfig(FFPythonContext *py_ctx, const PrintObjectConfig *config);
 static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *config);
 static PyObject *new_py_Polygon(FFPythonContext *py_ctx, const Polygon *polygon);
@@ -179,18 +189,6 @@ static py_getset<Flow, 9> py_Flow_getset = {
     py_get_field<Flow, double> { "mm3_per_mm",                   [](auto *self) { return self->mm3_per_mm(); } },
     py_get_field<Flow, int>    { "scaled_elephant_foot_spacing", [](auto *self) { return self->scaled_elephant_foot_spacing(); } },
 };
-
-static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow)
-{
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_FlowType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = flow;
-    obj->type_name = py_Flow_getset.m_spec.name;
-    obj->getset = py_Flow_getset.m_getset;
-    return (PyObject *) obj;
-}
 
 /*********************************************************************/
 static py_getset<PrintRegionConfig, 76> py_PrintRegionConfig_getset = {
@@ -272,18 +270,6 @@ static py_getset<PrintRegionConfig, 76> py_PrintRegionConfig_getset = {
     py_get_field<PrintRegionConfig, double> { "cff_infill_speed",                              [](auto *self) { return self->cff_infill_speed.value; } },
     py_get_field<PrintRegionConfig, double> { "cff_infill_extrusion_width",                    [](auto *self) { return self->cff_infill_extrusion_width.value; } },
 };
-
-static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRegionConfig *config)
-{
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PrintRegionConfigType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = config;
-    obj->type_name = py_PrintRegionConfig_getset.m_spec.name;
-    obj->getset = py_PrintRegionConfig_getset.m_getset;
-    return (PyObject *) obj;
-}
 
 /*********************************************************************/
 static py_getset<PrintObjectConfig, 70> py_PrintObjectConfig_getset = {
@@ -1057,13 +1043,13 @@ static PyObject *py_Parameters_get(PyObject *self, void *closure)
     switch ((ParametersField)(intptr_t) closure) {
     case Parameters_LAYER_HEIGHT:        return c->pyfuncs.PyFloat_FromDouble(params->layer_height);
     case Parameters_LAYER_ID:            return c->pyfuncs.PyLong_FromLong   (params->layer_id);
-    case Parameters_PERIMETER_FLOW:      return new_py_Flow(c, &params->perimeter_flow);
-    case Parameters_EXT_PERIMETER_FLOW:  return new_py_Flow(c, &params->ext_perimeter_flow);
-    case Parameters_OVERHANG_FLOW:       return new_py_Flow(c, &params->overhang_flow);
-    case Parameters_SOLID_INFILL_FLOW:   return new_py_Flow(c, &params->solid_infill_flow);
-    case Parameters_CFF_PERIMETER_FLOW:  return new_py_Flow(c, &params->cff_perimeter_flow);
-    case Parameters_CFF_INFILL_FLOW:     return new_py_Flow(c, &params->cff_infill_flow);
-    case Parameters_CONFIG:              return new_py_PrintRegionConfig(c, &params->config);
+    case Parameters_PERIMETER_FLOW:      return py_Flow_getset.py_new(c, &params->perimeter_flow);
+    case Parameters_EXT_PERIMETER_FLOW:  return py_Flow_getset.py_new(c, &params->ext_perimeter_flow);
+    case Parameters_OVERHANG_FLOW:       return py_Flow_getset.py_new(c, &params->overhang_flow);
+    case Parameters_SOLID_INFILL_FLOW:   return py_Flow_getset.py_new(c, &params->solid_infill_flow);
+    case Parameters_CFF_PERIMETER_FLOW:  return py_Flow_getset.py_new(c, &params->cff_perimeter_flow);
+    case Parameters_CFF_INFILL_FLOW:     return py_Flow_getset.py_new(c, &params->cff_infill_flow);
+    case Parameters_CONFIG:              return py_PrintRegionConfig_getset.py_new(c, &params->config);
     case Parameters_OBJECT_CONFIG:       return new_py_PrintObjectConfig(c, &params->object_config);
     case Parameters_PRINT_CONFIG:        return new_py_PrintConfig(c, &params->print_config);
     case Parameters_SPIRAL_VASE:         return c->pyfuncs.PyBool_FromLong   (params->spiral_vase);
