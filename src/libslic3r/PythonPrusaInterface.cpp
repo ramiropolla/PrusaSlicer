@@ -87,6 +87,10 @@ struct py_get_field {
     {
         return pyfuncs->PyBool_FromLong(val);
     }
+    static PyObject *convert_to_PyObject(PythonFunctions *pyfuncs, const char *val)
+    {
+        return pyfuncs->PyUnicode_FromString(val);
+    }
 
     static PyObject *py_get_fn(PyObject *self, void *closure)
     {
@@ -362,29 +366,37 @@ static py_getset<PrintObjectConfig, 70> py_PrintObjectConfig_getset = {
 
 
 /*********************************************************************/
-// PrintConfig scalar fields only (arrays, strings, and points are omitted).
-// Order: GCodeConfig fields first, then PrintConfig's own fields.
-static py_getset<PrintConfig, 84> py_PrintConfig_getset = {
+// PrintConfig scalar fields, plus strings. Arrays and points are omitted.
+// Order: GCodeConfig fields first, then PrintConfig's own fields (declaration order).
+static py_getset<PrintConfig, 103> py_PrintConfig_getset = {
     "PrintConfig",
     // GCodeConfig
     py_get_field<PrintConfig, int>    { "arc_fitting",                                  [](auto *self) { return (int) self->arc_fitting.value; } },
     py_get_field<PrintConfig, bool>   { "autoemit_temperature_commands",                [](auto *self) { return self->autoemit_temperature_commands.value; } },
-    py_get_field<PrintConfig, int>    { "bed_temperature_extruder",                     [](auto *self) { return self->bed_temperature_extruder.value; } },
-    py_get_field<PrintConfig, bool>   { "binary_gcode",                                 [](auto *self) { return self->binary_gcode.value; } },
-    py_get_field<PrintConfig, bool>   { "gcode_deterministic",                          [](auto *self) { return self->gcode_deterministic.value; } },
+    py_get_field<PrintConfig, int>        { "bed_temperature_extruder",                     [](auto *self) { return self->bed_temperature_extruder.value; } },
+    py_get_field<PrintConfig, const char*>{ "before_layer_gcode",                           [](auto *self) { return self->before_layer_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "between_objects_gcode",                        [](auto *self) { return self->between_objects_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, bool>       { "binary_gcode",                                 [](auto *self) { return self->binary_gcode.value; } },
+    py_get_field<PrintConfig, const char*>{ "end_gcode",                                    [](auto *self) { return self->end_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "extrusion_axis",                               [](auto *self) { return self->extrusion_axis.value.c_str(); } },
+    py_get_field<PrintConfig, bool>       { "gcode_deterministic",                          [](auto *self) { return self->gcode_deterministic.value; } },
     py_get_field<PrintConfig, bool>   { "gcode_annotations",                            [](auto *self) { return self->gcode_annotations.value; } },
-    py_get_field<PrintConfig, bool>   { "gcode_comments",                               [](auto *self) { return self->gcode_comments.value; } },
-    py_get_field<PrintConfig, int>    { "gcode_flavor",                                 [](auto *self) { return (int) self->gcode_flavor.value; } },
-    py_get_field<PrintConfig, int>    { "gcode_label_objects",                          [](auto *self) { return (int) self->gcode_label_objects.value; } },
-    py_get_field<PrintConfig, double> { "max_print_speed",                              [](auto *self) { return self->max_print_speed.value; } },
+    py_get_field<PrintConfig, bool>       { "gcode_comments",                               [](auto *self) { return self->gcode_comments.value; } },
+    py_get_field<PrintConfig, int>        { "gcode_flavor",                                 [](auto *self) { return (int) self->gcode_flavor.value; } },
+    py_get_field<PrintConfig, int>        { "gcode_label_objects",                          [](auto *self) { return (int) self->gcode_label_objects.value; } },
+    py_get_field<PrintConfig, const char*>{ "layer_gcode",                                  [](auto *self) { return self->layer_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, double>     { "max_print_speed",                              [](auto *self) { return self->max_print_speed.value; } },
     py_get_field<PrintConfig, double> { "max_volumetric_speed",                         [](auto *self) { return self->max_volumetric_speed.value; } },
     py_get_field<PrintConfig, double> { "max_volumetric_extrusion_rate_slope_positive", [](auto *self) { return self->max_volumetric_extrusion_rate_slope_positive.value; } },
     py_get_field<PrintConfig, double> { "max_volumetric_extrusion_rate_slope_negative", [](auto *self) { return self->max_volumetric_extrusion_rate_slope_negative.value; } },
-    py_get_field<PrintConfig, double> { "seam_gap_distance",                            [](auto *self) { return self->seam_gap_distance.value; } },
-    py_get_field<PrintConfig, bool>   { "single_extruder_multi_material",               [](auto *self) { return self->single_extruder_multi_material.value; } },
+    py_get_field<PrintConfig, double>     { "seam_gap_distance",                            [](auto *self) { return self->seam_gap_distance.value; } },
+    py_get_field<PrintConfig, const char*>{ "custom_parameters_printer",                    [](auto *self) { return self->custom_parameters_printer.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "start_gcode",                                  [](auto *self) { return self->start_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, bool>       { "single_extruder_multi_material",               [](auto *self) { return self->single_extruder_multi_material.value; } },
     py_get_field<PrintConfig, bool>   { "single_extruder_multi_material_priming",       [](auto *self) { return self->single_extruder_multi_material_priming.value; } },
-    py_get_field<PrintConfig, bool>   { "wipe_tower_no_sparse_layers",                  [](auto *self) { return self->wipe_tower_no_sparse_layers.value; } },
-    py_get_field<PrintConfig, double> { "travel_speed",                                 [](auto *self) { return self->travel_speed.value; } },
+    py_get_field<PrintConfig, bool>       { "wipe_tower_no_sparse_layers",                  [](auto *self) { return self->wipe_tower_no_sparse_layers.value; } },
+    py_get_field<PrintConfig, const char*>{ "toolchange_gcode",                             [](auto *self) { return self->toolchange_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, double>     { "travel_speed",                                 [](auto *self) { return self->travel_speed.value; } },
     py_get_field<PrintConfig, double> { "travel_speed_z",                               [](auto *self) { return self->travel_speed_z.value; } },
     py_get_field<PrintConfig, bool>   { "use_firmware_retraction",                      [](auto *self) { return self->use_firmware_retraction.value; } },
     py_get_field<PrintConfig, bool>   { "use_relative_e_distances",                     [](auto *self) { return self->use_relative_e_distances.value; } },
@@ -397,7 +409,10 @@ static py_getset<PrintConfig, 84> py_PrintConfig_getset = {
     py_get_field<PrintConfig, bool>   { "remaining_times",                              [](auto *self) { return self->remaining_times.value; } },
     py_get_field<PrintConfig, bool>   { "silent_mode",                                  [](auto *self) { return self->silent_mode.value; } },
     py_get_field<PrintConfig, double> { "extra_loading_move",                           [](auto *self) { return self->extra_loading_move.value; } },
-    py_get_field<PrintConfig, double> { "multimaterial_purging",                        [](auto *self) { return self->multimaterial_purging.value; } },
+    py_get_field<PrintConfig, double>     { "multimaterial_purging",                        [](auto *self) { return self->multimaterial_purging.value; } },
+    py_get_field<PrintConfig, const char*>{ "color_change_gcode",                           [](auto *self) { return self->color_change_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "pause_print_gcode",                            [](auto *self) { return self->pause_print_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "template_custom_gcode",                        [](auto *self) { return self->template_custom_gcode.value.c_str(); } },
     // PrintConfig own fields
     py_get_field<PrintConfig, bool>   { "automatic_extrusion_widths",                   [](auto *self) { return self->automatic_extrusion_widths.value; } },
     py_get_field<PrintConfig, bool>   { "avoid_crossing_curled_overhangs",              [](auto *self) { return self->avoid_crossing_curled_overhangs.value; } },
@@ -420,12 +435,17 @@ static py_getset<PrintConfig, 84> py_PrintConfig_getset = {
     py_get_field<PrintConfig, double> { "infill_acceleration",                          [](auto *self) { return self->infill_acceleration.value; } },
     py_get_field<PrintConfig, bool>   { "infill_first",                                 [](auto *self) { return self->infill_first.value; } },
     py_get_field<PrintConfig, double> { "max_print_height",                             [](auto *self) { return self->max_print_height.value; } },
-    py_get_field<PrintConfig, double> { "min_skirt_length",                             [](auto *self) { return self->min_skirt_length.value; } },
-    py_get_field<PrintConfig, bool>   { "only_retract_when_crossing_perimeters",        [](auto *self) { return self->only_retract_when_crossing_perimeters.value; } },
-    py_get_field<PrintConfig, bool>   { "ooze_prevention",                              [](auto *self) { return self->ooze_prevention.value; } },
-    py_get_field<PrintConfig, double> { "perimeter_acceleration",                       [](auto *self) { return self->perimeter_acceleration.value; } },
-    py_get_field<PrintConfig, bool>   { "prefer_clockwise_movements",                   [](auto *self) { return self->prefer_clockwise_movements.value; } },
-    py_get_field<PrintConfig, double> { "resolution",                                   [](auto *self) { return self->resolution.value; } },
+    py_get_field<PrintConfig, double>     { "min_skirt_length",                             [](auto *self) { return self->min_skirt_length.value; } },
+    py_get_field<PrintConfig, const char*>{ "notes",                                        [](auto *self) { return self->notes.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "custom_parameters_print",                      [](auto *self) { return self->custom_parameters_print.value.c_str(); } },
+    py_get_field<PrintConfig, bool>       { "only_retract_when_crossing_perimeters",        [](auto *self) { return self->only_retract_when_crossing_perimeters.value; } },
+    py_get_field<PrintConfig, bool>       { "ooze_prevention",                              [](auto *self) { return self->ooze_prevention.value; } },
+    py_get_field<PrintConfig, const char*>{ "output_filename_format",                       [](auto *self) { return self->output_filename_format.value.c_str(); } },
+    py_get_field<PrintConfig, double>     { "perimeter_acceleration",                       [](auto *self) { return self->perimeter_acceleration.value; } },
+    py_get_field<PrintConfig, bool>       { "prefer_clockwise_movements",                   [](auto *self) { return self->prefer_clockwise_movements.value; } },
+    py_get_field<PrintConfig, const char*>{ "printer_model",                                [](auto *self) { return self->printer_model.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "printer_notes",                                [](auto *self) { return self->printer_notes.value.c_str(); } },
+    py_get_field<PrintConfig, double>     { "resolution",                                   [](auto *self) { return self->resolution.value; } },
     py_get_field<PrintConfig, double> { "gcode_resolution",                             [](auto *self) { return self->gcode_resolution.value; } },
     py_get_field<PrintConfig, double> { "skirt_distance",                               [](auto *self) { return self->skirt_distance.value; } },
     py_get_field<PrintConfig, int>    { "skirt_height",                                 [](auto *self) { return self->skirt_height.value; } },
@@ -433,8 +453,9 @@ static py_getset<PrintConfig, 84> py_PrintConfig_getset = {
     py_get_field<PrintConfig, double> { "solid_infill_acceleration",                    [](auto *self) { return self->solid_infill_acceleration.value; } },
     py_get_field<PrintConfig, bool>   { "spiral_vase",                                  [](auto *self) { return self->spiral_vase.value; } },
     py_get_field<PrintConfig, int>    { "standby_temperature_delta",                    [](auto *self) { return self->standby_temperature_delta.value; } },
-    py_get_field<PrintConfig, int>    { "threads",                                      [](auto *self) { return self->threads.value; } },
-    py_get_field<PrintConfig, int>    { "thumbnails_format",                            [](auto *self) { return (int) self->thumbnails_format.value; } },
+    py_get_field<PrintConfig, int>        { "threads",                                      [](auto *self) { return self->threads.value; } },
+    py_get_field<PrintConfig, const char*>{ "thumbnails",                                   [](auto *self) { return self->thumbnails.value.c_str(); } },
+    py_get_field<PrintConfig, int>        { "thumbnails_format",                            [](auto *self) { return (int) self->thumbnails_format.value; } },
     py_get_field<PrintConfig, double> { "top_solid_infill_acceleration",                [](auto *self) { return self->top_solid_infill_acceleration.value; } },
     py_get_field<PrintConfig, double> { "travel_acceleration",                          [](auto *self) { return self->travel_acceleration.value; } },
     py_get_field<PrintConfig, double> { "travel_short_distance_acceleration",           [](auto *self) { return self->travel_short_distance_acceleration.value; } },
@@ -451,7 +472,9 @@ static py_getset<PrintConfig, 84> py_PrintConfig_getset = {
     py_get_field<PrintConfig, bool>   { "wiping_volumes_use_custom_matrix",             [](auto *self) { return self->wiping_volumes_use_custom_matrix.value; } },
     py_get_field<PrintConfig, double> { "z_offset",                                     [](auto *self) { return self->z_offset.value; } },
     py_get_field<PrintConfig, double> { "cff_perimeter_acceleration",                   [](auto *self) { return self->cff_perimeter_acceleration.value; } },
-    py_get_field<PrintConfig, double> { "cff_infill_acceleration",                      [](auto *self) { return self->cff_infill_acceleration.value; } },
+    py_get_field<PrintConfig, double>     { "cff_infill_acceleration",                      [](auto *self) { return self->cff_infill_acceleration.value; } },
+    py_get_field<PrintConfig, const char*>{ "cff_sol_gcode",                                [](auto *self) { return self->cff_sol_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>{ "cff_eol_gcode",                                [](auto *self) { return self->cff_eol_gcode.value.c_str(); } },
 };
 
 static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *config)
