@@ -193,268 +193,84 @@ static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow)
 }
 
 /*********************************************************************/
-enum PrintRegionConfigField {
-    PrintRegionConfig_AUTOMATIC_INFILL_COMBINATION,
-    PrintRegionConfig_AUTOMATIC_INFILL_COMBINATION_MAX_LAYER_HEIGHT,
-    PrintRegionConfig_BRIDGE_ANGLE,
-    PrintRegionConfig_BOTTOM_SOLID_LAYERS,
-    PrintRegionConfig_BOTTOM_SOLID_MIN_THICKNESS,
-    PrintRegionConfig_BRIDGE_FLOW_RATIO,
-    PrintRegionConfig_BRIDGE_SPEED,
-    PrintRegionConfig_ENSURE_VERTICAL_SHELL_THICKNESS,
-    PrintRegionConfig_OVER_BRIDGE_SPEED,
-    PrintRegionConfig_TOP_FILL_PATTERN,
-    PrintRegionConfig_BOTTOM_FILL_PATTERN,
-    PrintRegionConfig_EXTERNAL_PERIMETER_EXTRUSION_WIDTH,
-    PrintRegionConfig_EXTERNAL_PERIMETER_SPEED,
-    PrintRegionConfig_ENABLE_DYNAMIC_OVERHANG_SPEEDS,
-    PrintRegionConfig_OVERHANG_SPEED_0,
-    PrintRegionConfig_OVERHANG_SPEED_1,
-    PrintRegionConfig_OVERHANG_SPEED_2,
-    PrintRegionConfig_OVERHANG_SPEED_3,
-    PrintRegionConfig_EXTERNAL_PERIMETERS_FIRST,
-    PrintRegionConfig_EXTRA_PERIMETERS,
-    PrintRegionConfig_EXTRA_PERIMETERS_ON_OVERHANGS,
-    PrintRegionConfig_FILL_ANGLE,
-    PrintRegionConfig_FILL_DENSITY,
-    PrintRegionConfig_FILL_PATTERN,
-    PrintRegionConfig_FUZZY_SKIN,
-    PrintRegionConfig_FUZZY_SKIN_THICKNESS,
-    PrintRegionConfig_FUZZY_SKIN_POINT_DIST,
-    PrintRegionConfig_GAP_FILL_ENABLED,
-    PrintRegionConfig_GAP_FILL_SPEED,
-    PrintRegionConfig_INFILL_ANCHOR,
-    PrintRegionConfig_INFILL_ANCHOR_MAX,
-    PrintRegionConfig_INFILL_EXTRUDER,
-    PrintRegionConfig_INFILL_EXTRUSION_WIDTH,
-    PrintRegionConfig_INFILL_EVERY_LAYERS,
-    PrintRegionConfig_INFILL_OVERLAP,
-    PrintRegionConfig_INFILL_SPEED,
-    PrintRegionConfig_IRONING,
-    PrintRegionConfig_IRONING_TYPE,
-    PrintRegionConfig_IRONING_FLOWRATE,
-    PrintRegionConfig_IRONING_SPACING,
-    PrintRegionConfig_IRONING_SPEED,
-    PrintRegionConfig_OVERHANGS,
-    PrintRegionConfig_PERIMETER_EXTRUDER,
-    PrintRegionConfig_PERIMETER_EXTRUSION_WIDTH,
-    PrintRegionConfig_PERIMETER_SPEED,
-    PrintRegionConfig_PERIMETERS,
-    PrintRegionConfig_SMALL_PERIMETER_SPEED,
-    PrintRegionConfig_SOLID_INFILL_BELOW_AREA,
-    PrintRegionConfig_SOLID_INFILL_EXTRUDER,
-    PrintRegionConfig_SOLID_INFILL_EXTRUSION_WIDTH,
-    PrintRegionConfig_SOLID_INFILL_EVERY_LAYERS,
-    PrintRegionConfig_SOLID_INFILL_SPEED,
-    PrintRegionConfig_THIN_WALLS,
-    PrintRegionConfig_TOP_INFILL_EXTRUSION_WIDTH,
-    PrintRegionConfig_TOP_SOLID_LAYERS,
-    PrintRegionConfig_TOP_SOLID_MIN_THICKNESS,
-    PrintRegionConfig_TOP_SOLID_INFILL_SPEED,
-    PrintRegionConfig_WIPE_INTO_INFILL,
-    PrintRegionConfig_TOP_ONE_PERIMETER_TYPE,
-    PrintRegionConfig_ONLY_ONE_PERIMETER_FIRST_LAYER,
-    PrintRegionConfig_SCARF_SEAM_PLACEMENT,
-    PrintRegionConfig_SCARF_SEAM_ONLY_ON_SMOOTH,
-    PrintRegionConfig_SCARF_SEAM_START_HEIGHT,
-    PrintRegionConfig_SCARF_SEAM_ENTIRE_LOOP,
-    PrintRegionConfig_SCARF_SEAM_LENGTH,
-    PrintRegionConfig_SCARF_SEAM_MAX_SEGMENT_LENGTH,
-    PrintRegionConfig_SCARF_SEAM_ON_INNER_PERIMETERS,
-    PrintRegionConfig_CFF_EXTRUDER,
-    PrintRegionConfig_CFF_DISABLE_RETRACTION,
-    PrintRegionConfig_CFF_PERIMETERS,
-    PrintRegionConfig_INNERMOST_PERIMETERS,
-    PrintRegionConfig_CFF_PERIMETER_SPEED,
-    PrintRegionConfig_CFF_PERIMETER_EXTRUSION_WIDTH,
-    PrintRegionConfig_CFF_INFILL,
-    PrintRegionConfig_CFF_INFILL_SPEED,
-    PrintRegionConfig_CFF_INFILL_EXTRUSION_WIDTH,
-};
-
-static PyObject *py_PrintRegionConfig_get(PyObject *self, void *closure)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    const PrintRegionConfig *cfg = (const PrintRegionConfig *) s->ptr;
-    switch ((PrintRegionConfigField)(intptr_t) closure) {
-    case PrintRegionConfig_AUTOMATIC_INFILL_COMBINATION:                  return c->pyfuncs.PyBool_FromLong   (cfg->automatic_infill_combination.value);
-    case PrintRegionConfig_AUTOMATIC_INFILL_COMBINATION_MAX_LAYER_HEIGHT: return c->pyfuncs.PyFloat_FromDouble(cfg->automatic_infill_combination_max_layer_height.value);
-    case PrintRegionConfig_BRIDGE_ANGLE:                                  return c->pyfuncs.PyFloat_FromDouble(cfg->bridge_angle.value);
-    case PrintRegionConfig_BOTTOM_SOLID_LAYERS:                           return c->pyfuncs.PyLong_FromLong   (cfg->bottom_solid_layers.value);
-    case PrintRegionConfig_BOTTOM_SOLID_MIN_THICKNESS:                    return c->pyfuncs.PyFloat_FromDouble(cfg->bottom_solid_min_thickness.value);
-    case PrintRegionConfig_BRIDGE_FLOW_RATIO:                             return c->pyfuncs.PyFloat_FromDouble(cfg->bridge_flow_ratio.value);
-    case PrintRegionConfig_BRIDGE_SPEED:                                  return c->pyfuncs.PyFloat_FromDouble(cfg->bridge_speed.value);
-    case PrintRegionConfig_ENSURE_VERTICAL_SHELL_THICKNESS:               return c->pyfuncs.PyLong_FromLong   ((int) cfg->ensure_vertical_shell_thickness.value);
-    case PrintRegionConfig_OVER_BRIDGE_SPEED:                             return c->pyfuncs.PyFloat_FromDouble(cfg->over_bridge_speed.value);
-    case PrintRegionConfig_TOP_FILL_PATTERN:                              return c->pyfuncs.PyLong_FromLong   ((int) cfg->top_fill_pattern.value);
-    case PrintRegionConfig_BOTTOM_FILL_PATTERN:                           return c->pyfuncs.PyLong_FromLong   ((int) cfg->bottom_fill_pattern.value);
-    case PrintRegionConfig_EXTERNAL_PERIMETER_EXTRUSION_WIDTH:            return c->pyfuncs.PyFloat_FromDouble(cfg->external_perimeter_extrusion_width.value);
-    case PrintRegionConfig_EXTERNAL_PERIMETER_SPEED:                      return c->pyfuncs.PyFloat_FromDouble(cfg->external_perimeter_speed.value);
-    case PrintRegionConfig_ENABLE_DYNAMIC_OVERHANG_SPEEDS:                return c->pyfuncs.PyBool_FromLong   (cfg->enable_dynamic_overhang_speeds.value);
-    case PrintRegionConfig_OVERHANG_SPEED_0:                              return c->pyfuncs.PyFloat_FromDouble(cfg->overhang_speed_0.value);
-    case PrintRegionConfig_OVERHANG_SPEED_1:                              return c->pyfuncs.PyFloat_FromDouble(cfg->overhang_speed_1.value);
-    case PrintRegionConfig_OVERHANG_SPEED_2:                              return c->pyfuncs.PyFloat_FromDouble(cfg->overhang_speed_2.value);
-    case PrintRegionConfig_OVERHANG_SPEED_3:                              return c->pyfuncs.PyFloat_FromDouble(cfg->overhang_speed_3.value);
-    case PrintRegionConfig_EXTERNAL_PERIMETERS_FIRST:                     return c->pyfuncs.PyBool_FromLong   (cfg->external_perimeters_first.value);
-    case PrintRegionConfig_EXTRA_PERIMETERS:                              return c->pyfuncs.PyBool_FromLong   (cfg->extra_perimeters.value);
-    case PrintRegionConfig_EXTRA_PERIMETERS_ON_OVERHANGS:                 return c->pyfuncs.PyBool_FromLong   (cfg->extra_perimeters_on_overhangs.value);
-    case PrintRegionConfig_FILL_ANGLE:                                    return c->pyfuncs.PyFloat_FromDouble(cfg->fill_angle.value);
-    case PrintRegionConfig_FILL_DENSITY:                                  return c->pyfuncs.PyFloat_FromDouble(cfg->fill_density.value);
-    case PrintRegionConfig_FILL_PATTERN:                                  return c->pyfuncs.PyLong_FromLong   ((int) cfg->fill_pattern.value);
-    case PrintRegionConfig_FUZZY_SKIN:                                    return c->pyfuncs.PyLong_FromLong   ((int) cfg->fuzzy_skin.value);
-    case PrintRegionConfig_FUZZY_SKIN_THICKNESS:                          return c->pyfuncs.PyFloat_FromDouble(cfg->fuzzy_skin_thickness.value);
-    case PrintRegionConfig_FUZZY_SKIN_POINT_DIST:                         return c->pyfuncs.PyFloat_FromDouble(cfg->fuzzy_skin_point_dist.value);
-    case PrintRegionConfig_GAP_FILL_ENABLED:                              return c->pyfuncs.PyBool_FromLong   (cfg->gap_fill_enabled.value);
-    case PrintRegionConfig_GAP_FILL_SPEED:                                return c->pyfuncs.PyFloat_FromDouble(cfg->gap_fill_speed.value);
-    case PrintRegionConfig_INFILL_ANCHOR:                                 return c->pyfuncs.PyFloat_FromDouble(cfg->infill_anchor.value);
-    case PrintRegionConfig_INFILL_ANCHOR_MAX:                             return c->pyfuncs.PyFloat_FromDouble(cfg->infill_anchor_max.value);
-    case PrintRegionConfig_INFILL_EXTRUDER:                               return c->pyfuncs.PyLong_FromLong   (cfg->infill_extruder.value);
-    case PrintRegionConfig_INFILL_EXTRUSION_WIDTH:                        return c->pyfuncs.PyFloat_FromDouble(cfg->infill_extrusion_width.value);
-    case PrintRegionConfig_INFILL_EVERY_LAYERS:                           return c->pyfuncs.PyLong_FromLong   (cfg->infill_every_layers.value);
-    case PrintRegionConfig_INFILL_OVERLAP:                                return c->pyfuncs.PyFloat_FromDouble(cfg->infill_overlap.value);
-    case PrintRegionConfig_INFILL_SPEED:                                  return c->pyfuncs.PyFloat_FromDouble(cfg->infill_speed.value);
-    case PrintRegionConfig_IRONING:                                       return c->pyfuncs.PyBool_FromLong   (cfg->ironing.value);
-    case PrintRegionConfig_IRONING_TYPE:                                  return c->pyfuncs.PyLong_FromLong   ((int) cfg->ironing_type.value);
-    case PrintRegionConfig_IRONING_FLOWRATE:                              return c->pyfuncs.PyFloat_FromDouble(cfg->ironing_flowrate.value);
-    case PrintRegionConfig_IRONING_SPACING:                               return c->pyfuncs.PyFloat_FromDouble(cfg->ironing_spacing.value);
-    case PrintRegionConfig_IRONING_SPEED:                                 return c->pyfuncs.PyFloat_FromDouble(cfg->ironing_speed.value);
-    case PrintRegionConfig_OVERHANGS:                                     return c->pyfuncs.PyBool_FromLong   (cfg->overhangs.value);
-    case PrintRegionConfig_PERIMETER_EXTRUDER:                            return c->pyfuncs.PyLong_FromLong   (cfg->perimeter_extruder.value);
-    case PrintRegionConfig_PERIMETER_EXTRUSION_WIDTH:                     return c->pyfuncs.PyFloat_FromDouble(cfg->perimeter_extrusion_width.value);
-    case PrintRegionConfig_PERIMETER_SPEED:                               return c->pyfuncs.PyFloat_FromDouble(cfg->perimeter_speed.value);
-    case PrintRegionConfig_PERIMETERS:                                    return c->pyfuncs.PyLong_FromLong   (cfg->perimeters.value);
-    case PrintRegionConfig_SMALL_PERIMETER_SPEED:                         return c->pyfuncs.PyFloat_FromDouble(cfg->small_perimeter_speed.value);
-    case PrintRegionConfig_SOLID_INFILL_BELOW_AREA:                       return c->pyfuncs.PyFloat_FromDouble(cfg->solid_infill_below_area.value);
-    case PrintRegionConfig_SOLID_INFILL_EXTRUDER:                         return c->pyfuncs.PyLong_FromLong   (cfg->solid_infill_extruder.value);
-    case PrintRegionConfig_SOLID_INFILL_EXTRUSION_WIDTH:                  return c->pyfuncs.PyFloat_FromDouble(cfg->solid_infill_extrusion_width.value);
-    case PrintRegionConfig_SOLID_INFILL_EVERY_LAYERS:                     return c->pyfuncs.PyLong_FromLong   (cfg->solid_infill_every_layers.value);
-    case PrintRegionConfig_SOLID_INFILL_SPEED:                            return c->pyfuncs.PyFloat_FromDouble(cfg->solid_infill_speed.value);
-    case PrintRegionConfig_THIN_WALLS:                                    return c->pyfuncs.PyBool_FromLong   (cfg->thin_walls.value);
-    case PrintRegionConfig_TOP_INFILL_EXTRUSION_WIDTH:                    return c->pyfuncs.PyFloat_FromDouble(cfg->top_infill_extrusion_width.value);
-    case PrintRegionConfig_TOP_SOLID_LAYERS:                              return c->pyfuncs.PyLong_FromLong   (cfg->top_solid_layers.value);
-    case PrintRegionConfig_TOP_SOLID_MIN_THICKNESS:                       return c->pyfuncs.PyFloat_FromDouble(cfg->top_solid_min_thickness.value);
-    case PrintRegionConfig_TOP_SOLID_INFILL_SPEED:                        return c->pyfuncs.PyFloat_FromDouble(cfg->top_solid_infill_speed.value);
-    case PrintRegionConfig_WIPE_INTO_INFILL:                              return c->pyfuncs.PyBool_FromLong   (cfg->wipe_into_infill.value);
-    case PrintRegionConfig_TOP_ONE_PERIMETER_TYPE:                        return c->pyfuncs.PyLong_FromLong   ((int) cfg->top_one_perimeter_type.value);
-    case PrintRegionConfig_ONLY_ONE_PERIMETER_FIRST_LAYER:                return c->pyfuncs.PyBool_FromLong   (cfg->only_one_perimeter_first_layer.value);
-    case PrintRegionConfig_SCARF_SEAM_PLACEMENT:                          return c->pyfuncs.PyLong_FromLong   ((int) cfg->scarf_seam_placement.value);
-    case PrintRegionConfig_SCARF_SEAM_ONLY_ON_SMOOTH:                     return c->pyfuncs.PyBool_FromLong   (cfg->scarf_seam_only_on_smooth.value);
-    case PrintRegionConfig_SCARF_SEAM_START_HEIGHT:                       return c->pyfuncs.PyFloat_FromDouble(cfg->scarf_seam_start_height.value);
-    case PrintRegionConfig_SCARF_SEAM_ENTIRE_LOOP:                        return c->pyfuncs.PyBool_FromLong   (cfg->scarf_seam_entire_loop.value);
-    case PrintRegionConfig_SCARF_SEAM_LENGTH:                             return c->pyfuncs.PyFloat_FromDouble(cfg->scarf_seam_length.value);
-    case PrintRegionConfig_SCARF_SEAM_MAX_SEGMENT_LENGTH:                 return c->pyfuncs.PyFloat_FromDouble(cfg->scarf_seam_max_segment_length.value);
-    case PrintRegionConfig_SCARF_SEAM_ON_INNER_PERIMETERS:                return c->pyfuncs.PyBool_FromLong   (cfg->scarf_seam_on_inner_perimeters.value);
-    case PrintRegionConfig_CFF_EXTRUDER:                                  return c->pyfuncs.PyLong_FromLong   (cfg->cff_extruder.value);
-    case PrintRegionConfig_CFF_DISABLE_RETRACTION:                        return c->pyfuncs.PyBool_FromLong   (cfg->cff_disable_retraction.value);
-    case PrintRegionConfig_CFF_PERIMETERS:                                return c->pyfuncs.PyLong_FromLong   (cfg->cff_perimeters.value);
-    case PrintRegionConfig_INNERMOST_PERIMETERS:                          return c->pyfuncs.PyLong_FromLong   (cfg->innermost_perimeters.value);
-    case PrintRegionConfig_CFF_PERIMETER_SPEED:                           return c->pyfuncs.PyFloat_FromDouble(cfg->cff_perimeter_speed.value);
-    case PrintRegionConfig_CFF_PERIMETER_EXTRUSION_WIDTH:                 return c->pyfuncs.PyFloat_FromDouble(cfg->cff_perimeter_extrusion_width.value);
-    case PrintRegionConfig_CFF_INFILL:                                    return c->pyfuncs.PyBool_FromLong   (cfg->cff_infill.value);
-    case PrintRegionConfig_CFF_INFILL_SPEED:                              return c->pyfuncs.PyFloat_FromDouble(cfg->cff_infill_speed.value);
-    case PrintRegionConfig_CFF_INFILL_EXTRUSION_WIDTH:                    return c->pyfuncs.PyFloat_FromDouble(cfg->cff_infill_extrusion_width.value);
-    }
-    return nullptr;
-}
-
-static PyGetSetDef py_PrintRegionConfig_getset[] = {
-    { "automatic_infill_combination",                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_AUTOMATIC_INFILL_COMBINATION) },
-    { "automatic_infill_combination_max_layer_height", py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_AUTOMATIC_INFILL_COMBINATION_MAX_LAYER_HEIGHT) },
-    { "bridge_angle",                                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_BRIDGE_ANGLE) },
-    { "bottom_solid_layers",                           py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_BOTTOM_SOLID_LAYERS) },
-    { "bottom_solid_min_thickness",                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_BOTTOM_SOLID_MIN_THICKNESS) },
-    { "bridge_flow_ratio",                             py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_BRIDGE_FLOW_RATIO) },
-    { "bridge_speed",                                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_BRIDGE_SPEED) },
-    { "ensure_vertical_shell_thickness",               py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_ENSURE_VERTICAL_SHELL_THICKNESS) },
-    { "over_bridge_speed",                             py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_OVER_BRIDGE_SPEED) },
-    { "top_fill_pattern",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_TOP_FILL_PATTERN) },
-    { "bottom_fill_pattern",                           py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_BOTTOM_FILL_PATTERN) },
-    { "external_perimeter_extrusion_width",            py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_EXTERNAL_PERIMETER_EXTRUSION_WIDTH) },
-    { "external_perimeter_speed",                      py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_EXTERNAL_PERIMETER_SPEED) },
-    { "enable_dynamic_overhang_speeds",                py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_ENABLE_DYNAMIC_OVERHANG_SPEEDS) },
-    { "overhang_speed_0",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_OVERHANG_SPEED_0) },
-    { "overhang_speed_1",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_OVERHANG_SPEED_1) },
-    { "overhang_speed_2",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_OVERHANG_SPEED_2) },
-    { "overhang_speed_3",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_OVERHANG_SPEED_3) },
-    { "external_perimeters_first",                     py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_EXTERNAL_PERIMETERS_FIRST) },
-    { "extra_perimeters",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_EXTRA_PERIMETERS) },
-    { "extra_perimeters_on_overhangs",                 py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_EXTRA_PERIMETERS_ON_OVERHANGS) },
-    { "fill_angle",                                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_FILL_ANGLE) },
-    { "fill_density",                                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_FILL_DENSITY) },
-    { "fill_pattern",                                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_FILL_PATTERN) },
-    { "fuzzy_skin",                                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_FUZZY_SKIN) },
-    { "fuzzy_skin_thickness",                          py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_FUZZY_SKIN_THICKNESS) },
-    { "fuzzy_skin_point_dist",                         py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_FUZZY_SKIN_POINT_DIST) },
-    { "gap_fill_enabled",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_GAP_FILL_ENABLED) },
-    { "gap_fill_speed",                                py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_GAP_FILL_SPEED) },
-    { "infill_anchor",                                 py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INFILL_ANCHOR) },
-    { "infill_anchor_max",                             py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INFILL_ANCHOR_MAX) },
-    { "infill_extruder",                               py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INFILL_EXTRUDER) },
-    { "infill_extrusion_width",                        py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INFILL_EXTRUSION_WIDTH) },
-    { "infill_every_layers",                           py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INFILL_EVERY_LAYERS) },
-    { "infill_overlap",                                py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INFILL_OVERLAP) },
-    { "infill_speed",                                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INFILL_SPEED) },
-    { "ironing",                                       py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_IRONING) },
-    { "ironing_type",                                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_IRONING_TYPE) },
-    { "ironing_flowrate",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_IRONING_FLOWRATE) },
-    { "ironing_spacing",                               py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_IRONING_SPACING) },
-    { "ironing_speed",                                 py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_IRONING_SPEED) },
-    { "overhangs",                                     py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_OVERHANGS) },
-    { "perimeter_extruder",                            py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_PERIMETER_EXTRUDER) },
-    { "perimeter_extrusion_width",                     py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_PERIMETER_EXTRUSION_WIDTH) },
-    { "perimeter_speed",                               py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_PERIMETER_SPEED) },
-    { "perimeters",                                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_PERIMETERS) },
-    { "small_perimeter_speed",                         py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SMALL_PERIMETER_SPEED) },
-    { "solid_infill_below_area",                       py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SOLID_INFILL_BELOW_AREA) },
-    { "solid_infill_extruder",                         py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SOLID_INFILL_EXTRUDER) },
-    { "solid_infill_extrusion_width",                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SOLID_INFILL_EXTRUSION_WIDTH) },
-    { "solid_infill_every_layers",                     py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SOLID_INFILL_EVERY_LAYERS) },
-    { "solid_infill_speed",                            py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SOLID_INFILL_SPEED) },
-    { "thin_walls",                                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_THIN_WALLS) },
-    { "top_infill_extrusion_width",                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_TOP_INFILL_EXTRUSION_WIDTH) },
-    { "top_solid_layers",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_TOP_SOLID_LAYERS) },
-    { "top_solid_min_thickness",                       py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_TOP_SOLID_MIN_THICKNESS) },
-    { "top_solid_infill_speed",                        py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_TOP_SOLID_INFILL_SPEED) },
-    { "wipe_into_infill",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_WIPE_INTO_INFILL) },
-    { "top_one_perimeter_type",                        py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_TOP_ONE_PERIMETER_TYPE) },
-    { "only_one_perimeter_first_layer",                py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_ONLY_ONE_PERIMETER_FIRST_LAYER) },
-    { "scarf_seam_placement",                          py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SCARF_SEAM_PLACEMENT) },
-    { "scarf_seam_only_on_smooth",                     py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SCARF_SEAM_ONLY_ON_SMOOTH) },
-    { "scarf_seam_start_height",                       py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SCARF_SEAM_START_HEIGHT) },
-    { "scarf_seam_entire_loop",                        py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SCARF_SEAM_ENTIRE_LOOP) },
-    { "scarf_seam_length",                             py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SCARF_SEAM_LENGTH) },
-    { "scarf_seam_max_segment_length",                 py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SCARF_SEAM_MAX_SEGMENT_LENGTH) },
-    { "scarf_seam_on_inner_perimeters",                py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_SCARF_SEAM_ON_INNER_PERIMETERS) },
-    { "cff_extruder",                                  py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_EXTRUDER) },
-    { "cff_disable_retraction",                        py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_DISABLE_RETRACTION) },
-    { "cff_perimeters",                                py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_PERIMETERS) },
-    { "innermost_perimeters",                          py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_INNERMOST_PERIMETERS) },
-    { "cff_perimeter_speed",                           py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_PERIMETER_SPEED) },
-    { "cff_perimeter_extrusion_width",                 py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_PERIMETER_EXTRUSION_WIDTH) },
-    { "cff_infill",                                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_INFILL) },
-    { "cff_infill_speed",                              py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_INFILL_SPEED) },
-    { "cff_infill_extrusion_width",                    py_PrintRegionConfig_get, nullptr, nullptr, EPTR(PrintRegionConfig_CFF_INFILL_EXTRUSION_WIDTH) },
-    { nullptr, nullptr, nullptr, nullptr, nullptr },
-};
-
-static PyObject *py_PrintRegionConfig_repr(PyObject *self)
-{
-    return py_repr_from_getset(self, py_PrintRegionConfig_getset, "PrintRegionConfig");
-}
-
-static PyType_Slot py_PrintRegionConfig_slots[] = {
-    { Py_tp_getset, py_PrintRegionConfig_getset },
-    { Py_tp_repr,   (void *) py_PrintRegionConfig_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_PrintRegionConfig_spec = {
+static py_getset<PrintRegionConfig, 76> py_PrintRegionConfig_getset = {
     "PrintRegionConfig",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_PrintRegionConfig_slots,
+    py_get_field<PrintRegionConfig, bool>   { "automatic_infill_combination",                  [](auto *self) { return self->automatic_infill_combination.value; } },
+    py_get_field<PrintRegionConfig, double> { "automatic_infill_combination_max_layer_height", [](auto *self) { return self->automatic_infill_combination_max_layer_height.value; } },
+    py_get_field<PrintRegionConfig, double> { "bridge_angle",                                  [](auto *self) { return self->bridge_angle.value; } },
+    py_get_field<PrintRegionConfig, int>    { "bottom_solid_layers",                           [](auto *self) { return self->bottom_solid_layers.value; } },
+    py_get_field<PrintRegionConfig, double> { "bottom_solid_min_thickness",                    [](auto *self) { return self->bottom_solid_min_thickness.value; } },
+    py_get_field<PrintRegionConfig, double> { "bridge_flow_ratio",                             [](auto *self) { return self->bridge_flow_ratio.value; } },
+    py_get_field<PrintRegionConfig, double> { "bridge_speed",                                  [](auto *self) { return self->bridge_speed.value; } },
+    py_get_field<PrintRegionConfig, int>    { "ensure_vertical_shell_thickness",               [](auto *self) { return (int) self->ensure_vertical_shell_thickness.value; } },
+    py_get_field<PrintRegionConfig, double> { "over_bridge_speed",                             [](auto *self) { return self->over_bridge_speed.value; } },
+    py_get_field<PrintRegionConfig, int>    { "top_fill_pattern",                              [](auto *self) { return (int) self->top_fill_pattern.value; } },
+    py_get_field<PrintRegionConfig, int>    { "bottom_fill_pattern",                           [](auto *self) { return (int) self->bottom_fill_pattern.value; } },
+    py_get_field<PrintRegionConfig, double> { "external_perimeter_extrusion_width",            [](auto *self) { return self->external_perimeter_extrusion_width.value; } },
+    py_get_field<PrintRegionConfig, double> { "external_perimeter_speed",                      [](auto *self) { return self->external_perimeter_speed.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "enable_dynamic_overhang_speeds",                [](auto *self) { return self->enable_dynamic_overhang_speeds.value; } },
+    py_get_field<PrintRegionConfig, double> { "overhang_speed_0",                              [](auto *self) { return self->overhang_speed_0.value; } },
+    py_get_field<PrintRegionConfig, double> { "overhang_speed_1",                              [](auto *self) { return self->overhang_speed_1.value; } },
+    py_get_field<PrintRegionConfig, double> { "overhang_speed_2",                              [](auto *self) { return self->overhang_speed_2.value; } },
+    py_get_field<PrintRegionConfig, double> { "overhang_speed_3",                              [](auto *self) { return self->overhang_speed_3.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "external_perimeters_first",                     [](auto *self) { return self->external_perimeters_first.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "extra_perimeters",                              [](auto *self) { return self->extra_perimeters.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "extra_perimeters_on_overhangs",                 [](auto *self) { return self->extra_perimeters_on_overhangs.value; } },
+    py_get_field<PrintRegionConfig, double> { "fill_angle",                                    [](auto *self) { return self->fill_angle.value; } },
+    py_get_field<PrintRegionConfig, double> { "fill_density",                                  [](auto *self) { return self->fill_density.value; } },
+    py_get_field<PrintRegionConfig, int>    { "fill_pattern",                                  [](auto *self) { return (int) self->fill_pattern.value; } },
+    py_get_field<PrintRegionConfig, int>    { "fuzzy_skin",                                    [](auto *self) { return (int) self->fuzzy_skin.value; } },
+    py_get_field<PrintRegionConfig, double> { "fuzzy_skin_thickness",                          [](auto *self) { return self->fuzzy_skin_thickness.value; } },
+    py_get_field<PrintRegionConfig, double> { "fuzzy_skin_point_dist",                         [](auto *self) { return self->fuzzy_skin_point_dist.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "gap_fill_enabled",                              [](auto *self) { return self->gap_fill_enabled.value; } },
+    py_get_field<PrintRegionConfig, double> { "gap_fill_speed",                                [](auto *self) { return self->gap_fill_speed.value; } },
+    py_get_field<PrintRegionConfig, double> { "infill_anchor",                                 [](auto *self) { return self->infill_anchor.value; } },
+    py_get_field<PrintRegionConfig, double> { "infill_anchor_max",                             [](auto *self) { return self->infill_anchor_max.value; } },
+    py_get_field<PrintRegionConfig, int>    { "infill_extruder",                               [](auto *self) { return self->infill_extruder.value; } },
+    py_get_field<PrintRegionConfig, double> { "infill_extrusion_width",                        [](auto *self) { return self->infill_extrusion_width.value; } },
+    py_get_field<PrintRegionConfig, int>    { "infill_every_layers",                           [](auto *self) { return self->infill_every_layers.value; } },
+    py_get_field<PrintRegionConfig, double> { "infill_overlap",                                [](auto *self) { return self->infill_overlap.value; } },
+    py_get_field<PrintRegionConfig, double> { "infill_speed",                                  [](auto *self) { return self->infill_speed.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "ironing",                                       [](auto *self) { return self->ironing.value; } },
+    py_get_field<PrintRegionConfig, int>    { "ironing_type",                                  [](auto *self) { return (int) self->ironing_type.value; } },
+    py_get_field<PrintRegionConfig, double> { "ironing_flowrate",                              [](auto *self) { return self->ironing_flowrate.value; } },
+    py_get_field<PrintRegionConfig, double> { "ironing_spacing",                               [](auto *self) { return self->ironing_spacing.value; } },
+    py_get_field<PrintRegionConfig, double> { "ironing_speed",                                 [](auto *self) { return self->ironing_speed.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "overhangs",                                     [](auto *self) { return self->overhangs.value; } },
+    py_get_field<PrintRegionConfig, int>    { "perimeter_extruder",                            [](auto *self) { return self->perimeter_extruder.value; } },
+    py_get_field<PrintRegionConfig, double> { "perimeter_extrusion_width",                     [](auto *self) { return self->perimeter_extrusion_width.value; } },
+    py_get_field<PrintRegionConfig, double> { "perimeter_speed",                               [](auto *self) { return self->perimeter_speed.value; } },
+    py_get_field<PrintRegionConfig, int>    { "perimeters",                                    [](auto *self) { return self->perimeters.value; } },
+    py_get_field<PrintRegionConfig, double> { "small_perimeter_speed",                         [](auto *self) { return self->small_perimeter_speed.value; } },
+    py_get_field<PrintRegionConfig, double> { "solid_infill_below_area",                       [](auto *self) { return self->solid_infill_below_area.value; } },
+    py_get_field<PrintRegionConfig, int>    { "solid_infill_extruder",                         [](auto *self) { return self->solid_infill_extruder.value; } },
+    py_get_field<PrintRegionConfig, double> { "solid_infill_extrusion_width",                  [](auto *self) { return self->solid_infill_extrusion_width.value; } },
+    py_get_field<PrintRegionConfig, int>    { "solid_infill_every_layers",                     [](auto *self) { return self->solid_infill_every_layers.value; } },
+    py_get_field<PrintRegionConfig, double> { "solid_infill_speed",                            [](auto *self) { return self->solid_infill_speed.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "thin_walls",                                    [](auto *self) { return self->thin_walls.value; } },
+    py_get_field<PrintRegionConfig, double> { "top_infill_extrusion_width",                    [](auto *self) { return self->top_infill_extrusion_width.value; } },
+    py_get_field<PrintRegionConfig, int>    { "top_solid_layers",                              [](auto *self) { return self->top_solid_layers.value; } },
+    py_get_field<PrintRegionConfig, double> { "top_solid_min_thickness",                       [](auto *self) { return self->top_solid_min_thickness.value; } },
+    py_get_field<PrintRegionConfig, double> { "top_solid_infill_speed",                        [](auto *self) { return self->top_solid_infill_speed.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "wipe_into_infill",                              [](auto *self) { return self->wipe_into_infill.value; } },
+    py_get_field<PrintRegionConfig, int>    { "top_one_perimeter_type",                        [](auto *self) { return (int) self->top_one_perimeter_type.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "only_one_perimeter_first_layer",                [](auto *self) { return self->only_one_perimeter_first_layer.value; } },
+    py_get_field<PrintRegionConfig, int>    { "scarf_seam_placement",                          [](auto *self) { return (int) self->scarf_seam_placement.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "scarf_seam_only_on_smooth",                     [](auto *self) { return self->scarf_seam_only_on_smooth.value; } },
+    py_get_field<PrintRegionConfig, double> { "scarf_seam_start_height",                       [](auto *self) { return self->scarf_seam_start_height.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "scarf_seam_entire_loop",                        [](auto *self) { return self->scarf_seam_entire_loop.value; } },
+    py_get_field<PrintRegionConfig, double> { "scarf_seam_length",                             [](auto *self) { return self->scarf_seam_length.value; } },
+    py_get_field<PrintRegionConfig, double> { "scarf_seam_max_segment_length",                 [](auto *self) { return self->scarf_seam_max_segment_length.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "scarf_seam_on_inner_perimeters",                [](auto *self) { return self->scarf_seam_on_inner_perimeters.value; } },
+    py_get_field<PrintRegionConfig, int>    { "cff_extruder",                                  [](auto *self) { return self->cff_extruder.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "cff_disable_retraction",                        [](auto *self) { return self->cff_disable_retraction.value; } },
+    py_get_field<PrintRegionConfig, int>    { "cff_perimeters",                                [](auto *self) { return self->cff_perimeters.value; } },
+    py_get_field<PrintRegionConfig, int>    { "innermost_perimeters",                          [](auto *self) { return self->innermost_perimeters.value; } },
+    py_get_field<PrintRegionConfig, double> { "cff_perimeter_speed",                           [](auto *self) { return self->cff_perimeter_speed.value; } },
+    py_get_field<PrintRegionConfig, double> { "cff_perimeter_extrusion_width",                 [](auto *self) { return self->cff_perimeter_extrusion_width.value; } },
+    py_get_field<PrintRegionConfig, bool>   { "cff_infill",                                    [](auto *self) { return self->cff_infill.value; } },
+    py_get_field<PrintRegionConfig, double> { "cff_infill_speed",                              [](auto *self) { return self->cff_infill_speed.value; } },
+    py_get_field<PrintRegionConfig, double> { "cff_infill_extrusion_width",                    [](auto *self) { return self->cff_infill_extrusion_width.value; } },
 };
 
 static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRegionConfig *config)
@@ -464,6 +280,8 @@ static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRe
     pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PrintRegionConfigType);
     obj->py_ctx = py_ctx;
     obj->ptr = config;
+    obj->type_name = py_PrintRegionConfig_getset.m_spec.name;
+    obj->getset = py_PrintRegionConfig_getset.m_getset;
     return (PyObject *) obj;
 }
 
@@ -1472,7 +1290,7 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     py_ctx->PS_FlowType              = pyfuncs->PyType_FromSpec(&py_Flow_getset.m_spec);
     py_ctx->PS_ParametersType        = pyfuncs->PyType_FromSpec(&py_Parameters_spec);
-    py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_spec);
+    py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_getset.m_spec);
     py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_spec);
     py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_spec);
     py_ctx->PS_PolygonType           = pyfuncs->PyType_FromSpec(&py_Polygon_spec);
