@@ -164,6 +164,9 @@ typedef struct FFPythonContext {
     /* PrusaSlicer types */
     PyObject *PS_FlowType;
     PyObject *PS_ParametersType;
+    PyObject *PS_PrintRegionConfigType;
+    PyObject *PS_PrintObjectConfigType;
+    PyObject *PS_PrintConfigType;
 
     void *main_thread_state;
 
