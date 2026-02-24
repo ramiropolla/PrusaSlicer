@@ -937,85 +937,23 @@ static PyObject *new_py_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *ex
 /*********************************************************************/
 // Surface: wraps const Surface *, exposes all fields and predicate methods.
 // Order matches Surface class declaration order in Surface.hpp.
-enum SurfaceField {
-    Surface_SURFACE_TYPE,
-    Surface_EXPOLYGON,
-    Surface_THICKNESS,
-    Surface_THICKNESS_LAYERS,
-    Surface_BRIDGE_ANGLE,
-    Surface_EXTRA_PERIMETERS,
-    Surface_AREA,
-    Surface_EMPTY,
-    Surface_IS_TOP,
-    Surface_IS_BOTTOM,
-    Surface_IS_BRIDGE,
-    Surface_IS_EXTERNAL,
-    Surface_IS_INTERNAL,
-    Surface_IS_SOLID,
-    Surface_IS_CFF,
-};
-
-static PyObject *py_Surface_get(PyObject *self, void *closure)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    const Surface *surface = (const Surface *) s->ptr;
-    switch ((SurfaceField)(intptr_t) closure) {
-    case Surface_SURFACE_TYPE:    return c->pyfuncs.PyLong_FromLong  ((int) surface->surface_type);
-    case Surface_EXPOLYGON:       return new_py_ExPolygon(c, &surface->expolygon);
-    case Surface_THICKNESS:       return c->pyfuncs.PyFloat_FromDouble(surface->thickness);
-    case Surface_THICKNESS_LAYERS:return c->pyfuncs.PyLong_FromLong  (surface->thickness_layers);
-    case Surface_BRIDGE_ANGLE:    return c->pyfuncs.PyFloat_FromDouble(surface->bridge_angle);
-    case Surface_EXTRA_PERIMETERS:return c->pyfuncs.PyLong_FromLong  (surface->extra_perimeters);
-    case Surface_AREA:            return c->pyfuncs.PyFloat_FromDouble(surface->area());
-    case Surface_EMPTY:           return c->pyfuncs.PyBool_FromLong   (surface->empty());
-    case Surface_IS_TOP:          return c->pyfuncs.PyBool_FromLong   (surface->is_top());
-    case Surface_IS_BOTTOM:       return c->pyfuncs.PyBool_FromLong   (surface->is_bottom());
-    case Surface_IS_BRIDGE:       return c->pyfuncs.PyBool_FromLong   (surface->is_bridge());
-    case Surface_IS_EXTERNAL:     return c->pyfuncs.PyBool_FromLong   (surface->is_external());
-    case Surface_IS_INTERNAL:     return c->pyfuncs.PyBool_FromLong   (surface->is_internal());
-    case Surface_IS_SOLID:        return c->pyfuncs.PyBool_FromLong   (surface->is_solid());
-    case Surface_IS_CFF:          return c->pyfuncs.PyBool_FromLong   (surface->is_cff());
-    }
-    return nullptr;
-}
-
-static PyGetSetDef py_Surface_getset[] = {
-    { "surface_type",     py_Surface_get, nullptr, nullptr, EPTR(Surface_SURFACE_TYPE) },
-    { "expolygon",        py_Surface_get, nullptr, nullptr, EPTR(Surface_EXPOLYGON) },
-    { "thickness",        py_Surface_get, nullptr, nullptr, EPTR(Surface_THICKNESS) },
-    { "thickness_layers", py_Surface_get, nullptr, nullptr, EPTR(Surface_THICKNESS_LAYERS) },
-    { "bridge_angle",     py_Surface_get, nullptr, nullptr, EPTR(Surface_BRIDGE_ANGLE) },
-    { "extra_perimeters", py_Surface_get, nullptr, nullptr, EPTR(Surface_EXTRA_PERIMETERS) },
-    { "area",             py_Surface_get, nullptr, nullptr, EPTR(Surface_AREA) },
-    { "empty",            py_Surface_get, nullptr, nullptr, EPTR(Surface_EMPTY) },
-    { "is_top",           py_Surface_get, nullptr, nullptr, EPTR(Surface_IS_TOP) },
-    { "is_bottom",        py_Surface_get, nullptr, nullptr, EPTR(Surface_IS_BOTTOM) },
-    { "is_bridge",        py_Surface_get, nullptr, nullptr, EPTR(Surface_IS_BRIDGE) },
-    { "is_external",      py_Surface_get, nullptr, nullptr, EPTR(Surface_IS_EXTERNAL) },
-    { "is_internal",      py_Surface_get, nullptr, nullptr, EPTR(Surface_IS_INTERNAL) },
-    { "is_solid",         py_Surface_get, nullptr, nullptr, EPTR(Surface_IS_SOLID) },
-    { "is_cff",           py_Surface_get, nullptr, nullptr, EPTR(Surface_IS_CFF) },
-    { nullptr, nullptr, nullptr, nullptr, nullptr },
-};
-
-static PyObject *py_Surface_repr(PyObject *self)
-{
-    return py_repr_from_getset(self, py_Surface_getset, "Surface");
-}
-
-static PyType_Slot py_Surface_slots[] = {
-    { Py_tp_getset, py_Surface_getset },
-    { Py_tp_repr,   (void *) py_Surface_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_Surface_spec = {
+static py_getset<Surface, 15> py_Surface_getset = {
     "Surface",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_Surface_slots,
+    py_get_field<Surface, int>       { "surface_type",     [](auto *self) { return (int) self->surface_type; } },
+    py_get_field<Surface, PyObject *>{ "expolygon",        [](auto *self, auto *c) { return new_py_ExPolygon(c, &self->expolygon); } },
+    py_get_field<Surface, double>    { "thickness",        [](auto *self) { return self->thickness; } },
+    py_get_field<Surface, int>      { "thickness_layers", [](auto *self) { return (int) self->thickness_layers; } },
+    py_get_field<Surface, double>   { "bridge_angle",     [](auto *self) { return self->bridge_angle; } },
+    py_get_field<Surface, int>       { "extra_perimeters", [](auto *self) { return (int) self->extra_perimeters; } },
+    py_get_field<Surface, double>    { "area",             [](auto *self) { return self->area(); } },
+    py_get_field<Surface, bool>      { "empty",            [](auto *self) { return self->empty(); } },
+    py_get_field<Surface, bool>      { "is_top",           [](auto *self) { return self->is_top(); } },
+    py_get_field<Surface, bool>      { "is_bottom",        [](auto *self) { return self->is_bottom(); } },
+    py_get_field<Surface, bool>      { "is_bridge",        [](auto *self) { return self->is_bridge(); } },
+    py_get_field<Surface, bool>      { "is_external",      [](auto *self) { return self->is_external(); } },
+    py_get_field<Surface, bool>      { "is_internal",      [](auto *self) { return self->is_internal(); } },
+    py_get_field<Surface, bool>      { "is_solid",         [](auto *self) { return self->is_solid(); } },
+    py_get_field<Surface, bool>      { "is_cff",           [](auto *self) { return self->is_cff(); } },
 };
 
 /*********************************************************************/
@@ -1055,7 +993,7 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
     py_ctx->PS_PolygonsType          = pyfuncs->PyType_FromSpec(&py_Polygons_spec);
     py_ctx->PS_ExPolygonType         = pyfuncs->PyType_FromSpec(&py_ExPolygon_spec);
     py_ctx->PS_ExPolygonsType        = pyfuncs->PyType_FromSpec(&py_ExPolygons_spec);
-    py_ctx->PS_SurfaceType           = pyfuncs->PyType_FromSpec(&py_Surface_spec);
+    py_ctx->PS_SurfaceType           = pyfuncs->PyType_FromSpec(&py_Surface_getset.m_spec);
 }
 
 /*********************************************************************/
@@ -1083,10 +1021,7 @@ FFPythonObject *ff_python_wrap_Surface(FFPythonContext *py_ctx, const Surface *s
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_SurfaceType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = surface;
+    PyObject *obj = py_Surface_getset.py_new(py_ctx, py_ctx->PS_SurfaceType, surface);
     pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) obj;
 }
