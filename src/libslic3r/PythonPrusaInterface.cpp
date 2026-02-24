@@ -133,7 +133,6 @@ struct py_getset {
         m_slots,
     };
     PyGetSetDef m_getset[N + 1];
-    PyObject *m_type = nullptr;
 
     static PyObject *py_repr(PyObject *self)
     {
@@ -141,11 +140,11 @@ struct py_getset {
         return py_repr_from_getset(self, _self->getset, _self->type_name);
     }
 
-    PyObject *py_new(FFPythonContext *py_ctx, const T *self)
+    PyObject *py_new(FFPythonContext *py_ctx, PyObject *type, const T *self)
     {
         PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
         py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-        pyfuncs->PyObject_Init((PyObject *) obj, m_type);
+        pyfuncs->PyObject_Init((PyObject *) obj, type);
         obj->py_ctx = py_ctx;
         obj->ptr = self;
         obj->type_name = m_spec.name;
@@ -1027,14 +1026,14 @@ static py_getset<PS_Parameters, 16> py_Parameters_getset = {
     "Parameters",
     py_get_field<PS_Parameters, double>      { "layer_height",        [](auto *self) { return self->layer_height; } },
     py_get_field<PS_Parameters, int>         { "layer_id",            [](auto *self) { return self->layer_id; } },
-    py_get_field<PS_Parameters, PyObject *>  { "perimeter_flow",      [](auto *self, auto *c) { return py_Flow_getset.py_new(c, &self->perimeter_flow); } },
-    py_get_field<PS_Parameters, PyObject *>  { "ext_perimeter_flow",  [](auto *self, auto *c) { return py_Flow_getset.py_new(c, &self->ext_perimeter_flow); } },
-    py_get_field<PS_Parameters, PyObject *>  { "overhang_flow",       [](auto *self, auto *c) { return py_Flow_getset.py_new(c, &self->overhang_flow); } },
-    py_get_field<PS_Parameters, PyObject *>  { "solid_infill_flow",   [](auto *self, auto *c) { return py_Flow_getset.py_new(c, &self->solid_infill_flow); } },
-    py_get_field<PS_Parameters, PyObject *>  { "cff_perimeter_flow",  [](auto *self, auto *c) { return py_Flow_getset.py_new(c, &self->cff_perimeter_flow); } },
-    py_get_field<PS_Parameters, PyObject *>  { "cff_infill_flow",     [](auto *self, auto *c) { return py_Flow_getset.py_new(c, &self->cff_infill_flow); } },
-    py_get_field<PS_Parameters, PyObject *>  { "config",              [](auto *self, auto *c) { return py_PrintRegionConfig_getset.py_new(c, &self->config); } },
-    py_get_field<PS_Parameters, PyObject *>  { "object_config",       [](auto *self, auto *c) { return py_PrintObjectConfig_getset.py_new(c, &self->object_config); } },
+    py_get_field<PS_Parameters, PyObject *>  { "perimeter_flow",      [](auto *self, auto *c) { return py_Flow_getset.py_new(c, c->PS_FlowType, &self->perimeter_flow); } },
+    py_get_field<PS_Parameters, PyObject *>  { "ext_perimeter_flow",  [](auto *self, auto *c) { return py_Flow_getset.py_new(c, c->PS_FlowType, &self->ext_perimeter_flow); } },
+    py_get_field<PS_Parameters, PyObject *>  { "overhang_flow",       [](auto *self, auto *c) { return py_Flow_getset.py_new(c, c->PS_FlowType, &self->overhang_flow); } },
+    py_get_field<PS_Parameters, PyObject *>  { "solid_infill_flow",   [](auto *self, auto *c) { return py_Flow_getset.py_new(c, c->PS_FlowType, &self->solid_infill_flow); } },
+    py_get_field<PS_Parameters, PyObject *>  { "cff_perimeter_flow",  [](auto *self, auto *c) { return py_Flow_getset.py_new(c, c->PS_FlowType, &self->cff_perimeter_flow); } },
+    py_get_field<PS_Parameters, PyObject *>  { "cff_infill_flow",     [](auto *self, auto *c) { return py_Flow_getset.py_new(c, c->PS_FlowType, &self->cff_infill_flow); } },
+    py_get_field<PS_Parameters, PyObject *>  { "config",              [](auto *self, auto *c) { return py_PrintRegionConfig_getset.py_new(c, c->PS_PrintRegionConfigType, &self->config); } },
+    py_get_field<PS_Parameters, PyObject *>  { "object_config",       [](auto *self, auto *c) { return py_PrintObjectConfig_getset.py_new(c, c->PS_PrintObjectConfigType, &self->object_config); } },
     py_get_field<PS_Parameters, PyObject *>  { "print_config",        [](auto *self, auto *c) { return new_py_PrintConfig(c, &self->print_config); } },
     py_get_field<PS_Parameters, bool>        { "spiral_vase",         [](auto *self) { return self->spiral_vase; } },
     py_get_field<PS_Parameters, double>      { "scaled_resolution",   [](auto *self) { return self->scaled_resolution; } },
@@ -1047,10 +1046,10 @@ static py_getset<PS_Parameters, 16> py_Parameters_getset = {
 void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_ctx->PS_FlowType              = py_Flow_getset.m_type              = pyfuncs->PyType_FromSpec(&py_Flow_getset.m_spec);
-    py_ctx->PS_ParametersType        = py_Parameters_getset.m_type        = pyfuncs->PyType_FromSpec(&py_Parameters_getset.m_spec);
-    py_ctx->PS_PrintRegionConfigType = py_PrintRegionConfig_getset.m_type = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_getset.m_spec);
-    py_ctx->PS_PrintObjectConfigType = py_PrintObjectConfig_getset.m_type = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_getset.m_spec);
+    py_ctx->PS_FlowType              = pyfuncs->PyType_FromSpec(&py_Flow_getset.m_spec);
+    py_ctx->PS_ParametersType        = pyfuncs->PyType_FromSpec(&py_Parameters_getset.m_spec);
+    py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_getset.m_spec);
+    py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_getset.m_spec);
     py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_spec);
     py_ctx->PS_PolygonType           = pyfuncs->PyType_FromSpec(&py_Polygon_spec);
     py_ctx->PS_PolygonsType          = pyfuncs->PyType_FromSpec(&py_Polygons_spec);
@@ -1074,7 +1073,7 @@ FFPythonObject *ff_python_wrap_PerimeterGenerator_Parameters(FFPythonContext *py
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
-    PyObject *obj = py_Parameters_getset.py_new(py_ctx, params);
+    PyObject *obj = py_Parameters_getset.py_new(py_ctx, py_ctx->PS_ParametersType, params);
     pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) obj;
 }
