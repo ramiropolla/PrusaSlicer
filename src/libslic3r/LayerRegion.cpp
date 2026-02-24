@@ -143,7 +143,7 @@ void LayerRegion::make_perimeters(
     FFPythonObject  *py_func_dummy = print->py_func_dummy();
     FFPythonContext *py_ctx = print->py_ctx();
     const bool py_active = py_ctx != nullptr && py_func_dummy != nullptr;
-    FFPythonObject *py_params       = ff_python_wrap_PerimeterGenerator_Parameters(py_ctx, &params);
+    FFPythonObject *py_params       = py_active ? ff_python_wrap_PerimeterGenerator_Parameters(py_ctx, &params) : nullptr;
     FFPythonObject *py_ctx_dict     = py_active ? ff_python_create_dict(py_ctx) : nullptr;
     FFPythonObject *py_lower_slices = py_active ? ff_python_wrap_ExPolygons(py_ctx, lower_slices) : nullptr;
     FFPythonObject *py_upper_slices = py_active ? ff_python_wrap_ExPolygons(py_ctx, upper_slices) : nullptr;

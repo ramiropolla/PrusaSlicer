@@ -40,7 +40,8 @@ static PyObject *py_repr_from_getset(FFPythonContext *c, const char *type_name, 
     result += "(";
     bool first = true;
     for (PyGetSetDef *g = getset; g->name != nullptr; g++) {
-        if (!first) result += ", ";
+        if (!first)
+            result += ", ";
         first = false;
         result += g->name;
         result += "=";
@@ -50,7 +51,8 @@ static PyObject *py_repr_from_getset(FFPythonContext *c, const char *type_name, 
             if (repr) {
                 Py_ssize_t size;
                 const char *s = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
-                if (s) result.append(s, size);
+                if (s)
+                    result.append(s, size);
                 pyfuncs->Py_DecRef(repr);
             }
             pyfuncs->Py_DecRef(val);
@@ -999,7 +1001,8 @@ static PyObject *py_Polygon_mp_subscript(PyObject *self, PyObject *key)
     PythonFunctions *pyfuncs = &c->pyfuncs;
     const Polygon *polygon = (const Polygon *) s->ptr;
     long idx = pyfuncs->PyLong_AsLong(key);
-    if (idx < 0) idx += (long) polygon->points.size();
+    if (idx < 0)
+        idx += (long) polygon->points.size();
     if (idx < 0 || idx >= (long) polygon->points.size()) {
         pyfuncs->PyErr_SetString(c->PyExc_IndexError, "Polygon index out of range");
         return nullptr;
@@ -1017,7 +1020,8 @@ static PyObject *py_Polygon_repr(PyObject *self)
     const Polygon *polygon = (const Polygon *) s->ptr;
     std::string result = "Polygon([";
     for (size_t i = 0; i < polygon->points.size(); i++) {
-        if (i > 0) result += ", ";
+        if (i > 0)
+            result += ", ";
         char buf[64];
         snprintf(buf, sizeof(buf), "(%d, %d)", (int) polygon->points[i].x(), (int) polygon->points[i].y());
         result += buf;
@@ -1066,7 +1070,8 @@ static PyObject *py_Polygons_mp_subscript(PyObject *self, PyObject *key)
     PythonFunctions *pyfuncs = &c->pyfuncs;
     const Polygons *polygons = (const Polygons *) s->ptr;
     long idx = pyfuncs->PyLong_AsLong(key);
-    if (idx < 0) idx += (long) polygons->size();
+    if (idx < 0)
+        idx += (long) polygons->size();
     if (idx < 0 || idx >= (long) polygons->size()) {
         pyfuncs->PyErr_SetString(c->PyExc_IndexError, "Polygons index out of range");
         return nullptr;
@@ -1082,12 +1087,14 @@ static PyObject *py_Polygons_repr(PyObject *self)
     const Polygons *polygons = (const Polygons *) s->ptr;
     std::string result = "Polygons([";
     for (size_t i = 0; i < polygons->size(); i++) {
-        if (i > 0) result += ", ";
+        if (i > 0)
+            result += ", ";
         PyObject *poly = new_py_Polygon(c, &(*polygons)[i]);
         PyObject *repr = pyfuncs->PyObject_Repr(poly);
         Py_ssize_t size;
         const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
-        if (str) result.append(str, size);
+        if (str)
+            result.append(str, size);
         pyfuncs->Py_DecRef(repr);
         pyfuncs->Py_DecRef(poly);
     }
@@ -1190,7 +1197,8 @@ static PyObject *py_ExPolygons_mp_subscript(PyObject *self, PyObject *key)
     PythonFunctions *pyfuncs = &c->pyfuncs;
     const ExPolygons *expolygons = (const ExPolygons *) s->ptr;
     long idx = pyfuncs->PyLong_AsLong(key);
-    if (idx < 0) idx += (long) expolygons->size();
+    if (idx < 0)
+        idx += (long) expolygons->size();
     if (idx < 0 || idx >= (long) expolygons->size()) {
         pyfuncs->PyErr_SetString(c->PyExc_IndexError, "ExPolygons index out of range");
         return nullptr;
@@ -1206,12 +1214,14 @@ static PyObject *py_ExPolygons_repr(PyObject *self)
     const ExPolygons *expolygons = (const ExPolygons *) s->ptr;
     std::string result = "ExPolygons([";
     for (size_t i = 0; i < expolygons->size(); i++) {
-        if (i > 0) result += ", ";
+        if (i > 0)
+            result += ", ";
         PyObject *expoly = new_py_ExPolygon(c, &(*expolygons)[i]);
         PyObject *repr = pyfuncs->PyObject_Repr(expoly);
         Py_ssize_t size;
         const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
-        if (str) result.append(str, size);
+        if (str)
+            result.append(str, size);
         pyfuncs->Py_DecRef(repr);
         pyfuncs->Py_DecRef(expoly);
     }
