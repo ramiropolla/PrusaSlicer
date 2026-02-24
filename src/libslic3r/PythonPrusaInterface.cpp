@@ -286,250 +286,78 @@ static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRe
 }
 
 /*********************************************************************/
-enum PrintObjectConfigField {
-    PrintObjectConfig_BRIM_SEPARATION,
-    PrintObjectConfig_BRIM_TYPE,
-    PrintObjectConfig_BRIM_WIDTH,
-    PrintObjectConfig_DONT_SUPPORT_BRIDGES,
-    PrintObjectConfig_ELEFANT_FOOT_COMPENSATION,
-    PrintObjectConfig_EXTRUSION_WIDTH,
-    PrintObjectConfig_FIRST_LAYER_ACCELERATION_OVER_RAFT,
-    PrintObjectConfig_FIRST_LAYER_SPEED_OVER_RAFT,
-    PrintObjectConfig_INTERFACE_SHELLS,
-    PrintObjectConfig_LAYER_HEIGHT,
-    PrintObjectConfig_MMU_SEGMENTED_REGION_MAX_WIDTH,
-    PrintObjectConfig_MMU_SEGMENTED_REGION_INTERLOCKING_DEPTH,
-    PrintObjectConfig_RAFT_CONTACT_DISTANCE,
-    PrintObjectConfig_RAFT_EXPANSION,
-    PrintObjectConfig_RAFT_FIRST_LAYER_DENSITY,
-    PrintObjectConfig_RAFT_FIRST_LAYER_EXPANSION,
-    PrintObjectConfig_RAFT_LAYERS,
-    PrintObjectConfig_SEAM_POSITION,
-    PrintObjectConfig_STAGGERED_INNER_SEAMS,
-    PrintObjectConfig_SLICE_CLOSING_RADIUS,
-    PrintObjectConfig_SLICING_MODE,
-    PrintObjectConfig_PERIMETER_GENERATOR,
-    PrintObjectConfig_WALL_TRANSITION_LENGTH,
-    PrintObjectConfig_WALL_TRANSITION_FILTER_DEVIATION,
-    PrintObjectConfig_WALL_TRANSITION_ANGLE,
-    PrintObjectConfig_WALL_DISTRIBUTION_COUNT,
-    PrintObjectConfig_MIN_FEATURE_SIZE,
-    PrintObjectConfig_MIN_BEAD_WIDTH,
-    PrintObjectConfig_SUPPORT_MATERIAL,
-    PrintObjectConfig_SUPPORT_MATERIAL_AUTO,
-    PrintObjectConfig_SUPPORT_MATERIAL_ANGLE,
-    PrintObjectConfig_SUPPORT_MATERIAL_BUILDPLATE_ONLY,
-    PrintObjectConfig_SUPPORT_MATERIAL_CONTACT_DISTANCE,
-    PrintObjectConfig_SUPPORT_MATERIAL_BOTTOM_CONTACT_DISTANCE,
-    PrintObjectConfig_SUPPORT_MATERIAL_ENFORCE_LAYERS,
-    PrintObjectConfig_SUPPORT_MATERIAL_EXTRUDER,
-    PrintObjectConfig_SUPPORT_MATERIAL_EXTRUSION_WIDTH,
-    PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_CONTACT_LOOPS,
-    PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_EXTRUDER,
-    PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_LAYERS,
-    PrintObjectConfig_SUPPORT_MATERIAL_BOTTOM_INTERFACE_LAYERS,
-    PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_SPACING,
-    PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_SPEED,
-    PrintObjectConfig_SUPPORT_MATERIAL_PATTERN,
-    PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_PATTERN,
-    PrintObjectConfig_SUPPORT_MATERIAL_CLOSING_RADIUS,
-    PrintObjectConfig_SUPPORT_MATERIAL_SPACING,
-    PrintObjectConfig_SUPPORT_MATERIAL_SPEED,
-    PrintObjectConfig_SUPPORT_MATERIAL_STYLE,
-    PrintObjectConfig_SUPPORT_MATERIAL_SYNCHRONIZE_LAYERS,
-    PrintObjectConfig_SUPPORT_MATERIAL_THRESHOLD,
-    PrintObjectConfig_SUPPORT_MATERIAL_WITH_SHEATH,
-    PrintObjectConfig_SUPPORT_MATERIAL_XY_SPACING,
-    PrintObjectConfig_SUPPORT_TREE_ANGLE,
-    PrintObjectConfig_SUPPORT_TREE_ANGLE_SLOW,
-    PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER,
-    PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER_ANGLE,
-    PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER_DOUBLE_WALL,
-    PrintObjectConfig_SUPPORT_TREE_TOP_RATE,
-    PrintObjectConfig_SUPPORT_TREE_BRANCH_DISTANCE,
-    PrintObjectConfig_SUPPORT_TREE_TIP_DIAMETER,
-    PrintObjectConfig_THICK_BRIDGES,
-    PrintObjectConfig_XY_SIZE_COMPENSATION,
-    PrintObjectConfig_WIPE_INTO_OBJECTS,
-    PrintObjectConfig_INTERLOCKING_BEAM,
-    PrintObjectConfig_INTERLOCKING_BEAM_WIDTH,
-    PrintObjectConfig_INTERLOCKING_ORIENTATION,
-    PrintObjectConfig_INTERLOCKING_BEAM_LAYER_COUNT,
-    PrintObjectConfig_INTERLOCKING_DEPTH,
-    PrintObjectConfig_INTERLOCKING_BOUNDARY_AVOIDANCE,
-};
-
-static PyObject *py_PrintObjectConfig_get(PyObject *self, void *closure)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    const PrintObjectConfig *cfg = (const PrintObjectConfig *) s->ptr;
-    switch ((PrintObjectConfigField)(intptr_t) closure) {
-    case PrintObjectConfig_BRIM_SEPARATION:                          return c->pyfuncs.PyFloat_FromDouble(cfg->brim_separation.value);
-    case PrintObjectConfig_BRIM_TYPE:                                return c->pyfuncs.PyLong_FromLong   ((int) cfg->brim_type.value);
-    case PrintObjectConfig_BRIM_WIDTH:                               return c->pyfuncs.PyFloat_FromDouble(cfg->brim_width.value);
-    case PrintObjectConfig_DONT_SUPPORT_BRIDGES:                     return c->pyfuncs.PyBool_FromLong   (cfg->dont_support_bridges.value);
-    case PrintObjectConfig_ELEFANT_FOOT_COMPENSATION:                return c->pyfuncs.PyFloat_FromDouble(cfg->elefant_foot_compensation.value);
-    case PrintObjectConfig_EXTRUSION_WIDTH:                          return c->pyfuncs.PyFloat_FromDouble(cfg->extrusion_width.value);
-    case PrintObjectConfig_FIRST_LAYER_ACCELERATION_OVER_RAFT:       return c->pyfuncs.PyFloat_FromDouble(cfg->first_layer_acceleration_over_raft.value);
-    case PrintObjectConfig_FIRST_LAYER_SPEED_OVER_RAFT:              return c->pyfuncs.PyFloat_FromDouble(cfg->first_layer_speed_over_raft.value);
-    case PrintObjectConfig_INTERFACE_SHELLS:                         return c->pyfuncs.PyBool_FromLong   (cfg->interface_shells.value);
-    case PrintObjectConfig_LAYER_HEIGHT:                             return c->pyfuncs.PyFloat_FromDouble(cfg->layer_height.value);
-    case PrintObjectConfig_MMU_SEGMENTED_REGION_MAX_WIDTH:           return c->pyfuncs.PyFloat_FromDouble(cfg->mmu_segmented_region_max_width.value);
-    case PrintObjectConfig_MMU_SEGMENTED_REGION_INTERLOCKING_DEPTH:  return c->pyfuncs.PyFloat_FromDouble(cfg->mmu_segmented_region_interlocking_depth.value);
-    case PrintObjectConfig_RAFT_CONTACT_DISTANCE:                    return c->pyfuncs.PyFloat_FromDouble(cfg->raft_contact_distance.value);
-    case PrintObjectConfig_RAFT_EXPANSION:                           return c->pyfuncs.PyFloat_FromDouble(cfg->raft_expansion.value);
-    case PrintObjectConfig_RAFT_FIRST_LAYER_DENSITY:                 return c->pyfuncs.PyFloat_FromDouble(cfg->raft_first_layer_density.value);
-    case PrintObjectConfig_RAFT_FIRST_LAYER_EXPANSION:               return c->pyfuncs.PyFloat_FromDouble(cfg->raft_first_layer_expansion.value);
-    case PrintObjectConfig_RAFT_LAYERS:                              return c->pyfuncs.PyLong_FromLong   (cfg->raft_layers.value);
-    case PrintObjectConfig_SEAM_POSITION:                            return c->pyfuncs.PyLong_FromLong   ((int) cfg->seam_position.value);
-    case PrintObjectConfig_STAGGERED_INNER_SEAMS:                    return c->pyfuncs.PyBool_FromLong   (cfg->staggered_inner_seams.value);
-    case PrintObjectConfig_SLICE_CLOSING_RADIUS:                     return c->pyfuncs.PyFloat_FromDouble(cfg->slice_closing_radius.value);
-    case PrintObjectConfig_SLICING_MODE:                             return c->pyfuncs.PyLong_FromLong   ((int) cfg->slicing_mode.value);
-    case PrintObjectConfig_PERIMETER_GENERATOR:                      return c->pyfuncs.PyLong_FromLong   ((int) cfg->perimeter_generator.value);
-    case PrintObjectConfig_WALL_TRANSITION_LENGTH:                   return c->pyfuncs.PyFloat_FromDouble(cfg->wall_transition_length.value);
-    case PrintObjectConfig_WALL_TRANSITION_FILTER_DEVIATION:         return c->pyfuncs.PyFloat_FromDouble(cfg->wall_transition_filter_deviation.value);
-    case PrintObjectConfig_WALL_TRANSITION_ANGLE:                    return c->pyfuncs.PyFloat_FromDouble(cfg->wall_transition_angle.value);
-    case PrintObjectConfig_WALL_DISTRIBUTION_COUNT:                  return c->pyfuncs.PyLong_FromLong   (cfg->wall_distribution_count.value);
-    case PrintObjectConfig_MIN_FEATURE_SIZE:                         return c->pyfuncs.PyFloat_FromDouble(cfg->min_feature_size.value);
-    case PrintObjectConfig_MIN_BEAD_WIDTH:                           return c->pyfuncs.PyFloat_FromDouble(cfg->min_bead_width.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL:                         return c->pyfuncs.PyBool_FromLong   (cfg->support_material.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_AUTO:                    return c->pyfuncs.PyBool_FromLong   (cfg->support_material_auto.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_ANGLE:                   return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_angle.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_BUILDPLATE_ONLY:         return c->pyfuncs.PyBool_FromLong   (cfg->support_material_buildplate_only.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_CONTACT_DISTANCE:        return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_contact_distance.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_BOTTOM_CONTACT_DISTANCE: return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_bottom_contact_distance.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_ENFORCE_LAYERS:          return c->pyfuncs.PyLong_FromLong   (cfg->support_material_enforce_layers.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_EXTRUDER:                return c->pyfuncs.PyLong_FromLong   (cfg->support_material_extruder.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_EXTRUSION_WIDTH:         return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_extrusion_width.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_CONTACT_LOOPS: return c->pyfuncs.PyBool_FromLong   (cfg->support_material_interface_contact_loops.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_EXTRUDER:      return c->pyfuncs.PyLong_FromLong   (cfg->support_material_interface_extruder.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_LAYERS:        return c->pyfuncs.PyLong_FromLong   (cfg->support_material_interface_layers.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_BOTTOM_INTERFACE_LAYERS: return c->pyfuncs.PyLong_FromLong   (cfg->support_material_bottom_interface_layers.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_SPACING:       return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_interface_spacing.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_SPEED:         return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_interface_speed.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_PATTERN:                 return c->pyfuncs.PyLong_FromLong   ((int) cfg->support_material_pattern.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_PATTERN:       return c->pyfuncs.PyLong_FromLong   ((int) cfg->support_material_interface_pattern.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_CLOSING_RADIUS:          return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_closing_radius.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_SPACING:                 return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_spacing.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_SPEED:                   return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_speed.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_STYLE:                   return c->pyfuncs.PyLong_FromLong   ((int) cfg->support_material_style.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_SYNCHRONIZE_LAYERS:      return c->pyfuncs.PyBool_FromLong   (cfg->support_material_synchronize_layers.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_THRESHOLD:               return c->pyfuncs.PyLong_FromLong   (cfg->support_material_threshold.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_WITH_SHEATH:             return c->pyfuncs.PyBool_FromLong   (cfg->support_material_with_sheath.value);
-    case PrintObjectConfig_SUPPORT_MATERIAL_XY_SPACING:              return c->pyfuncs.PyFloat_FromDouble(cfg->support_material_xy_spacing.value);
-    case PrintObjectConfig_SUPPORT_TREE_ANGLE:                       return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_angle.value);
-    case PrintObjectConfig_SUPPORT_TREE_ANGLE_SLOW:                  return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_angle_slow.value);
-    case PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER:             return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_branch_diameter.value);
-    case PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER_ANGLE:       return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_branch_diameter_angle.value);
-    case PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER_DOUBLE_WALL: return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_branch_diameter_double_wall.value);
-    case PrintObjectConfig_SUPPORT_TREE_TOP_RATE:                    return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_top_rate.value);
-    case PrintObjectConfig_SUPPORT_TREE_BRANCH_DISTANCE:             return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_branch_distance.value);
-    case PrintObjectConfig_SUPPORT_TREE_TIP_DIAMETER:                return c->pyfuncs.PyFloat_FromDouble(cfg->support_tree_tip_diameter.value);
-    case PrintObjectConfig_THICK_BRIDGES:                            return c->pyfuncs.PyBool_FromLong   (cfg->thick_bridges.value);
-    case PrintObjectConfig_XY_SIZE_COMPENSATION:                     return c->pyfuncs.PyFloat_FromDouble(cfg->xy_size_compensation.value);
-    case PrintObjectConfig_WIPE_INTO_OBJECTS:                        return c->pyfuncs.PyBool_FromLong   (cfg->wipe_into_objects.value);
-    case PrintObjectConfig_INTERLOCKING_BEAM:                        return c->pyfuncs.PyBool_FromLong   (cfg->interlocking_beam.value);
-    case PrintObjectConfig_INTERLOCKING_BEAM_WIDTH:                  return c->pyfuncs.PyFloat_FromDouble(cfg->interlocking_beam_width.value);
-    case PrintObjectConfig_INTERLOCKING_ORIENTATION:                 return c->pyfuncs.PyFloat_FromDouble(cfg->interlocking_orientation.value);
-    case PrintObjectConfig_INTERLOCKING_BEAM_LAYER_COUNT:            return c->pyfuncs.PyLong_FromLong   (cfg->interlocking_beam_layer_count.value);
-    case PrintObjectConfig_INTERLOCKING_DEPTH:                       return c->pyfuncs.PyLong_FromLong   (cfg->interlocking_depth.value);
-    case PrintObjectConfig_INTERLOCKING_BOUNDARY_AVOIDANCE:          return c->pyfuncs.PyLong_FromLong   (cfg->interlocking_boundary_avoidance.value);
-    }
-    return nullptr;
-}
-
-static PyGetSetDef py_PrintObjectConfig_getset[] = {
-    { "brim_separation",                          py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_BRIM_SEPARATION) },
-    { "brim_type",                                py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_BRIM_TYPE) },
-    { "brim_width",                               py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_BRIM_WIDTH) },
-    { "dont_support_bridges",                     py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_DONT_SUPPORT_BRIDGES) },
-    { "elefant_foot_compensation",                py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_ELEFANT_FOOT_COMPENSATION) },
-    { "extrusion_width",                          py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_EXTRUSION_WIDTH) },
-    { "first_layer_acceleration_over_raft",       py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_FIRST_LAYER_ACCELERATION_OVER_RAFT) },
-    { "first_layer_speed_over_raft",              py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_FIRST_LAYER_SPEED_OVER_RAFT) },
-    { "interface_shells",                         py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_INTERFACE_SHELLS) },
-    { "layer_height",                             py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_LAYER_HEIGHT) },
-    { "mmu_segmented_region_max_width",           py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_MMU_SEGMENTED_REGION_MAX_WIDTH) },
-    { "mmu_segmented_region_interlocking_depth",  py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_MMU_SEGMENTED_REGION_INTERLOCKING_DEPTH) },
-    { "raft_contact_distance",                    py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_RAFT_CONTACT_DISTANCE) },
-    { "raft_expansion",                           py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_RAFT_EXPANSION) },
-    { "raft_first_layer_density",                 py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_RAFT_FIRST_LAYER_DENSITY) },
-    { "raft_first_layer_expansion",               py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_RAFT_FIRST_LAYER_EXPANSION) },
-    { "raft_layers",                              py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_RAFT_LAYERS) },
-    { "seam_position",                            py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SEAM_POSITION) },
-    { "staggered_inner_seams",                    py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_STAGGERED_INNER_SEAMS) },
-    { "slice_closing_radius",                     py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SLICE_CLOSING_RADIUS) },
-    { "slicing_mode",                             py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SLICING_MODE) },
-    { "perimeter_generator",                      py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_PERIMETER_GENERATOR) },
-    { "wall_transition_length",                   py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_WALL_TRANSITION_LENGTH) },
-    { "wall_transition_filter_deviation",         py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_WALL_TRANSITION_FILTER_DEVIATION) },
-    { "wall_transition_angle",                    py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_WALL_TRANSITION_ANGLE) },
-    { "wall_distribution_count",                  py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_WALL_DISTRIBUTION_COUNT) },
-    { "min_feature_size",                         py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_MIN_FEATURE_SIZE) },
-    { "min_bead_width",                           py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_MIN_BEAD_WIDTH) },
-    { "support_material",                         py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL) },
-    { "support_material_auto",                    py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_AUTO) },
-    { "support_material_angle",                   py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_ANGLE) },
-    { "support_material_buildplate_only",         py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_BUILDPLATE_ONLY) },
-    { "support_material_contact_distance",        py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_CONTACT_DISTANCE) },
-    { "support_material_bottom_contact_distance", py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_BOTTOM_CONTACT_DISTANCE) },
-    { "support_material_enforce_layers",          py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_ENFORCE_LAYERS) },
-    { "support_material_extruder",                py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_EXTRUDER) },
-    { "support_material_extrusion_width",         py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_EXTRUSION_WIDTH) },
-    { "support_material_interface_contact_loops", py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_CONTACT_LOOPS) },
-    { "support_material_interface_extruder",      py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_EXTRUDER) },
-    { "support_material_interface_layers",        py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_LAYERS) },
-    { "support_material_bottom_interface_layers", py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_BOTTOM_INTERFACE_LAYERS) },
-    { "support_material_interface_spacing",       py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_SPACING) },
-    { "support_material_interface_speed",         py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_SPEED) },
-    { "support_material_pattern",                 py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_PATTERN) },
-    { "support_material_interface_pattern",       py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_INTERFACE_PATTERN) },
-    { "support_material_closing_radius",          py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_CLOSING_RADIUS) },
-    { "support_material_spacing",                 py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_SPACING) },
-    { "support_material_speed",                   py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_SPEED) },
-    { "support_material_style",                   py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_STYLE) },
-    { "support_material_synchronize_layers",      py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_SYNCHRONIZE_LAYERS) },
-    { "support_material_threshold",               py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_THRESHOLD) },
-    { "support_material_with_sheath",             py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_WITH_SHEATH) },
-    { "support_material_xy_spacing",              py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_MATERIAL_XY_SPACING) },
-    { "support_tree_angle",                       py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_ANGLE) },
-    { "support_tree_angle_slow",                  py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_ANGLE_SLOW) },
-    { "support_tree_branch_diameter",             py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER) },
-    { "support_tree_branch_diameter_angle",       py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER_ANGLE) },
-    { "support_tree_branch_diameter_double_wall", py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_BRANCH_DIAMETER_DOUBLE_WALL) },
-    { "support_tree_top_rate",                    py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_TOP_RATE) },
-    { "support_tree_branch_distance",             py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_BRANCH_DISTANCE) },
-    { "support_tree_tip_diameter",                py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_SUPPORT_TREE_TIP_DIAMETER) },
-    { "thick_bridges",                            py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_THICK_BRIDGES) },
-    { "xy_size_compensation",                     py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_XY_SIZE_COMPENSATION) },
-    { "wipe_into_objects",                        py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_WIPE_INTO_OBJECTS) },
-    { "interlocking_beam",                        py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_INTERLOCKING_BEAM) },
-    { "interlocking_beam_width",                  py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_INTERLOCKING_BEAM_WIDTH) },
-    { "interlocking_orientation",                 py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_INTERLOCKING_ORIENTATION) },
-    { "interlocking_beam_layer_count",            py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_INTERLOCKING_BEAM_LAYER_COUNT) },
-    { "interlocking_depth",                       py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_INTERLOCKING_DEPTH) },
-    { "interlocking_boundary_avoidance",          py_PrintObjectConfig_get, nullptr, nullptr, EPTR(PrintObjectConfig_INTERLOCKING_BOUNDARY_AVOIDANCE) },
-    { nullptr, nullptr, nullptr, nullptr, nullptr },
-};
-
-static PyObject *py_PrintObjectConfig_repr(PyObject *self)
-{
-    return py_repr_from_getset(self, py_PrintObjectConfig_getset, "PrintObjectConfig");
-}
-
-static PyType_Slot py_PrintObjectConfig_slots[] = {
-    { Py_tp_getset, py_PrintObjectConfig_getset },
-    { Py_tp_repr,   (void *) py_PrintObjectConfig_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_PrintObjectConfig_spec = {
+static py_getset<PrintObjectConfig, 70> py_PrintObjectConfig_getset = {
     "PrintObjectConfig",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_PrintObjectConfig_slots,
+    py_get_field<PrintObjectConfig, double> { "brim_separation",                          [](auto *self) { return self->brim_separation.value; } },
+    py_get_field<PrintObjectConfig, int>    { "brim_type",                                [](auto *self) { return (int) self->brim_type.value; } },
+    py_get_field<PrintObjectConfig, double> { "brim_width",                               [](auto *self) { return self->brim_width.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "dont_support_bridges",                     [](auto *self) { return self->dont_support_bridges.value; } },
+    py_get_field<PrintObjectConfig, double> { "elefant_foot_compensation",                [](auto *self) { return self->elefant_foot_compensation.value; } },
+    py_get_field<PrintObjectConfig, double> { "extrusion_width",                          [](auto *self) { return self->extrusion_width.value; } },
+    py_get_field<PrintObjectConfig, double> { "first_layer_acceleration_over_raft",       [](auto *self) { return self->first_layer_acceleration_over_raft.value; } },
+    py_get_field<PrintObjectConfig, double> { "first_layer_speed_over_raft",              [](auto *self) { return self->first_layer_speed_over_raft.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "interface_shells",                         [](auto *self) { return self->interface_shells.value; } },
+    py_get_field<PrintObjectConfig, double> { "layer_height",                             [](auto *self) { return self->layer_height.value; } },
+    py_get_field<PrintObjectConfig, double> { "mmu_segmented_region_max_width",           [](auto *self) { return self->mmu_segmented_region_max_width.value; } },
+    py_get_field<PrintObjectConfig, double> { "mmu_segmented_region_interlocking_depth",  [](auto *self) { return self->mmu_segmented_region_interlocking_depth.value; } },
+    py_get_field<PrintObjectConfig, double> { "raft_contact_distance",                    [](auto *self) { return self->raft_contact_distance.value; } },
+    py_get_field<PrintObjectConfig, double> { "raft_expansion",                           [](auto *self) { return self->raft_expansion.value; } },
+    py_get_field<PrintObjectConfig, double> { "raft_first_layer_density",                 [](auto *self) { return self->raft_first_layer_density.value; } },
+    py_get_field<PrintObjectConfig, double> { "raft_first_layer_expansion",               [](auto *self) { return self->raft_first_layer_expansion.value; } },
+    py_get_field<PrintObjectConfig, int>    { "raft_layers",                              [](auto *self) { return self->raft_layers.value; } },
+    py_get_field<PrintObjectConfig, int>    { "seam_position",                            [](auto *self) { return (int) self->seam_position.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "staggered_inner_seams",                    [](auto *self) { return self->staggered_inner_seams.value; } },
+    py_get_field<PrintObjectConfig, double> { "slice_closing_radius",                     [](auto *self) { return self->slice_closing_radius.value; } },
+    py_get_field<PrintObjectConfig, int>    { "slicing_mode",                             [](auto *self) { return (int) self->slicing_mode.value; } },
+    py_get_field<PrintObjectConfig, int>    { "perimeter_generator",                      [](auto *self) { return (int) self->perimeter_generator.value; } },
+    py_get_field<PrintObjectConfig, double> { "wall_transition_length",                   [](auto *self) { return self->wall_transition_length.value; } },
+    py_get_field<PrintObjectConfig, double> { "wall_transition_filter_deviation",         [](auto *self) { return self->wall_transition_filter_deviation.value; } },
+    py_get_field<PrintObjectConfig, double> { "wall_transition_angle",                    [](auto *self) { return self->wall_transition_angle.value; } },
+    py_get_field<PrintObjectConfig, int>    { "wall_distribution_count",                  [](auto *self) { return self->wall_distribution_count.value; } },
+    py_get_field<PrintObjectConfig, double> { "min_feature_size",                         [](auto *self) { return self->min_feature_size.value; } },
+    py_get_field<PrintObjectConfig, double> { "min_bead_width",                           [](auto *self) { return self->min_bead_width.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "support_material",                         [](auto *self) { return self->support_material.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "support_material_auto",                    [](auto *self) { return self->support_material_auto.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_angle",                   [](auto *self) { return self->support_material_angle.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "support_material_buildplate_only",         [](auto *self) { return self->support_material_buildplate_only.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_contact_distance",        [](auto *self) { return self->support_material_contact_distance.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_bottom_contact_distance", [](auto *self) { return self->support_material_bottom_contact_distance.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_enforce_layers",          [](auto *self) { return self->support_material_enforce_layers.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_extruder",                [](auto *self) { return self->support_material_extruder.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_extrusion_width",         [](auto *self) { return self->support_material_extrusion_width.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "support_material_interface_contact_loops", [](auto *self) { return self->support_material_interface_contact_loops.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_interface_extruder",      [](auto *self) { return self->support_material_interface_extruder.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_interface_layers",        [](auto *self) { return self->support_material_interface_layers.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_bottom_interface_layers", [](auto *self) { return self->support_material_bottom_interface_layers.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_interface_spacing",       [](auto *self) { return self->support_material_interface_spacing.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_interface_speed",         [](auto *self) { return self->support_material_interface_speed.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_pattern",                 [](auto *self) { return (int) self->support_material_pattern.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_interface_pattern",       [](auto *self) { return (int) self->support_material_interface_pattern.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_closing_radius",          [](auto *self) { return self->support_material_closing_radius.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_spacing",                 [](auto *self) { return self->support_material_spacing.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_speed",                   [](auto *self) { return self->support_material_speed.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_style",                   [](auto *self) { return (int) self->support_material_style.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "support_material_synchronize_layers",      [](auto *self) { return self->support_material_synchronize_layers.value; } },
+    py_get_field<PrintObjectConfig, int>    { "support_material_threshold",               [](auto *self) { return self->support_material_threshold.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "support_material_with_sheath",             [](auto *self) { return self->support_material_with_sheath.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_material_xy_spacing",              [](auto *self) { return self->support_material_xy_spacing.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_angle",                       [](auto *self) { return self->support_tree_angle.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_angle_slow",                  [](auto *self) { return self->support_tree_angle_slow.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_branch_diameter",             [](auto *self) { return self->support_tree_branch_diameter.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_branch_diameter_angle",       [](auto *self) { return self->support_tree_branch_diameter_angle.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_branch_diameter_double_wall", [](auto *self) { return self->support_tree_branch_diameter_double_wall.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_top_rate",                    [](auto *self) { return self->support_tree_top_rate.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_branch_distance",             [](auto *self) { return self->support_tree_branch_distance.value; } },
+    py_get_field<PrintObjectConfig, double> { "support_tree_tip_diameter",                [](auto *self) { return self->support_tree_tip_diameter.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "thick_bridges",                            [](auto *self) { return self->thick_bridges.value; } },
+    py_get_field<PrintObjectConfig, double> { "xy_size_compensation",                     [](auto *self) { return self->xy_size_compensation.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "wipe_into_objects",                        [](auto *self) { return self->wipe_into_objects.value; } },
+    py_get_field<PrintObjectConfig, bool>   { "interlocking_beam",                        [](auto *self) { return self->interlocking_beam.value; } },
+    py_get_field<PrintObjectConfig, double> { "interlocking_beam_width",                  [](auto *self) { return self->interlocking_beam_width.value; } },
+    py_get_field<PrintObjectConfig, double> { "interlocking_orientation",                 [](auto *self) { return self->interlocking_orientation.value; } },
+    py_get_field<PrintObjectConfig, int>    { "interlocking_beam_layer_count",            [](auto *self) { return self->interlocking_beam_layer_count.value; } },
+    py_get_field<PrintObjectConfig, int>    { "interlocking_depth",                       [](auto *self) { return self->interlocking_depth.value; } },
+    py_get_field<PrintObjectConfig, int>    { "interlocking_boundary_avoidance",          [](auto *self) { return self->interlocking_boundary_avoidance.value; } },
 };
 
 static PyObject *new_py_PrintObjectConfig(FFPythonContext *py_ctx, const PrintObjectConfig *config)
@@ -539,6 +367,8 @@ static PyObject *new_py_PrintObjectConfig(FFPythonContext *py_ctx, const PrintOb
     pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PrintObjectConfigType);
     obj->py_ctx = py_ctx;
     obj->ptr = config;
+    obj->type_name = py_PrintObjectConfig_getset.m_spec.name;
+    obj->getset = py_PrintObjectConfig_getset.m_getset;
     return (PyObject *) obj;
 }
 
@@ -1291,7 +1121,7 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
     py_ctx->PS_FlowType              = pyfuncs->PyType_FromSpec(&py_Flow_getset.m_spec);
     py_ctx->PS_ParametersType        = pyfuncs->PyType_FromSpec(&py_Parameters_spec);
     py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_getset.m_spec);
-    py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_spec);
+    py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_getset.m_spec);
     py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_spec);
     py_ctx->PS_PolygonType           = pyfuncs->PyType_FromSpec(&py_Polygon_spec);
     py_ctx->PS_PolygonsType          = pyfuncs->PyType_FromSpec(&py_Polygons_spec);
