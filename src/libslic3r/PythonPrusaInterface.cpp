@@ -64,6 +64,10 @@ static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow);
 static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRegionConfig *config);
 static PyObject *new_py_PrintObjectConfig(FFPythonContext *py_ctx, const PrintObjectConfig *config);
 static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *config);
+static PyObject *new_py_Polygon(FFPythonContext *py_ctx, const Polygon *polygon);
+static PyObject *new_py_Polygons(FFPythonContext *py_ctx, const Polygons *polygons);
+static PyObject *new_py_ExPolygon(FFPythonContext *py_ctx, const ExPolygon *expolygon);
+static PyObject *new_py_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *expolygons);
 
 /*********************************************************************/
 enum FlowField {
@@ -981,6 +985,311 @@ static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *
 }
 
 /*********************************************************************/
+// Polygon: wraps const Polygon *, exposes points as sequence of (x, y) tuples.
+static Py_ssize_t py_Polygon_mp_length(PyObject *self)
+{
+    const Polygon *polygon = (const Polygon *) ((py_wrapper *) self)->ptr;
+    return (Py_ssize_t) polygon->points.size();
+}
+
+static PyObject *py_Polygon_mp_subscript(PyObject *self, PyObject *key)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    PythonFunctions *pyfuncs = &c->pyfuncs;
+    const Polygon *polygon = (const Polygon *) s->ptr;
+    long idx = pyfuncs->PyLong_AsLong(key);
+    if (idx < 0) idx += (long) polygon->points.size();
+    if (idx < 0 || idx >= (long) polygon->points.size()) {
+        pyfuncs->PyErr_SetString(c->PyExc_IndexError, "Polygon index out of range");
+        return nullptr;
+    }
+    const Point &pt = polygon->points[idx];
+    PyObject *tuple = pyfuncs->PyTuple_New(2);
+    pyfuncs->PyTuple_SetItem(tuple, 0, pyfuncs->PyLong_FromLong(pt.x()));
+    pyfuncs->PyTuple_SetItem(tuple, 1, pyfuncs->PyLong_FromLong(pt.y()));
+    return tuple;
+}
+
+static PyObject *py_Polygon_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    const Polygon *polygon = (const Polygon *) s->ptr;
+    std::string result = "Polygon([";
+    for (size_t i = 0; i < polygon->points.size(); i++) {
+        if (i > 0) result += ", ";
+        char buf[64];
+        snprintf(buf, sizeof(buf), "(%d, %d)", (int) polygon->points[i].x(), (int) polygon->points[i].y());
+        result += buf;
+    }
+    result += "])";
+    return s->py_ctx->pyfuncs.PyUnicode_FromString(result.c_str());
+}
+
+static PyType_Slot py_Polygon_slots[] = {
+    { Py_mp_length,    (void *) py_Polygon_mp_length },
+    { Py_mp_subscript, (void *) py_Polygon_mp_subscript },
+    { Py_tp_repr,      (void *) py_Polygon_repr },
+    { 0, nullptr },
+};
+
+static PyType_Spec py_Polygon_spec = {
+    "Polygon",
+    (int) sizeof(py_wrapper),
+    0,
+    Py_TPFLAGS_DEFAULT,
+    py_Polygon_slots,
+};
+
+static PyObject *new_py_Polygon(FFPythonContext *py_ctx, const Polygon *polygon)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
+    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PolygonType);
+    obj->py_ctx = py_ctx;
+    obj->ptr = polygon;
+    return (PyObject *) obj;
+}
+
+/*********************************************************************/
+// Polygons: wraps const Polygons *, exposes as sequence of Polygon.
+static Py_ssize_t py_Polygons_mp_length(PyObject *self)
+{
+    const Polygons *polygons = (const Polygons *) ((py_wrapper *) self)->ptr;
+    return (Py_ssize_t) polygons->size();
+}
+
+static PyObject *py_Polygons_mp_subscript(PyObject *self, PyObject *key)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    PythonFunctions *pyfuncs = &c->pyfuncs;
+    const Polygons *polygons = (const Polygons *) s->ptr;
+    long idx = pyfuncs->PyLong_AsLong(key);
+    if (idx < 0) idx += (long) polygons->size();
+    if (idx < 0 || idx >= (long) polygons->size()) {
+        pyfuncs->PyErr_SetString(c->PyExc_IndexError, "Polygons index out of range");
+        return nullptr;
+    }
+    return new_py_Polygon(c, &(*polygons)[idx]);
+}
+
+static PyObject *py_Polygons_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    PythonFunctions *pyfuncs = &c->pyfuncs;
+    const Polygons *polygons = (const Polygons *) s->ptr;
+    std::string result = "Polygons([";
+    for (size_t i = 0; i < polygons->size(); i++) {
+        if (i > 0) result += ", ";
+        PyObject *poly = new_py_Polygon(c, &(*polygons)[i]);
+        PyObject *repr = pyfuncs->PyObject_Repr(poly);
+        Py_ssize_t size;
+        const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
+        if (str) result.append(str, size);
+        pyfuncs->Py_DecRef(repr);
+        pyfuncs->Py_DecRef(poly);
+    }
+    result += "])";
+    return pyfuncs->PyUnicode_FromString(result.c_str());
+}
+
+static PyType_Slot py_Polygons_slots[] = {
+    { Py_mp_length,    (void *) py_Polygons_mp_length },
+    { Py_mp_subscript, (void *) py_Polygons_mp_subscript },
+    { Py_tp_repr,      (void *) py_Polygons_repr },
+    { 0, nullptr },
+};
+
+static PyType_Spec py_Polygons_spec = {
+    "Polygons",
+    (int) sizeof(py_wrapper),
+    0,
+    Py_TPFLAGS_DEFAULT,
+    py_Polygons_slots,
+};
+
+static PyObject *new_py_Polygons(FFPythonContext *py_ctx, const Polygons *polygons)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
+    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PolygonsType);
+    obj->py_ctx = py_ctx;
+    obj->ptr = polygons;
+    return (PyObject *) obj;
+}
+
+/*********************************************************************/
+// ExPolygon: wraps const ExPolygon *, exposes contour (Polygon) and holes (Polygons).
+enum ExPolygonField {
+    ExPolygon_CONTOUR,
+    ExPolygon_HOLES,
+};
+
+static PyObject *py_ExPolygon_get(PyObject *self, void *closure)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    const ExPolygon *expolygon = (const ExPolygon *) s->ptr;
+    switch ((ExPolygonField)(intptr_t) closure) {
+    case ExPolygon_CONTOUR: return new_py_Polygon (c, &expolygon->contour);
+    case ExPolygon_HOLES:   return new_py_Polygons(c, &expolygon->holes);
+    }
+    return nullptr;
+}
+
+static PyGetSetDef py_ExPolygon_getset[] = {
+    { "contour", py_ExPolygon_get, nullptr, nullptr, EPTR(ExPolygon_CONTOUR) },
+    { "holes",   py_ExPolygon_get, nullptr, nullptr, EPTR(ExPolygon_HOLES) },
+    { nullptr, nullptr, nullptr, nullptr, nullptr },
+};
+
+static PyObject *py_ExPolygon_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    return py_repr_from_getset(s->py_ctx, "ExPolygon", self, py_ExPolygon_getset);
+}
+
+static PyType_Slot py_ExPolygon_slots[] = {
+    { Py_tp_getset, py_ExPolygon_getset },
+    { Py_tp_repr,   (void *) py_ExPolygon_repr },
+    { 0, nullptr },
+};
+
+static PyType_Spec py_ExPolygon_spec = {
+    "ExPolygon",
+    (int) sizeof(py_wrapper),
+    0,
+    Py_TPFLAGS_DEFAULT,
+    py_ExPolygon_slots,
+};
+
+static PyObject *new_py_ExPolygon(FFPythonContext *py_ctx, const ExPolygon *expolygon)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
+    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_ExPolygonType);
+    obj->py_ctx = py_ctx;
+    obj->ptr = expolygon;
+    return (PyObject *) obj;
+}
+
+/*********************************************************************/
+// ExPolygons: wraps const ExPolygons *, exposes as sequence of ExPolygon.
+static Py_ssize_t py_ExPolygons_mp_length(PyObject *self)
+{
+    const ExPolygons *expolygons = (const ExPolygons *) ((py_wrapper *) self)->ptr;
+    return (Py_ssize_t) expolygons->size();
+}
+
+static PyObject *py_ExPolygons_mp_subscript(PyObject *self, PyObject *key)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    PythonFunctions *pyfuncs = &c->pyfuncs;
+    const ExPolygons *expolygons = (const ExPolygons *) s->ptr;
+    long idx = pyfuncs->PyLong_AsLong(key);
+    if (idx < 0) idx += (long) expolygons->size();
+    if (idx < 0 || idx >= (long) expolygons->size()) {
+        pyfuncs->PyErr_SetString(c->PyExc_IndexError, "ExPolygons index out of range");
+        return nullptr;
+    }
+    return new_py_ExPolygon(c, &(*expolygons)[idx]);
+}
+
+static PyObject *py_ExPolygons_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    PythonFunctions *pyfuncs = &c->pyfuncs;
+    const ExPolygons *expolygons = (const ExPolygons *) s->ptr;
+    std::string result = "ExPolygons([";
+    for (size_t i = 0; i < expolygons->size(); i++) {
+        if (i > 0) result += ", ";
+        PyObject *expoly = new_py_ExPolygon(c, &(*expolygons)[i]);
+        PyObject *repr = pyfuncs->PyObject_Repr(expoly);
+        Py_ssize_t size;
+        const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
+        if (str) result.append(str, size);
+        pyfuncs->Py_DecRef(repr);
+        pyfuncs->Py_DecRef(expoly);
+    }
+    result += "])";
+    return pyfuncs->PyUnicode_FromString(result.c_str());
+}
+
+static PyType_Slot py_ExPolygons_slots[] = {
+    { Py_mp_length,    (void *) py_ExPolygons_mp_length },
+    { Py_mp_subscript, (void *) py_ExPolygons_mp_subscript },
+    { Py_tp_repr,      (void *) py_ExPolygons_repr },
+    { 0, nullptr },
+};
+
+static PyType_Spec py_ExPolygons_spec = {
+    "ExPolygons",
+    (int) sizeof(py_wrapper),
+    0,
+    Py_TPFLAGS_DEFAULT,
+    py_ExPolygons_slots,
+};
+
+static PyObject *new_py_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *expolygons)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
+    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_ExPolygonsType);
+    obj->py_ctx = py_ctx;
+    obj->ptr = expolygons;
+    return (PyObject *) obj;
+}
+
+/*********************************************************************/
+// Surface: wraps const Surface *, exposes surface_type and expolygon.
+enum SurfaceField {
+    Surface_SURFACE_TYPE,
+    Surface_EXPOLYGON,
+};
+
+static PyObject *py_Surface_get(PyObject *self, void *closure)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    FFPythonContext *c = s->py_ctx;
+    const Surface *surface = (const Surface *) s->ptr;
+    switch ((SurfaceField)(intptr_t) closure) {
+    case Surface_SURFACE_TYPE: return c->pyfuncs.PyLong_FromLong((int) surface->surface_type);
+    case Surface_EXPOLYGON:    return new_py_ExPolygon(c, &surface->expolygon);
+    }
+    return nullptr;
+}
+
+static PyGetSetDef py_Surface_getset[] = {
+    { "surface_type", py_Surface_get, nullptr, nullptr, EPTR(Surface_SURFACE_TYPE) },
+    { "expolygon",    py_Surface_get, nullptr, nullptr, EPTR(Surface_EXPOLYGON) },
+    { nullptr, nullptr, nullptr, nullptr, nullptr },
+};
+
+static PyObject *py_Surface_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    return py_repr_from_getset(s->py_ctx, "Surface", self, py_Surface_getset);
+}
+
+static PyType_Slot py_Surface_slots[] = {
+    { Py_tp_getset, py_Surface_getset },
+    { Py_tp_repr,   (void *) py_Surface_repr },
+    { 0, nullptr },
+};
+
+static PyType_Spec py_Surface_spec = {
+    "Surface",
+    (int) sizeof(py_wrapper),
+    0,
+    Py_TPFLAGS_DEFAULT,
+    py_Surface_slots,
+};
+
+/*********************************************************************/
 // Order matches PerimeterGenerator::Parameters field declaration order.
 enum ParametersField {
     Parameters_LAYER_HEIGHT,
@@ -1076,6 +1385,21 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
     py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_spec);
     py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_spec);
     py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_spec);
+    py_ctx->PS_PolygonType           = pyfuncs->PyType_FromSpec(&py_Polygon_spec);
+    py_ctx->PS_PolygonsType          = pyfuncs->PyType_FromSpec(&py_Polygons_spec);
+    py_ctx->PS_ExPolygonType         = pyfuncs->PyType_FromSpec(&py_ExPolygon_spec);
+    py_ctx->PS_ExPolygonsType        = pyfuncs->PyType_FromSpec(&py_ExPolygons_spec);
+    py_ctx->PS_SurfaceType           = pyfuncs->PyType_FromSpec(&py_Surface_spec);
+}
+
+/*********************************************************************/
+FFPythonObject *ff_python_create_dict(FFPythonContext *py_ctx)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+    PyObject *dict = pyfuncs->PyDict_New();
+    pyfuncs->PyGILState_Release(gstate);
+    return (FFPythonObject *) dict;
 }
 
 /*********************************************************************/
@@ -1087,6 +1411,29 @@ FFPythonObject *ff_python_wrap_PerimeterGenerator_Parameters(FFPythonContext *py
     pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_ParametersType);
     obj->py_ctx = py_ctx;
     obj->ptr = params;
+    pyfuncs->PyGILState_Release(gstate);
+    return (FFPythonObject *) obj;
+}
+
+/*********************************************************************/
+FFPythonObject *ff_python_wrap_Surface(FFPythonContext *py_ctx, const Surface *surface)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
+    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_SurfaceType);
+    obj->py_ctx = py_ctx;
+    obj->ptr = surface;
+    pyfuncs->PyGILState_Release(gstate);
+    return (FFPythonObject *) obj;
+}
+
+/*********************************************************************/
+FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *expolygons)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+    PyObject *obj = expolygons == nullptr ? Py_None_New(py_ctx) : new_py_ExPolygons(py_ctx, expolygons);
     pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) obj;
 }

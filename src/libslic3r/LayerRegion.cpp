@@ -140,17 +140,22 @@ void LayerRegion::make_perimeters(
     Polygons          lower_layer_polygons_cache;
 
     const Print *print = this->layer()->object()->print();
-    FFPythonContext *py_ctx = print->py_ctx();
     FFPythonObject  *py_func_dummy = print->py_func_dummy();
+    FFPythonContext *py_ctx = print->py_ctx();
+    const bool py_active = py_ctx != nullptr && py_func_dummy != nullptr;
+    FFPythonObject *py_params       = ff_python_wrap_PerimeterGenerator_Parameters(py_ctx, &params);
+    FFPythonObject *py_ctx_dict     = py_active ? ff_python_create_dict(py_ctx) : nullptr;
+    FFPythonObject *py_lower_slices = py_active ? ff_python_wrap_ExPolygons(py_ctx, lower_slices) : nullptr;
+    FFPythonObject *py_upper_slices = py_active ? ff_python_wrap_ExPolygons(py_ctx, upper_slices) : nullptr;
 
     for (const Surface &surface : slices) {
         auto perimeters_begin      = uint32_t(m_perimeters.size());
         auto gap_fills_begin       = uint32_t(m_thin_fills.size());
         auto fill_expolygons_begin = uint32_t(fill_expolygons.size());
-        if (py_ctx != nullptr && py_func_dummy != nullptr) {
-            FFPythonObject *py_params = ff_python_wrap_PerimeterGenerator_Parameters(py_ctx, &params);
-            ff_python_call_func(py_ctx, nullptr, py_func_dummy, py_params, nullptr);
-            ff_python_free_obj(py_ctx, py_params);
+        if (py_active) {
+            FFPythonObject *py_surface = ff_python_wrap_Surface(py_ctx, &surface);
+            ff_python_call_func(py_ctx, nullptr, py_func_dummy, py_ctx_dict, py_params, py_surface, py_lower_slices, py_upper_slices, nullptr);
+            ff_python_free_obj(py_ctx, py_surface);
         }
         if (this->layer()->object()->config().perimeter_generator.value == PerimeterGeneratorType::Arachne && !spiral_vase)
             PerimeterGenerator::process_arachne(
@@ -181,6 +186,10 @@ void LayerRegion::make_perimeters(
             ExtrusionRange{ gap_fills_begin,  uint32_t(m_thin_fills.size()) });
         fill_expolygons_ranges.emplace_back(ExtrusionRange{ fill_expolygons_begin, uint32_t(fill_expolygons.size()) });
     }
+    ff_python_free_obj(py_ctx, py_upper_slices);
+    ff_python_free_obj(py_ctx, py_lower_slices);
+    ff_python_free_obj(py_ctx, py_ctx_dict);
+    ff_python_free_obj(py_ctx, py_params);
 }
 
 #if 1
