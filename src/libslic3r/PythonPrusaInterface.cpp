@@ -363,7 +363,6 @@ static py_getset<PrintObjectConfig, 70> py_PrintObjectConfig_getset = {
     py_get_field<PrintObjectConfig, int>    { "interlocking_boundary_avoidance",          [](auto *self) { return self->interlocking_boundary_avoidance.value; } },
 };
 
-
 /*********************************************************************/
 // PrintConfig scalar fields, plus strings. Arrays and points are omitted.
 // Order: GCodeConfig fields first, then PrintConfig's own fields (declaration order).
