@@ -810,56 +810,15 @@ static PyObject *new_py_Polygons(FFPythonContext *py_ctx, const Polygons *polygo
 
 /*********************************************************************/
 // ExPolygon: wraps const ExPolygon *, exposes contour (Polygon) and holes (Polygons).
-enum ExPolygonField {
-    ExPolygon_CONTOUR,
-    ExPolygon_HOLES,
-};
-
-static PyObject *py_ExPolygon_get(PyObject *self, void *closure)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    const ExPolygon *expolygon = (const ExPolygon *) s->ptr;
-    switch ((ExPolygonField)(intptr_t) closure) {
-    case ExPolygon_CONTOUR: return new_py_Polygon (c, &expolygon->contour);
-    case ExPolygon_HOLES:   return new_py_Polygons(c, &expolygon->holes);
-    }
-    return nullptr;
-}
-
-static PyGetSetDef py_ExPolygon_getset[] = {
-    { "contour", py_ExPolygon_get, nullptr, nullptr, EPTR(ExPolygon_CONTOUR) },
-    { "holes",   py_ExPolygon_get, nullptr, nullptr, EPTR(ExPolygon_HOLES) },
-    { nullptr, nullptr, nullptr, nullptr, nullptr },
-};
-
-static PyObject *py_ExPolygon_repr(PyObject *self)
-{
-    return py_repr_from_getset(self, py_ExPolygon_getset, "ExPolygon");
-}
-
-static PyType_Slot py_ExPolygon_slots[] = {
-    { Py_tp_getset, py_ExPolygon_getset },
-    { Py_tp_repr,   (void *) py_ExPolygon_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_ExPolygon_spec = {
+static py_getset<ExPolygon, 2> py_ExPolygon_getset = {
     "ExPolygon",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_ExPolygon_slots,
+    py_get_field<ExPolygon, PyObject *> { "contour", [](auto *self, auto *c) { return new_py_Polygon (c, &self->contour); } },
+    py_get_field<ExPolygon, PyObject *> { "holes",   [](auto *self, auto *c) { return new_py_Polygons(c, &self->holes); } },
 };
 
 static PyObject *new_py_ExPolygon(FFPythonContext *py_ctx, const ExPolygon *expolygon)
 {
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_ExPolygonType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = expolygon;
-    return (PyObject *) obj;
+    return py_ExPolygon_getset.py_new(py_ctx, py_ctx->PS_ExPolygonType, expolygon);
 }
 
 /*********************************************************************/
@@ -988,7 +947,7 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
     py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_spec);
     py_ctx->PS_PolygonType           = pyfuncs->PyType_FromSpec(&py_Polygon_spec);
     py_ctx->PS_PolygonsType          = pyfuncs->PyType_FromSpec(&py_Polygons_spec);
-    py_ctx->PS_ExPolygonType         = pyfuncs->PyType_FromSpec(&py_ExPolygon_spec);
+    py_ctx->PS_ExPolygonType         = pyfuncs->PyType_FromSpec(&py_ExPolygon_getset.m_spec);
     py_ctx->PS_ExPolygonsType        = pyfuncs->PyType_FromSpec(&py_ExPolygons_spec);
     py_ctx->PS_SurfaceType           = pyfuncs->PyType_FromSpec(&py_Surface_getset.m_spec);
 }
