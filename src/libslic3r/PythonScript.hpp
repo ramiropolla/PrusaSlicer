@@ -70,7 +70,7 @@ typedef struct {
     int basicsize;
     int itemsize;
     unsigned int flags;
-    PyType_Slot *slots; /* terminated by slot==0. */
+    PyType_Slot *slots;
 } PyType_Spec;
 
 typedef struct {

@@ -29,24 +29,27 @@ typedef struct {
     PyObject ob_base;
     FFPythonContext *py_ctx;
     const void *ptr;
+    const char *type_name;
+    PyGetSetDef *getset;
 } py_wrapper;
 
 #define EPTR(val) ((void *)(intptr_t) val)
 
-static PyObject *py_repr_from_getset(FFPythonContext *c, const char *type_name, PyObject *self, PyGetSetDef *getset)
+static PyObject *py_repr_from_getset(PyObject *self, PyGetSetDef *getset, const char *type_name)
 {
-    PythonFunctions *pyfuncs = &c->pyfuncs;
+    py_wrapper *_self = (py_wrapper *) self;
+    PythonFunctions *pyfuncs = &_self->py_ctx->pyfuncs;
     std::string result = type_name;
     result += "(";
     bool first = true;
-    for (PyGetSetDef *g = getset; g->name != nullptr; g++) {
+    for (PyGetSetDef *field = getset; field->name != nullptr; field++) {
         if (!first)
             result += ", ";
         first = false;
-        result += g->name;
+        result += field->name;
         result += "=";
-        PyObject *val = g->get(self, g->closure);
-        if (val) {
+        PyObject *val = field->get(self, field->closure);
+        if (val != nullptr) {
             PyObject *repr = pyfuncs->PyObject_Repr(val);
             if (repr) {
                 Py_ssize_t size;
@@ -62,6 +65,98 @@ static PyObject *py_repr_from_getset(FFPythonContext *c, const char *type_name, 
     return pyfuncs->PyUnicode_FromString(result.c_str());
 }
 
+/*********************************************************************/
+template <typename T, typename RT>
+struct py_get_field {
+    using getter_fn = RT (*)(T *self);
+    const char *name;
+    getter_fn func;
+
+    static PyObject *convert_to_PyObject(PythonFunctions *pyfuncs, float val)
+    {
+        return pyfuncs->PyFloat_FromDouble(val);
+    }
+    static PyObject *convert_to_PyObject(PythonFunctions *pyfuncs, double val)
+    {
+        return pyfuncs->PyFloat_FromDouble(val);
+    }
+    static PyObject *convert_to_PyObject(PythonFunctions *pyfuncs, int val)
+    {
+        return pyfuncs->PyLong_FromLong(val);
+    }
+    static PyObject *convert_to_PyObject(PythonFunctions *pyfuncs, bool val)
+    {
+        return pyfuncs->PyBool_FromLong(val);
+    }
+
+    static PyObject *py_get_fn(PyObject *self, void *closure)
+    {
+        py_wrapper *_self = (py_wrapper *) self;
+        FFPythonContext *py_ctx = _self->py_ctx;
+        PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+        /* get val */
+        getter_fn func = (getter_fn) closure;
+        T *obj = (T *) _self->ptr;
+        RT val = func(obj);
+        /* convert to PyObject */
+        return convert_to_PyObject(pyfuncs, val);
+    }
+};
+
+template <typename T, std::size_t N>
+struct py_getset {
+    PyType_Slot m_slots[3] = {
+        { Py_tp_getset, m_getset },
+        { Py_tp_repr, (void *) py_repr },
+    };
+    PyType_Spec m_spec = {
+        nullptr,
+        (int) sizeof(py_wrapper),
+        0,
+        Py_TPFLAGS_DEFAULT,
+        m_slots,
+    };
+    PyGetSetDef m_getset[N + 1];
+
+    static PyObject *py_repr(PyObject *self)
+    {
+        py_wrapper *_self = (py_wrapper *) self;
+        return py_repr_from_getset(self, _self->getset, _self->type_name);
+    }
+
+    template <typename RT>
+    void add_field(size_t i, const py_get_field<T, RT> &field)
+    {
+        m_getset[i].name    = field.name;
+        m_getset[i].get     = field.py_get_fn;
+        m_getset[i].closure = (void *) field.func;
+    }
+
+    void parse(size_t i)
+    {
+        if (i != N) {
+            // TODO print the correct size somewhere in the error
+            fprintf(stderr, "Number of fields in %s should be %zu and not %zu.\n", m_spec.name, i, N);
+            exit(-1);
+        }
+    }
+
+    template <typename First, typename... Rest>
+    void parse(size_t i, First first, Rest... rest)
+    {
+        add_field(i, first);
+        parse(i + 1, rest...);
+    }
+
+    template <typename... Args>
+    py_getset(const char *type_name, Args... fields)
+    {
+        m_spec.name = type_name;
+        parse(0, fields...);
+    }
+};
+
+/*********************************************************************/
 static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow);
 static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRegionConfig *config);
 static PyObject *new_py_PrintObjectConfig(FFPythonContext *py_ctx, const PrintObjectConfig *config);
@@ -72,68 +167,17 @@ static PyObject *new_py_ExPolygon(FFPythonContext *py_ctx, const ExPolygon *expo
 static PyObject *new_py_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *expolygons);
 
 /*********************************************************************/
-enum FlowField {
-    Flow_WIDTH,
-    Flow_SCALED_WIDTH,
-    Flow_HEIGHT,
-    Flow_SPACING,
-    Flow_SCALED_SPACING,
-    Flow_NOZZLE_DIAMETER,
-    Flow_BRIDGE,
-    Flow_MM3_PER_MM,
-    Flow_SCALED_ELEPHANT_FOOT_SPACING,
-};
-
-static PyObject *py_Flow_get(PyObject *self, void *closure)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    const Flow *flow = (const Flow *) s->ptr;
-    switch ((FlowField)(intptr_t) closure) {
-    case Flow_WIDTH:                        return c->pyfuncs.PyFloat_FromDouble(flow->width());
-    case Flow_SCALED_WIDTH:                 return c->pyfuncs.PyLong_FromLong   (flow->scaled_width());
-    case Flow_HEIGHT:                       return c->pyfuncs.PyFloat_FromDouble(flow->height());
-    case Flow_SPACING:                      return c->pyfuncs.PyFloat_FromDouble(flow->spacing());
-    case Flow_SCALED_SPACING:               return c->pyfuncs.PyLong_FromLong   (flow->scaled_spacing());
-    case Flow_NOZZLE_DIAMETER:              return c->pyfuncs.PyFloat_FromDouble(flow->nozzle_diameter());
-    case Flow_BRIDGE:                       return c->pyfuncs.PyBool_FromLong   (flow->bridge());
-    case Flow_MM3_PER_MM:                   return c->pyfuncs.PyFloat_FromDouble(flow->mm3_per_mm());
-    case Flow_SCALED_ELEPHANT_FOOT_SPACING: return c->pyfuncs.PyLong_FromLong   (flow->scaled_elephant_foot_spacing());
-    }
-    return nullptr;
-}
-
-static PyGetSetDef py_Flow_getset[] = {
-    { "width",                        py_Flow_get, nullptr, nullptr, EPTR(Flow_WIDTH) },
-    { "scaled_width",                 py_Flow_get, nullptr, nullptr, EPTR(Flow_SCALED_WIDTH) },
-    { "height",                       py_Flow_get, nullptr, nullptr, EPTR(Flow_HEIGHT) },
-    { "spacing",                      py_Flow_get, nullptr, nullptr, EPTR(Flow_SPACING) },
-    { "scaled_spacing",               py_Flow_get, nullptr, nullptr, EPTR(Flow_SCALED_SPACING) },
-    { "nozzle_diameter",              py_Flow_get, nullptr, nullptr, EPTR(Flow_NOZZLE_DIAMETER) },
-    { "bridge",                       py_Flow_get, nullptr, nullptr, EPTR(Flow_BRIDGE) },
-    { "mm3_per_mm",                   py_Flow_get, nullptr, nullptr, EPTR(Flow_MM3_PER_MM) },
-    { "scaled_elephant_foot_spacing", py_Flow_get, nullptr, nullptr, EPTR(Flow_SCALED_ELEPHANT_FOOT_SPACING) },
-    { nullptr, nullptr, nullptr, nullptr, nullptr },
-};
-
-static PyObject *py_Flow_repr(PyObject *self)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    return py_repr_from_getset(s->py_ctx, "Flow", self, py_Flow_getset);
-}
-
-static PyType_Slot py_Flow_slots[] = {
-    { Py_tp_getset, py_Flow_getset },
-    { Py_tp_repr,   (void *) py_Flow_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_Flow_spec = {
+static py_getset<Flow, 9> py_Flow_getset = {
     "Flow",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_Flow_slots,
+    py_get_field<Flow, float>  { "width",                        [](auto *self) { return self->width(); } },
+    py_get_field<Flow, int>    { "scaled_width",                 [](auto *self) { return self->scaled_width(); } },
+    py_get_field<Flow, float>  { "height",                       [](auto *self) { return self->height(); } },
+    py_get_field<Flow, float>  { "spacing",                      [](auto *self) { return self->spacing(); } },
+    py_get_field<Flow, int>    { "scaled_spacing",               [](auto *self) { return self->scaled_spacing(); } },
+    py_get_field<Flow, float>  { "nozzle_diameter",              [](auto *self) { return self->nozzle_diameter(); } },
+    py_get_field<Flow, bool>   { "bridge",                       [](auto *self) { return self->bridge(); } },
+    py_get_field<Flow, double> { "mm3_per_mm",                   [](auto *self) { return self->mm3_per_mm(); } },
+    py_get_field<Flow, int>    { "scaled_elephant_foot_spacing", [](auto *self) { return self->scaled_elephant_foot_spacing(); } },
 };
 
 static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow)
@@ -143,6 +187,8 @@ static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow)
     pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_FlowType);
     obj->py_ctx = py_ctx;
     obj->ptr = flow;
+    obj->type_name = py_Flow_getset.m_spec.name;
+    obj->getset = py_Flow_getset.m_getset;
     return (PyObject *) obj;
 }
 
@@ -394,8 +440,7 @@ static PyGetSetDef py_PrintRegionConfig_getset[] = {
 
 static PyObject *py_PrintRegionConfig_repr(PyObject *self)
 {
-    py_wrapper *s = (py_wrapper *) self;
-    return py_repr_from_getset(s->py_ctx, "PrintRegionConfig", self, py_PrintRegionConfig_getset);
+    return py_repr_from_getset(self, py_PrintRegionConfig_getset, "PrintRegionConfig");
 }
 
 static PyType_Slot py_PrintRegionConfig_slots[] = {
@@ -652,8 +697,7 @@ static PyGetSetDef py_PrintObjectConfig_getset[] = {
 
 static PyObject *py_PrintObjectConfig_repr(PyObject *self)
 {
-    py_wrapper *s = (py_wrapper *) self;
-    return py_repr_from_getset(s->py_ctx, "PrintObjectConfig", self, py_PrintObjectConfig_getset);
+    return py_repr_from_getset(self, py_PrintObjectConfig_getset, "PrintObjectConfig");
 }
 
 static PyType_Slot py_PrintObjectConfig_slots[] = {
@@ -958,8 +1002,7 @@ static PyGetSetDef py_PrintConfig_getset[] = {
 
 static PyObject *py_PrintConfig_repr(PyObject *self)
 {
-    py_wrapper *s = (py_wrapper *) self;
-    return py_repr_from_getset(s->py_ctx, "PrintConfig", self, py_PrintConfig_getset);
+    return py_repr_from_getset(self, py_PrintConfig_getset, "PrintConfig");
 }
 
 static PyType_Slot py_PrintConfig_slots[] = {
@@ -1154,8 +1197,7 @@ static PyGetSetDef py_ExPolygon_getset[] = {
 
 static PyObject *py_ExPolygon_repr(PyObject *self)
 {
-    py_wrapper *s = (py_wrapper *) self;
-    return py_repr_from_getset(s->py_ctx, "ExPolygon", self, py_ExPolygon_getset);
+    return py_repr_from_getset(self, py_ExPolygon_getset, "ExPolygon");
 }
 
 static PyType_Slot py_ExPolygon_slots[] = {
@@ -1321,8 +1363,7 @@ static PyGetSetDef py_Surface_getset[] = {
 
 static PyObject *py_Surface_repr(PyObject *self)
 {
-    py_wrapper *s = (py_wrapper *) self;
-    return py_repr_from_getset(s->py_ctx, "Surface", self, py_Surface_getset);
+    return py_repr_from_getset(self, py_Surface_getset, "Surface");
 }
 
 static PyType_Slot py_Surface_slots[] = {
@@ -1408,8 +1449,7 @@ static PyGetSetDef py_Parameters_getset[] = {
 
 static PyObject *py_Parameters_repr(PyObject *self)
 {
-    py_wrapper *s = (py_wrapper *) self;
-    return py_repr_from_getset(s->py_ctx, "Parameters", self, py_Parameters_getset);
+    return py_repr_from_getset(self, py_Parameters_getset, "Parameters");
 }
 
 static PyType_Slot py_Parameters_slots[] = {
@@ -1430,7 +1470,7 @@ static PyType_Spec py_Parameters_spec = {
 void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_ctx->PS_FlowType              = pyfuncs->PyType_FromSpec(&py_Flow_spec);
+    py_ctx->PS_FlowType              = pyfuncs->PyType_FromSpec(&py_Flow_getset.m_spec);
     py_ctx->PS_ParametersType        = pyfuncs->PyType_FromSpec(&py_Parameters_spec);
     py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_spec);
     py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_spec);
