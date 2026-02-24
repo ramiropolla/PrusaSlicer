@@ -115,6 +115,7 @@ typedef struct PythonFunctions {
     PyObject         *(*PyObject_GetAttrString)(PyObject *o, const char *attr_name);
     PyObject         *(*PyObject_Init)(PyObject *op, PyObject *type);
     void             *(*PyObject_Malloc)(size_t n);
+    PyObject         *(*PyObject_Repr)(PyObject *o);
     PyObject         *(*PyObject_Type)(PyObject *o);
     PyObject         *(*PyTuple_GetItem)(PyObject *p, Py_ssize_t pos);
     PyObject         *(*PyTuple_New)(Py_ssize_t len);

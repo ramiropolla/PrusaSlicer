@@ -177,6 +177,7 @@ static int dlsyms_python(PythonFunctions *pyfuncs, void *libpython_so)
     *(void **) &pyfuncs->PyObject_GetAttrString  = dlsym(libpython_so, "PyObject_GetAttrString");
     *(void **) &pyfuncs->PyObject_Init           = dlsym(libpython_so, "PyObject_Init");
     *(void **) &pyfuncs->PyObject_Malloc         = dlsym(libpython_so, "PyObject_Malloc");
+    *(void **) &pyfuncs->PyObject_Repr           = dlsym(libpython_so, "PyObject_Repr");
     *(void **) &pyfuncs->PyObject_Type           = dlsym(libpython_so, "PyObject_Type");
     *(void **) &pyfuncs->PyTuple_GetItem         = dlsym(libpython_so, "PyTuple_GetItem");
     *(void **) &pyfuncs->PyTuple_New             = dlsym(libpython_so, "PyTuple_New");

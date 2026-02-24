@@ -16,6 +16,8 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#include <string>
+
 #include "PerimeterGenerator.hpp"
 #include "PythonPrusaInterface.hpp"
 #include "PythonScript.hpp"
@@ -30,6 +32,33 @@ typedef struct {
 } py_wrapper;
 
 #define EPTR(val) ((void *)(intptr_t) val)
+
+static PyObject *py_repr_from_getset(FFPythonContext *c, const char *type_name, PyObject *self, PyGetSetDef *getset)
+{
+    PythonFunctions *pyfuncs = &c->pyfuncs;
+    std::string result = type_name;
+    result += "(";
+    bool first = true;
+    for (PyGetSetDef *g = getset; g->name != nullptr; g++) {
+        if (!first) result += ", ";
+        first = false;
+        result += g->name;
+        result += "=";
+        PyObject *val = g->get(self, g->closure);
+        if (val) {
+            PyObject *repr = pyfuncs->PyObject_Repr(val);
+            if (repr) {
+                Py_ssize_t size;
+                const char *s = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
+                if (s) result.append(s, size);
+                pyfuncs->Py_DecRef(repr);
+            }
+            pyfuncs->Py_DecRef(val);
+        }
+    }
+    result += ")";
+    return pyfuncs->PyUnicode_FromString(result.c_str());
+}
 
 static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *flow);
 static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRegionConfig *config);
@@ -81,8 +110,15 @@ static PyGetSetDef py_Flow_getset[] = {
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
+static PyObject *py_Flow_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    return py_repr_from_getset(s->py_ctx, "Flow", self, py_Flow_getset);
+}
+
 static PyType_Slot py_Flow_slots[] = {
     { Py_tp_getset, py_Flow_getset },
+    { Py_tp_repr,   (void *) py_Flow_repr },
     { 0, nullptr },
 };
 
@@ -350,8 +386,15 @@ static PyGetSetDef py_PrintRegionConfig_getset[] = {
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
+static PyObject *py_PrintRegionConfig_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    return py_repr_from_getset(s->py_ctx, "PrintRegionConfig", self, py_PrintRegionConfig_getset);
+}
+
 static PyType_Slot py_PrintRegionConfig_slots[] = {
     { Py_tp_getset, py_PrintRegionConfig_getset },
+    { Py_tp_repr,   (void *) py_PrintRegionConfig_repr },
     { 0, nullptr },
 };
 
@@ -601,8 +644,15 @@ static PyGetSetDef py_PrintObjectConfig_getset[] = {
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
+static PyObject *py_PrintObjectConfig_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    return py_repr_from_getset(s->py_ctx, "PrintObjectConfig", self, py_PrintObjectConfig_getset);
+}
+
 static PyType_Slot py_PrintObjectConfig_slots[] = {
     { Py_tp_getset, py_PrintObjectConfig_getset },
+    { Py_tp_repr,   (void *) py_PrintObjectConfig_repr },
     { 0, nullptr },
 };
 
@@ -900,8 +950,15 @@ static PyGetSetDef py_PrintConfig_getset[] = {
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
+static PyObject *py_PrintConfig_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    return py_repr_from_getset(s->py_ctx, "PrintConfig", self, py_PrintConfig_getset);
+}
+
 static PyType_Slot py_PrintConfig_slots[] = {
     { Py_tp_getset, py_PrintConfig_getset },
+    { Py_tp_repr,   (void *) py_PrintConfig_repr },
     { 0, nullptr },
 };
 
@@ -990,8 +1047,15 @@ static PyGetSetDef py_Parameters_getset[] = {
     { nullptr, nullptr, nullptr, nullptr, nullptr },
 };
 
+static PyObject *py_Parameters_repr(PyObject *self)
+{
+    py_wrapper *s = (py_wrapper *) self;
+    return py_repr_from_getset(s->py_ctx, "Parameters", self, py_Parameters_getset);
+}
+
 static PyType_Slot py_Parameters_slots[] = {
     { Py_tp_getset, py_Parameters_getset },
+    { Py_tp_repr,   (void *) py_Parameters_repr },
     { 0, nullptr },
 };
 
