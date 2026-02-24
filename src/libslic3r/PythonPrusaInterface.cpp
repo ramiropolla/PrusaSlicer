@@ -33,7 +33,6 @@ typedef struct {
     PyGetSetDef *getset;
 } py_wrapper;
 
-#define EPTR(val) ((void *)(intptr_t) val)
 
 static PyObject *py_repr_from_getset(PyObject *self, PyGetSetDef *getset, const char *type_name)
 {
@@ -365,306 +364,99 @@ static py_getset<PrintObjectConfig, 70> py_PrintObjectConfig_getset = {
 /*********************************************************************/
 // PrintConfig scalar fields only (arrays, strings, and points are omitted).
 // Order: GCodeConfig fields first, then PrintConfig's own fields.
-enum PrintConfigField {
-    // GCodeConfig
-    PrintConfig_ARC_FITTING,
-    PrintConfig_AUTOEMIT_TEMPERATURE_COMMANDS,
-    PrintConfig_BED_TEMPERATURE_EXTRUDER,
-    PrintConfig_BINARY_GCODE,
-    PrintConfig_GCODE_DETERMINISTIC,
-    PrintConfig_GCODE_ANNOTATIONS,
-    PrintConfig_GCODE_COMMENTS,
-    PrintConfig_GCODE_FLAVOR,
-    PrintConfig_GCODE_LABEL_OBJECTS,
-    PrintConfig_MAX_PRINT_SPEED,
-    PrintConfig_MAX_VOLUMETRIC_SPEED,
-    PrintConfig_MAX_VOLUMETRIC_EXTRUSION_RATE_SLOPE_POSITIVE,
-    PrintConfig_MAX_VOLUMETRIC_EXTRUSION_RATE_SLOPE_NEGATIVE,
-    PrintConfig_SEAM_GAP_DISTANCE,
-    PrintConfig_SINGLE_EXTRUDER_MULTI_MATERIAL,
-    PrintConfig_SINGLE_EXTRUDER_MULTI_MATERIAL_PRIMING,
-    PrintConfig_WIPE_TOWER_NO_SPARSE_LAYERS,
-    PrintConfig_TRAVEL_SPEED,
-    PrintConfig_TRAVEL_SPEED_Z,
-    PrintConfig_USE_FIRMWARE_RETRACTION,
-    PrintConfig_USE_RELATIVE_E_DISTANCES,
-    PrintConfig_USE_VOLUMETRIC_E,
-    PrintConfig_VARIABLE_LAYER_HEIGHT,
-    PrintConfig_COOLING_TUBE_RETRACTION,
-    PrintConfig_COOLING_TUBE_LENGTH,
-    PrintConfig_HIGH_CURRENT_ON_FILAMENT_SWAP,
-    PrintConfig_PARKING_POS_RETRACTION,
-    PrintConfig_REMAINING_TIMES,
-    PrintConfig_SILENT_MODE,
-    PrintConfig_EXTRA_LOADING_MOVE,
-    PrintConfig_MULTIMATERIAL_PURGING,
-    // PrintConfig own fields
-    PrintConfig_AUTOMATIC_EXTRUSION_WIDTHS,
-    PrintConfig_AVOID_CROSSING_CURLED_OVERHANGS,
-    PrintConfig_AVOID_CROSSING_PERIMETERS,
-    PrintConfig_AVOID_CROSSING_PERIMETERS_MAX_DETOUR,
-    PrintConfig_BRIDGE_ACCELERATION,
-    PrintConfig_COMPLETE_OBJECTS,
-    PrintConfig_CONSISTENT_DIRECTION,
-    PrintConfig_DEFAULT_ACCELERATION,
-    PrintConfig_DRAFT_SHIELD,
-    PrintConfig_DUPLICATE_DISTANCE,
-    PrintConfig_EXTERNAL_PERIMETER_ACCELERATION,
-    PrintConfig_EXTRUDER_CLEARANCE_HEIGHT,
-    PrintConfig_EXTRUDER_CLEARANCE_RADIUS,
-    PrintConfig_FIRST_LAYER_ACCELERATION,
-    PrintConfig_FIRST_LAYER_EXTRUSION_WIDTH,
-    PrintConfig_FIRST_LAYER_HEIGHT,
-    PrintConfig_FIRST_LAYER_SPEED,
-    PrintConfig_FIRST_LAYER_INFILL_SPEED,
-    PrintConfig_INFILL_ACCELERATION,
-    PrintConfig_INFILL_FIRST,
-    PrintConfig_MAX_PRINT_HEIGHT,
-    PrintConfig_MIN_SKIRT_LENGTH,
-    PrintConfig_ONLY_RETRACT_WHEN_CROSSING_PERIMETERS,
-    PrintConfig_OOZE_PREVENTION,
-    PrintConfig_PERIMETER_ACCELERATION,
-    PrintConfig_PREFER_CLOCKWISE_MOVEMENTS,
-    PrintConfig_RESOLUTION,
-    PrintConfig_GCODE_RESOLUTION,
-    PrintConfig_SKIRT_DISTANCE,
-    PrintConfig_SKIRT_HEIGHT,
-    PrintConfig_SKIRTS,
-    PrintConfig_SOLID_INFILL_ACCELERATION,
-    PrintConfig_SPIRAL_VASE,
-    PrintConfig_STANDBY_TEMPERATURE_DELTA,
-    PrintConfig_THREADS,
-    PrintConfig_THUMBNAILS_FORMAT,
-    PrintConfig_TOP_SOLID_INFILL_ACCELERATION,
-    PrintConfig_TRAVEL_ACCELERATION,
-    PrintConfig_TRAVEL_SHORT_DISTANCE_ACCELERATION,
-    PrintConfig_WIPE_TOWER,
-    PrintConfig_WIPE_TOWER_ACCELERATION,
-    PrintConfig_WIPE_TOWER_WIDTH,
-    PrintConfig_WIPE_TOWER_PER_COLOR_WIPE,
-    PrintConfig_WIPE_TOWER_BRIM_WIDTH,
-    PrintConfig_WIPE_TOWER_CONE_ANGLE,
-    PrintConfig_WIPE_TOWER_EXTRA_SPACING,
-    PrintConfig_WIPE_TOWER_EXTRA_FLOW,
-    PrintConfig_WIPE_TOWER_BRIDGING,
-    PrintConfig_WIPE_TOWER_EXTRUDER,
-    PrintConfig_WIPING_VOLUMES_USE_CUSTOM_MATRIX,
-    PrintConfig_Z_OFFSET,
-    PrintConfig_CFF_PERIMETER_ACCELERATION,
-    PrintConfig_CFF_INFILL_ACCELERATION,
-};
-
-static PyObject *py_PrintConfig_get(PyObject *self, void *closure)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    const PrintConfig *cfg = (const PrintConfig *) s->ptr;
-    switch ((PrintConfigField)(intptr_t) closure) {
-    case PrintConfig_ARC_FITTING:                                    return c->pyfuncs.PyLong_FromLong   ((int) cfg->arc_fitting.value);
-    case PrintConfig_AUTOEMIT_TEMPERATURE_COMMANDS:                  return c->pyfuncs.PyBool_FromLong   (cfg->autoemit_temperature_commands.value);
-    case PrintConfig_BED_TEMPERATURE_EXTRUDER:                       return c->pyfuncs.PyLong_FromLong   (cfg->bed_temperature_extruder.value);
-    case PrintConfig_BINARY_GCODE:                                   return c->pyfuncs.PyBool_FromLong   (cfg->binary_gcode.value);
-    case PrintConfig_GCODE_DETERMINISTIC:                            return c->pyfuncs.PyBool_FromLong   (cfg->gcode_deterministic.value);
-    case PrintConfig_GCODE_ANNOTATIONS:                              return c->pyfuncs.PyBool_FromLong   (cfg->gcode_annotations.value);
-    case PrintConfig_GCODE_COMMENTS:                                 return c->pyfuncs.PyBool_FromLong   (cfg->gcode_comments.value);
-    case PrintConfig_GCODE_FLAVOR:                                   return c->pyfuncs.PyLong_FromLong   ((int) cfg->gcode_flavor.value);
-    case PrintConfig_GCODE_LABEL_OBJECTS:                            return c->pyfuncs.PyLong_FromLong   ((int) cfg->gcode_label_objects.value);
-    case PrintConfig_MAX_PRINT_SPEED:                                return c->pyfuncs.PyFloat_FromDouble(cfg->max_print_speed.value);
-    case PrintConfig_MAX_VOLUMETRIC_SPEED:                           return c->pyfuncs.PyFloat_FromDouble(cfg->max_volumetric_speed.value);
-    case PrintConfig_MAX_VOLUMETRIC_EXTRUSION_RATE_SLOPE_POSITIVE:   return c->pyfuncs.PyFloat_FromDouble(cfg->max_volumetric_extrusion_rate_slope_positive.value);
-    case PrintConfig_MAX_VOLUMETRIC_EXTRUSION_RATE_SLOPE_NEGATIVE:   return c->pyfuncs.PyFloat_FromDouble(cfg->max_volumetric_extrusion_rate_slope_negative.value);
-    case PrintConfig_SEAM_GAP_DISTANCE:                              return c->pyfuncs.PyFloat_FromDouble(cfg->seam_gap_distance.value);
-    case PrintConfig_SINGLE_EXTRUDER_MULTI_MATERIAL:                 return c->pyfuncs.PyBool_FromLong   (cfg->single_extruder_multi_material.value);
-    case PrintConfig_SINGLE_EXTRUDER_MULTI_MATERIAL_PRIMING:         return c->pyfuncs.PyBool_FromLong   (cfg->single_extruder_multi_material_priming.value);
-    case PrintConfig_WIPE_TOWER_NO_SPARSE_LAYERS:                    return c->pyfuncs.PyBool_FromLong   (cfg->wipe_tower_no_sparse_layers.value);
-    case PrintConfig_TRAVEL_SPEED:                                   return c->pyfuncs.PyFloat_FromDouble(cfg->travel_speed.value);
-    case PrintConfig_TRAVEL_SPEED_Z:                                 return c->pyfuncs.PyFloat_FromDouble(cfg->travel_speed_z.value);
-    case PrintConfig_USE_FIRMWARE_RETRACTION:                        return c->pyfuncs.PyBool_FromLong   (cfg->use_firmware_retraction.value);
-    case PrintConfig_USE_RELATIVE_E_DISTANCES:                       return c->pyfuncs.PyBool_FromLong   (cfg->use_relative_e_distances.value);
-    case PrintConfig_USE_VOLUMETRIC_E:                               return c->pyfuncs.PyBool_FromLong   (cfg->use_volumetric_e.value);
-    case PrintConfig_VARIABLE_LAYER_HEIGHT:                          return c->pyfuncs.PyBool_FromLong   (cfg->variable_layer_height.value);
-    case PrintConfig_COOLING_TUBE_RETRACTION:                        return c->pyfuncs.PyFloat_FromDouble(cfg->cooling_tube_retraction.value);
-    case PrintConfig_COOLING_TUBE_LENGTH:                            return c->pyfuncs.PyFloat_FromDouble(cfg->cooling_tube_length.value);
-    case PrintConfig_HIGH_CURRENT_ON_FILAMENT_SWAP:                  return c->pyfuncs.PyBool_FromLong   (cfg->high_current_on_filament_swap.value);
-    case PrintConfig_PARKING_POS_RETRACTION:                         return c->pyfuncs.PyFloat_FromDouble(cfg->parking_pos_retraction.value);
-    case PrintConfig_REMAINING_TIMES:                                return c->pyfuncs.PyBool_FromLong   (cfg->remaining_times.value);
-    case PrintConfig_SILENT_MODE:                                    return c->pyfuncs.PyBool_FromLong   (cfg->silent_mode.value);
-    case PrintConfig_EXTRA_LOADING_MOVE:                             return c->pyfuncs.PyFloat_FromDouble(cfg->extra_loading_move.value);
-    case PrintConfig_MULTIMATERIAL_PURGING:                          return c->pyfuncs.PyFloat_FromDouble(cfg->multimaterial_purging.value);
-    case PrintConfig_AUTOMATIC_EXTRUSION_WIDTHS:                     return c->pyfuncs.PyBool_FromLong   (cfg->automatic_extrusion_widths.value);
-    case PrintConfig_AVOID_CROSSING_CURLED_OVERHANGS:                return c->pyfuncs.PyBool_FromLong   (cfg->avoid_crossing_curled_overhangs.value);
-    case PrintConfig_AVOID_CROSSING_PERIMETERS:                      return c->pyfuncs.PyBool_FromLong   (cfg->avoid_crossing_perimeters.value);
-    case PrintConfig_AVOID_CROSSING_PERIMETERS_MAX_DETOUR:           return c->pyfuncs.PyFloat_FromDouble(cfg->avoid_crossing_perimeters_max_detour.value);
-    case PrintConfig_BRIDGE_ACCELERATION:                            return c->pyfuncs.PyFloat_FromDouble(cfg->bridge_acceleration.value);
-    case PrintConfig_COMPLETE_OBJECTS:                               return c->pyfuncs.PyBool_FromLong   (cfg->complete_objects.value);
-    case PrintConfig_CONSISTENT_DIRECTION:                           return c->pyfuncs.PyBool_FromLong   (cfg->consistent_direction.value);
-    case PrintConfig_DEFAULT_ACCELERATION:                           return c->pyfuncs.PyFloat_FromDouble(cfg->default_acceleration.value);
-    case PrintConfig_DRAFT_SHIELD:                                   return c->pyfuncs.PyLong_FromLong   ((int) cfg->draft_shield.value);
-    case PrintConfig_DUPLICATE_DISTANCE:                             return c->pyfuncs.PyFloat_FromDouble(cfg->duplicate_distance.value);
-    case PrintConfig_EXTERNAL_PERIMETER_ACCELERATION:                return c->pyfuncs.PyFloat_FromDouble(cfg->external_perimeter_acceleration.value);
-    case PrintConfig_EXTRUDER_CLEARANCE_HEIGHT:                      return c->pyfuncs.PyFloat_FromDouble(cfg->extruder_clearance_height.value);
-    case PrintConfig_EXTRUDER_CLEARANCE_RADIUS:                      return c->pyfuncs.PyFloat_FromDouble(cfg->extruder_clearance_radius.value);
-    case PrintConfig_FIRST_LAYER_ACCELERATION:                       return c->pyfuncs.PyFloat_FromDouble(cfg->first_layer_acceleration.value);
-    case PrintConfig_FIRST_LAYER_EXTRUSION_WIDTH:                    return c->pyfuncs.PyFloat_FromDouble(cfg->first_layer_extrusion_width.value);
-    case PrintConfig_FIRST_LAYER_HEIGHT:                             return c->pyfuncs.PyFloat_FromDouble(cfg->first_layer_height.value);
-    case PrintConfig_FIRST_LAYER_SPEED:                              return c->pyfuncs.PyFloat_FromDouble(cfg->first_layer_speed.value);
-    case PrintConfig_FIRST_LAYER_INFILL_SPEED:                       return c->pyfuncs.PyFloat_FromDouble(cfg->first_layer_infill_speed.value);
-    case PrintConfig_INFILL_ACCELERATION:                            return c->pyfuncs.PyFloat_FromDouble(cfg->infill_acceleration.value);
-    case PrintConfig_INFILL_FIRST:                                   return c->pyfuncs.PyBool_FromLong   (cfg->infill_first.value);
-    case PrintConfig_MAX_PRINT_HEIGHT:                               return c->pyfuncs.PyFloat_FromDouble(cfg->max_print_height.value);
-    case PrintConfig_MIN_SKIRT_LENGTH:                               return c->pyfuncs.PyFloat_FromDouble(cfg->min_skirt_length.value);
-    case PrintConfig_ONLY_RETRACT_WHEN_CROSSING_PERIMETERS:          return c->pyfuncs.PyBool_FromLong   (cfg->only_retract_when_crossing_perimeters.value);
-    case PrintConfig_OOZE_PREVENTION:                                return c->pyfuncs.PyBool_FromLong   (cfg->ooze_prevention.value);
-    case PrintConfig_PERIMETER_ACCELERATION:                         return c->pyfuncs.PyFloat_FromDouble(cfg->perimeter_acceleration.value);
-    case PrintConfig_PREFER_CLOCKWISE_MOVEMENTS:                     return c->pyfuncs.PyBool_FromLong   (cfg->prefer_clockwise_movements.value);
-    case PrintConfig_RESOLUTION:                                     return c->pyfuncs.PyFloat_FromDouble(cfg->resolution.value);
-    case PrintConfig_GCODE_RESOLUTION:                               return c->pyfuncs.PyFloat_FromDouble(cfg->gcode_resolution.value);
-    case PrintConfig_SKIRT_DISTANCE:                                 return c->pyfuncs.PyFloat_FromDouble(cfg->skirt_distance.value);
-    case PrintConfig_SKIRT_HEIGHT:                                   return c->pyfuncs.PyLong_FromLong   (cfg->skirt_height.value);
-    case PrintConfig_SKIRTS:                                         return c->pyfuncs.PyLong_FromLong   (cfg->skirts.value);
-    case PrintConfig_SOLID_INFILL_ACCELERATION:                      return c->pyfuncs.PyFloat_FromDouble(cfg->solid_infill_acceleration.value);
-    case PrintConfig_SPIRAL_VASE:                                    return c->pyfuncs.PyBool_FromLong   (cfg->spiral_vase.value);
-    case PrintConfig_STANDBY_TEMPERATURE_DELTA:                      return c->pyfuncs.PyLong_FromLong   (cfg->standby_temperature_delta.value);
-    case PrintConfig_THREADS:                                        return c->pyfuncs.PyLong_FromLong   (cfg->threads.value);
-    case PrintConfig_THUMBNAILS_FORMAT:                              return c->pyfuncs.PyLong_FromLong   ((int) cfg->thumbnails_format.value);
-    case PrintConfig_TOP_SOLID_INFILL_ACCELERATION:                  return c->pyfuncs.PyFloat_FromDouble(cfg->top_solid_infill_acceleration.value);
-    case PrintConfig_TRAVEL_ACCELERATION:                            return c->pyfuncs.PyFloat_FromDouble(cfg->travel_acceleration.value);
-    case PrintConfig_TRAVEL_SHORT_DISTANCE_ACCELERATION:             return c->pyfuncs.PyFloat_FromDouble(cfg->travel_short_distance_acceleration.value);
-    case PrintConfig_WIPE_TOWER:                                     return c->pyfuncs.PyBool_FromLong   (cfg->wipe_tower.value);
-    case PrintConfig_WIPE_TOWER_ACCELERATION:                        return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_acceleration.value);
-    case PrintConfig_WIPE_TOWER_WIDTH:                               return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_width.value);
-    case PrintConfig_WIPE_TOWER_PER_COLOR_WIPE:                      return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_per_color_wipe.value);
-    case PrintConfig_WIPE_TOWER_BRIM_WIDTH:                          return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_brim_width.value);
-    case PrintConfig_WIPE_TOWER_CONE_ANGLE:                          return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_cone_angle.value);
-    case PrintConfig_WIPE_TOWER_EXTRA_SPACING:                       return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_extra_spacing.value);
-    case PrintConfig_WIPE_TOWER_EXTRA_FLOW:                          return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_extra_flow.value);
-    case PrintConfig_WIPE_TOWER_BRIDGING:                            return c->pyfuncs.PyFloat_FromDouble(cfg->wipe_tower_bridging.value);
-    case PrintConfig_WIPE_TOWER_EXTRUDER:                            return c->pyfuncs.PyLong_FromLong   (cfg->wipe_tower_extruder.value);
-    case PrintConfig_WIPING_VOLUMES_USE_CUSTOM_MATRIX:               return c->pyfuncs.PyBool_FromLong   (cfg->wiping_volumes_use_custom_matrix.value);
-    case PrintConfig_Z_OFFSET:                                       return c->pyfuncs.PyFloat_FromDouble(cfg->z_offset.value);
-    case PrintConfig_CFF_PERIMETER_ACCELERATION:                     return c->pyfuncs.PyFloat_FromDouble(cfg->cff_perimeter_acceleration.value);
-    case PrintConfig_CFF_INFILL_ACCELERATION:                        return c->pyfuncs.PyFloat_FromDouble(cfg->cff_infill_acceleration.value);
-    }
-    return nullptr;
-}
-
-static PyGetSetDef py_PrintConfig_getset[] = {
-    // GCodeConfig
-    { "arc_fitting",                                  py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_ARC_FITTING) },
-    { "autoemit_temperature_commands",                py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_AUTOEMIT_TEMPERATURE_COMMANDS) },
-    { "bed_temperature_extruder",                     py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_BED_TEMPERATURE_EXTRUDER) },
-    { "binary_gcode",                                 py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_BINARY_GCODE) },
-    { "gcode_deterministic",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_GCODE_DETERMINISTIC) },
-    { "gcode_annotations",                            py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_GCODE_ANNOTATIONS) },
-    { "gcode_comments",                               py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_GCODE_COMMENTS) },
-    { "gcode_flavor",                                 py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_GCODE_FLAVOR) },
-    { "gcode_label_objects",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_GCODE_LABEL_OBJECTS) },
-    { "max_print_speed",                              py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_MAX_PRINT_SPEED) },
-    { "max_volumetric_speed",                         py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_MAX_VOLUMETRIC_SPEED) },
-    { "max_volumetric_extrusion_rate_slope_positive", py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_MAX_VOLUMETRIC_EXTRUSION_RATE_SLOPE_POSITIVE) },
-    { "max_volumetric_extrusion_rate_slope_negative", py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_MAX_VOLUMETRIC_EXTRUSION_RATE_SLOPE_NEGATIVE) },
-    { "seam_gap_distance",                            py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SEAM_GAP_DISTANCE) },
-    { "single_extruder_multi_material",               py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SINGLE_EXTRUDER_MULTI_MATERIAL) },
-    { "single_extruder_multi_material_priming",       py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SINGLE_EXTRUDER_MULTI_MATERIAL_PRIMING) },
-    { "wipe_tower_no_sparse_layers",                  py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_NO_SPARSE_LAYERS) },
-    { "travel_speed",                                 py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_TRAVEL_SPEED) },
-    { "travel_speed_z",                               py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_TRAVEL_SPEED_Z) },
-    { "use_firmware_retraction",                      py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_USE_FIRMWARE_RETRACTION) },
-    { "use_relative_e_distances",                     py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_USE_RELATIVE_E_DISTANCES) },
-    { "use_volumetric_e",                             py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_USE_VOLUMETRIC_E) },
-    { "variable_layer_height",                        py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_VARIABLE_LAYER_HEIGHT) },
-    { "cooling_tube_retraction",                      py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_COOLING_TUBE_RETRACTION) },
-    { "cooling_tube_length",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_COOLING_TUBE_LENGTH) },
-    { "high_current_on_filament_swap",                py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_HIGH_CURRENT_ON_FILAMENT_SWAP) },
-    { "parking_pos_retraction",                       py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_PARKING_POS_RETRACTION) },
-    { "remaining_times",                              py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_REMAINING_TIMES) },
-    { "silent_mode",                                  py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SILENT_MODE) },
-    { "extra_loading_move",                           py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_EXTRA_LOADING_MOVE) },
-    { "multimaterial_purging",                        py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_MULTIMATERIAL_PURGING) },
-    // PrintConfig own fields
-    { "automatic_extrusion_widths",                   py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_AUTOMATIC_EXTRUSION_WIDTHS) },
-    { "avoid_crossing_curled_overhangs",              py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_AVOID_CROSSING_CURLED_OVERHANGS) },
-    { "avoid_crossing_perimeters",                    py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_AVOID_CROSSING_PERIMETERS) },
-    { "avoid_crossing_perimeters_max_detour",         py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_AVOID_CROSSING_PERIMETERS_MAX_DETOUR) },
-    { "bridge_acceleration",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_BRIDGE_ACCELERATION) },
-    { "complete_objects",                             py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_COMPLETE_OBJECTS) },
-    { "consistent_direction",                         py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_CONSISTENT_DIRECTION) },
-    { "default_acceleration",                         py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_DEFAULT_ACCELERATION) },
-    { "draft_shield",                                 py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_DRAFT_SHIELD) },
-    { "duplicate_distance",                           py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_DUPLICATE_DISTANCE) },
-    { "external_perimeter_acceleration",              py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_EXTERNAL_PERIMETER_ACCELERATION) },
-    { "extruder_clearance_height",                    py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_EXTRUDER_CLEARANCE_HEIGHT) },
-    { "extruder_clearance_radius",                    py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_EXTRUDER_CLEARANCE_RADIUS) },
-    { "first_layer_acceleration",                     py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_FIRST_LAYER_ACCELERATION) },
-    { "first_layer_extrusion_width",                  py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_FIRST_LAYER_EXTRUSION_WIDTH) },
-    { "first_layer_height",                           py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_FIRST_LAYER_HEIGHT) },
-    { "first_layer_speed",                            py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_FIRST_LAYER_SPEED) },
-    { "first_layer_infill_speed",                     py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_FIRST_LAYER_INFILL_SPEED) },
-    { "infill_acceleration",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_INFILL_ACCELERATION) },
-    { "infill_first",                                 py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_INFILL_FIRST) },
-    { "max_print_height",                             py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_MAX_PRINT_HEIGHT) },
-    { "min_skirt_length",                             py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_MIN_SKIRT_LENGTH) },
-    { "only_retract_when_crossing_perimeters",        py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_ONLY_RETRACT_WHEN_CROSSING_PERIMETERS) },
-    { "ooze_prevention",                              py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_OOZE_PREVENTION) },
-    { "perimeter_acceleration",                       py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_PERIMETER_ACCELERATION) },
-    { "prefer_clockwise_movements",                   py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_PREFER_CLOCKWISE_MOVEMENTS) },
-    { "resolution",                                   py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_RESOLUTION) },
-    { "gcode_resolution",                             py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_GCODE_RESOLUTION) },
-    { "skirt_distance",                               py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SKIRT_DISTANCE) },
-    { "skirt_height",                                 py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SKIRT_HEIGHT) },
-    { "skirts",                                       py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SKIRTS) },
-    { "solid_infill_acceleration",                    py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SOLID_INFILL_ACCELERATION) },
-    { "spiral_vase",                                  py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_SPIRAL_VASE) },
-    { "standby_temperature_delta",                    py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_STANDBY_TEMPERATURE_DELTA) },
-    { "threads",                                      py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_THREADS) },
-    { "thumbnails_format",                            py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_THUMBNAILS_FORMAT) },
-    { "top_solid_infill_acceleration",                py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_TOP_SOLID_INFILL_ACCELERATION) },
-    { "travel_acceleration",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_TRAVEL_ACCELERATION) },
-    { "travel_short_distance_acceleration",           py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_TRAVEL_SHORT_DISTANCE_ACCELERATION) },
-    { "wipe_tower",                                   py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER) },
-    { "wipe_tower_acceleration",                      py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_ACCELERATION) },
-    { "wipe_tower_width",                             py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_WIDTH) },
-    { "wipe_tower_per_color_wipe",                    py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_PER_COLOR_WIPE) },
-    { "wipe_tower_brim_width",                        py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_BRIM_WIDTH) },
-    { "wipe_tower_cone_angle",                        py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_CONE_ANGLE) },
-    { "wipe_tower_extra_spacing",                     py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_EXTRA_SPACING) },
-    { "wipe_tower_extra_flow",                        py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_EXTRA_FLOW) },
-    { "wipe_tower_bridging",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_BRIDGING) },
-    { "wipe_tower_extruder",                          py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPE_TOWER_EXTRUDER) },
-    { "wiping_volumes_use_custom_matrix",             py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_WIPING_VOLUMES_USE_CUSTOM_MATRIX) },
-    { "z_offset",                                     py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_Z_OFFSET) },
-    { "cff_perimeter_acceleration",                   py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_CFF_PERIMETER_ACCELERATION) },
-    { "cff_infill_acceleration",                      py_PrintConfig_get, nullptr, nullptr, EPTR(PrintConfig_CFF_INFILL_ACCELERATION) },
-    { nullptr, nullptr, nullptr, nullptr, nullptr },
-};
-
-static PyObject *py_PrintConfig_repr(PyObject *self)
-{
-    return py_repr_from_getset(self, py_PrintConfig_getset, "PrintConfig");
-}
-
-static PyType_Slot py_PrintConfig_slots[] = {
-    { Py_tp_getset, py_PrintConfig_getset },
-    { Py_tp_repr,   (void *) py_PrintConfig_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_PrintConfig_spec = {
+static py_getset<PrintConfig, 84> py_PrintConfig_getset = {
     "PrintConfig",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_PrintConfig_slots,
+    // GCodeConfig
+    py_get_field<PrintConfig, int>    { "arc_fitting",                                  [](auto *self) { return (int) self->arc_fitting.value; } },
+    py_get_field<PrintConfig, bool>   { "autoemit_temperature_commands",                [](auto *self) { return self->autoemit_temperature_commands.value; } },
+    py_get_field<PrintConfig, int>    { "bed_temperature_extruder",                     [](auto *self) { return self->bed_temperature_extruder.value; } },
+    py_get_field<PrintConfig, bool>   { "binary_gcode",                                 [](auto *self) { return self->binary_gcode.value; } },
+    py_get_field<PrintConfig, bool>   { "gcode_deterministic",                          [](auto *self) { return self->gcode_deterministic.value; } },
+    py_get_field<PrintConfig, bool>   { "gcode_annotations",                            [](auto *self) { return self->gcode_annotations.value; } },
+    py_get_field<PrintConfig, bool>   { "gcode_comments",                               [](auto *self) { return self->gcode_comments.value; } },
+    py_get_field<PrintConfig, int>    { "gcode_flavor",                                 [](auto *self) { return (int) self->gcode_flavor.value; } },
+    py_get_field<PrintConfig, int>    { "gcode_label_objects",                          [](auto *self) { return (int) self->gcode_label_objects.value; } },
+    py_get_field<PrintConfig, double> { "max_print_speed",                              [](auto *self) { return self->max_print_speed.value; } },
+    py_get_field<PrintConfig, double> { "max_volumetric_speed",                         [](auto *self) { return self->max_volumetric_speed.value; } },
+    py_get_field<PrintConfig, double> { "max_volumetric_extrusion_rate_slope_positive", [](auto *self) { return self->max_volumetric_extrusion_rate_slope_positive.value; } },
+    py_get_field<PrintConfig, double> { "max_volumetric_extrusion_rate_slope_negative", [](auto *self) { return self->max_volumetric_extrusion_rate_slope_negative.value; } },
+    py_get_field<PrintConfig, double> { "seam_gap_distance",                            [](auto *self) { return self->seam_gap_distance.value; } },
+    py_get_field<PrintConfig, bool>   { "single_extruder_multi_material",               [](auto *self) { return self->single_extruder_multi_material.value; } },
+    py_get_field<PrintConfig, bool>   { "single_extruder_multi_material_priming",       [](auto *self) { return self->single_extruder_multi_material_priming.value; } },
+    py_get_field<PrintConfig, bool>   { "wipe_tower_no_sparse_layers",                  [](auto *self) { return self->wipe_tower_no_sparse_layers.value; } },
+    py_get_field<PrintConfig, double> { "travel_speed",                                 [](auto *self) { return self->travel_speed.value; } },
+    py_get_field<PrintConfig, double> { "travel_speed_z",                               [](auto *self) { return self->travel_speed_z.value; } },
+    py_get_field<PrintConfig, bool>   { "use_firmware_retraction",                      [](auto *self) { return self->use_firmware_retraction.value; } },
+    py_get_field<PrintConfig, bool>   { "use_relative_e_distances",                     [](auto *self) { return self->use_relative_e_distances.value; } },
+    py_get_field<PrintConfig, bool>   { "use_volumetric_e",                             [](auto *self) { return self->use_volumetric_e.value; } },
+    py_get_field<PrintConfig, bool>   { "variable_layer_height",                        [](auto *self) { return self->variable_layer_height.value; } },
+    py_get_field<PrintConfig, double> { "cooling_tube_retraction",                      [](auto *self) { return self->cooling_tube_retraction.value; } },
+    py_get_field<PrintConfig, double> { "cooling_tube_length",                          [](auto *self) { return self->cooling_tube_length.value; } },
+    py_get_field<PrintConfig, bool>   { "high_current_on_filament_swap",                [](auto *self) { return self->high_current_on_filament_swap.value; } },
+    py_get_field<PrintConfig, double> { "parking_pos_retraction",                       [](auto *self) { return self->parking_pos_retraction.value; } },
+    py_get_field<PrintConfig, bool>   { "remaining_times",                              [](auto *self) { return self->remaining_times.value; } },
+    py_get_field<PrintConfig, bool>   { "silent_mode",                                  [](auto *self) { return self->silent_mode.value; } },
+    py_get_field<PrintConfig, double> { "extra_loading_move",                           [](auto *self) { return self->extra_loading_move.value; } },
+    py_get_field<PrintConfig, double> { "multimaterial_purging",                        [](auto *self) { return self->multimaterial_purging.value; } },
+    // PrintConfig own fields
+    py_get_field<PrintConfig, bool>   { "automatic_extrusion_widths",                   [](auto *self) { return self->automatic_extrusion_widths.value; } },
+    py_get_field<PrintConfig, bool>   { "avoid_crossing_curled_overhangs",              [](auto *self) { return self->avoid_crossing_curled_overhangs.value; } },
+    py_get_field<PrintConfig, bool>   { "avoid_crossing_perimeters",                    [](auto *self) { return self->avoid_crossing_perimeters.value; } },
+    py_get_field<PrintConfig, double> { "avoid_crossing_perimeters_max_detour",         [](auto *self) { return self->avoid_crossing_perimeters_max_detour.value; } },
+    py_get_field<PrintConfig, double> { "bridge_acceleration",                          [](auto *self) { return self->bridge_acceleration.value; } },
+    py_get_field<PrintConfig, bool>   { "complete_objects",                             [](auto *self) { return self->complete_objects.value; } },
+    py_get_field<PrintConfig, bool>   { "consistent_direction",                         [](auto *self) { return self->consistent_direction.value; } },
+    py_get_field<PrintConfig, double> { "default_acceleration",                         [](auto *self) { return self->default_acceleration.value; } },
+    py_get_field<PrintConfig, int>    { "draft_shield",                                 [](auto *self) { return (int) self->draft_shield.value; } },
+    py_get_field<PrintConfig, double> { "duplicate_distance",                           [](auto *self) { return self->duplicate_distance.value; } },
+    py_get_field<PrintConfig, double> { "external_perimeter_acceleration",              [](auto *self) { return self->external_perimeter_acceleration.value; } },
+    py_get_field<PrintConfig, double> { "extruder_clearance_height",                    [](auto *self) { return self->extruder_clearance_height.value; } },
+    py_get_field<PrintConfig, double> { "extruder_clearance_radius",                    [](auto *self) { return self->extruder_clearance_radius.value; } },
+    py_get_field<PrintConfig, double> { "first_layer_acceleration",                     [](auto *self) { return self->first_layer_acceleration.value; } },
+    py_get_field<PrintConfig, double> { "first_layer_extrusion_width",                  [](auto *self) { return self->first_layer_extrusion_width.value; } },
+    py_get_field<PrintConfig, double> { "first_layer_height",                           [](auto *self) { return self->first_layer_height.value; } },
+    py_get_field<PrintConfig, double> { "first_layer_speed",                            [](auto *self) { return self->first_layer_speed.value; } },
+    py_get_field<PrintConfig, double> { "first_layer_infill_speed",                     [](auto *self) { return self->first_layer_infill_speed.value; } },
+    py_get_field<PrintConfig, double> { "infill_acceleration",                          [](auto *self) { return self->infill_acceleration.value; } },
+    py_get_field<PrintConfig, bool>   { "infill_first",                                 [](auto *self) { return self->infill_first.value; } },
+    py_get_field<PrintConfig, double> { "max_print_height",                             [](auto *self) { return self->max_print_height.value; } },
+    py_get_field<PrintConfig, double> { "min_skirt_length",                             [](auto *self) { return self->min_skirt_length.value; } },
+    py_get_field<PrintConfig, bool>   { "only_retract_when_crossing_perimeters",        [](auto *self) { return self->only_retract_when_crossing_perimeters.value; } },
+    py_get_field<PrintConfig, bool>   { "ooze_prevention",                              [](auto *self) { return self->ooze_prevention.value; } },
+    py_get_field<PrintConfig, double> { "perimeter_acceleration",                       [](auto *self) { return self->perimeter_acceleration.value; } },
+    py_get_field<PrintConfig, bool>   { "prefer_clockwise_movements",                   [](auto *self) { return self->prefer_clockwise_movements.value; } },
+    py_get_field<PrintConfig, double> { "resolution",                                   [](auto *self) { return self->resolution.value; } },
+    py_get_field<PrintConfig, double> { "gcode_resolution",                             [](auto *self) { return self->gcode_resolution.value; } },
+    py_get_field<PrintConfig, double> { "skirt_distance",                               [](auto *self) { return self->skirt_distance.value; } },
+    py_get_field<PrintConfig, int>    { "skirt_height",                                 [](auto *self) { return self->skirt_height.value; } },
+    py_get_field<PrintConfig, int>    { "skirts",                                       [](auto *self) { return self->skirts.value; } },
+    py_get_field<PrintConfig, double> { "solid_infill_acceleration",                    [](auto *self) { return self->solid_infill_acceleration.value; } },
+    py_get_field<PrintConfig, bool>   { "spiral_vase",                                  [](auto *self) { return self->spiral_vase.value; } },
+    py_get_field<PrintConfig, int>    { "standby_temperature_delta",                    [](auto *self) { return self->standby_temperature_delta.value; } },
+    py_get_field<PrintConfig, int>    { "threads",                                      [](auto *self) { return self->threads.value; } },
+    py_get_field<PrintConfig, int>    { "thumbnails_format",                            [](auto *self) { return (int) self->thumbnails_format.value; } },
+    py_get_field<PrintConfig, double> { "top_solid_infill_acceleration",                [](auto *self) { return self->top_solid_infill_acceleration.value; } },
+    py_get_field<PrintConfig, double> { "travel_acceleration",                          [](auto *self) { return self->travel_acceleration.value; } },
+    py_get_field<PrintConfig, double> { "travel_short_distance_acceleration",           [](auto *self) { return self->travel_short_distance_acceleration.value; } },
+    py_get_field<PrintConfig, bool>   { "wipe_tower",                                   [](auto *self) { return self->wipe_tower.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_acceleration",                      [](auto *self) { return self->wipe_tower_acceleration.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_width",                             [](auto *self) { return self->wipe_tower_width.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_per_color_wipe",                    [](auto *self) { return self->wipe_tower_per_color_wipe.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_brim_width",                        [](auto *self) { return self->wipe_tower_brim_width.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_cone_angle",                        [](auto *self) { return self->wipe_tower_cone_angle.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_extra_spacing",                     [](auto *self) { return self->wipe_tower_extra_spacing.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_extra_flow",                        [](auto *self) { return self->wipe_tower_extra_flow.value; } },
+    py_get_field<PrintConfig, double> { "wipe_tower_bridging",                          [](auto *self) { return self->wipe_tower_bridging.value; } },
+    py_get_field<PrintConfig, int>    { "wipe_tower_extruder",                          [](auto *self) { return self->wipe_tower_extruder.value; } },
+    py_get_field<PrintConfig, bool>   { "wiping_volumes_use_custom_matrix",             [](auto *self) { return self->wiping_volumes_use_custom_matrix.value; } },
+    py_get_field<PrintConfig, double> { "z_offset",                                     [](auto *self) { return self->z_offset.value; } },
+    py_get_field<PrintConfig, double> { "cff_perimeter_acceleration",                   [](auto *self) { return self->cff_perimeter_acceleration.value; } },
+    py_get_field<PrintConfig, double> { "cff_infill_acceleration",                      [](auto *self) { return self->cff_infill_acceleration.value; } },
 };
 
 static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *config)
 {
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PrintConfigType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = config;
-    return (PyObject *) obj;
+    return py_PrintConfig_getset.py_new(py_ctx, py_ctx->PS_PrintConfigType, config);
 }
 
 /*********************************************************************/
@@ -944,7 +736,7 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
     py_ctx->PS_ParametersType        = pyfuncs->PyType_FromSpec(&py_Parameters_getset.m_spec);
     py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_getset.m_spec);
     py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_getset.m_spec);
-    py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_spec);
+    py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_getset.m_spec);
     py_ctx->PS_PolygonType           = pyfuncs->PyType_FromSpec(&py_Polygon_spec);
     py_ctx->PS_PolygonsType          = pyfuncs->PyType_FromSpec(&py_Polygons_spec);
     py_ctx->PS_ExPolygonType         = pyfuncs->PyType_FromSpec(&py_ExPolygon_getset.m_spec);
