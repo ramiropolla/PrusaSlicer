@@ -83,6 +83,7 @@ typedef struct {
 
 typedef struct PythonFunctions {
     PyObject         *(*PyBool_FromLong)(long v);
+    PyObject         *(*PyBytes_FromStringAndSize)(const char *v, Py_ssize_t len);
     PyObject         *(*PyCFunction_NewEx)(PyMethodDef *ml, PyObject *self, PyObject *_module);
     int               (*PyCallable_Check)(PyObject *o);
     PyObject         *(*PyDict_GetItemString)(PyObject *p, const char *key);
@@ -95,6 +96,7 @@ typedef struct PythonFunctions {
     PyObject         *(*PyEval_GetBuiltins)(void);
     void              (*PyEval_RestoreThread)(void *);
     void             *(*PyEval_SaveThread)(void);
+    double            (*PyFloat_AsDouble)(PyObject *pyfloat);
     PyObject         *(*PyFloat_FromDouble)(double v);
     PyGILState_STATE  (*PyGILState_Ensure)(void);
     void              (*PyGILState_Release)(PyGILState_STATE);

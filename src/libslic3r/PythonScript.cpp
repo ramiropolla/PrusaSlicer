@@ -145,6 +145,7 @@ static void *dlopen_python(void)
 static int dlsyms_python(PythonFunctions *pyfuncs, void *libpython_so)
 {
     *(void **) &pyfuncs->PyBool_FromLong           = dlsym(libpython_so, "PyBool_FromLong");
+    *(void **) &pyfuncs->PyBytes_FromStringAndSize = dlsym(libpython_so, "PyBytes_FromStringAndSize");
     *(void **) &pyfuncs->PyCFunction_NewEx         = dlsym(libpython_so, "PyCFunction_NewEx");
     *(void **) &pyfuncs->PyCallable_Check          = dlsym(libpython_so, "PyCallable_Check");
     *(void **) &pyfuncs->PyDict_GetItemString      = dlsym(libpython_so, "PyDict_GetItemString");
@@ -157,6 +158,7 @@ static int dlsyms_python(PythonFunctions *pyfuncs, void *libpython_so)
     *(void **) &pyfuncs->PyEval_GetBuiltins        = dlsym(libpython_so, "PyEval_GetBuiltins");
     *(void **) &pyfuncs->PyEval_RestoreThread      = dlsym(libpython_so, "PyEval_RestoreThread");
     *(void **) &pyfuncs->PyEval_SaveThread         = dlsym(libpython_so, "PyEval_SaveThread");
+    *(void **) &pyfuncs->PyFloat_AsDouble          = dlsym(libpython_so, "PyFloat_AsDouble");
     *(void **) &pyfuncs->PyFloat_FromDouble        = dlsym(libpython_so, "PyFloat_FromDouble");
     *(void **) &pyfuncs->PyGILState_Ensure         = dlsym(libpython_so, "PyGILState_Ensure");
     *(void **) &pyfuncs->PyGILState_Release        = dlsym(libpython_so, "PyGILState_Release");
