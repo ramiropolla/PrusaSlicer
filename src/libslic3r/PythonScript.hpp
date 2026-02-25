@@ -155,12 +155,6 @@ typedef struct FFPythonContext {
 
     PyObject *PyNone_Type;
 
-    PyObject *ArrayOfInts;
-    PyObject *Opaque;
-    PyObject *Uint8FFPtr;
-    PyObject *(*new_Uint8FFPtr)(struct FFPythonContext *, size_t, void *);
-    PyObject *(*new_Opaque)(struct FFPythonContext *, void *);
-
     PyObject *_module;
     PyObject *numpy;
     PyObject *shapely;
@@ -189,31 +183,11 @@ typedef struct FFPythonContext {
 typedef PyObject FFPythonObject;
 
 /*********************************************************************/
-typedef struct {
-    PyObject ob_base;
-    FFPythonContext *py_ctx;
-    uint8_t *ptr;
-    size_t len;
-} py_Uint8FFPtr;
-
-/*********************************************************************/
-typedef struct {
-    PyObject ob_base;
-    FFPythonContext *py_ctx;
-    void *ptr;
-} py_Opaque;
-
-/*********************************************************************/
 FFPythonContext *ff_python_init(const char *script_fname);
 void ff_python_uninit(FFPythonContext **ppy_ctx);
 
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required);
 int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl);
-
-#if 0
-FFPythonObject *ff_python_from_json(FFPythonContext *py_ctx, json_t *jso);
-json_t *ff_python_to_json(json_ctx_t *jctx, FFPythonContext *py_ctx, FFPythonObject *val);
-#endif
 
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj);
 
