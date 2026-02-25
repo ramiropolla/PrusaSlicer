@@ -161,6 +161,12 @@ typedef struct FFPythonContext {
 
     PyObject *_module;
     PyObject *numpy;
+    PyObject *shapely;
+    PyObject *shapely_geometry;
+
+    /* shapely functions */
+    PyObject *shapely_from_wkb;
+    PyObject *shapely_Polygon;
 
     /* PrusaSlicer types */
     PyObject *PS_FlowType;

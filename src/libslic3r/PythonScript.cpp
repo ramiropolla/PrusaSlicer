@@ -640,6 +640,38 @@ FFPythonContext *ff_python_init(const char *script_fname)
         goto end;
     }
 
+    py_ctx->shapely = pyfuncs->PyImport_ImportModule("shapely");
+    if ( py_ctx->shapely == nullptr )
+    {
+        BOOST_LOG_TRIVIAL(error) << "Could not import shapely";
+        pyfuncs->PyErr_Print();
+        goto end;
+    }
+
+    py_ctx->shapely_from_wkb = pyfuncs->PyObject_GetAttrString(py_ctx->shapely, "from_wkb");
+    if ( py_ctx->shapely_from_wkb == nullptr )
+    {
+        BOOST_LOG_TRIVIAL(error) << "Could not get shapely.from_wkb";
+        pyfuncs->PyErr_Print();
+        goto end;
+    }
+
+    py_ctx->shapely_geometry = pyfuncs->PyImport_ImportModule("shapely.geometry");
+    if ( py_ctx->shapely_geometry == nullptr )
+    {
+        BOOST_LOG_TRIVIAL(error) << "Could not import shapely.geometry";
+        pyfuncs->PyErr_Print();
+        goto end;
+    }
+
+    py_ctx->shapely_Polygon = pyfuncs->PyObject_GetAttrString(py_ctx->shapely_geometry, "Polygon");
+    if ( py_ctx->shapely_Polygon == nullptr )
+    {
+        BOOST_LOG_TRIVIAL(error) << "Could not get shapely.geometry.Polygon";
+        pyfuncs->PyErr_Print();
+        goto end;
+    }
+
     py_ctx->_module = pyfuncs->PyImport_ExecCodeModule("ffglitch", pysrc);
     if ( py_ctx->_module == nullptr )
     {
