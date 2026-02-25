@@ -49,8 +49,7 @@ static void *dlopen_python(void)
 {
     void *libpython_so = nullptr;
     char *path = getenv("PRUSASLICER_LIBPYTHON_PATH");
-    if ( path != nullptr )
-    {
+    if ( path != nullptr ) {
         BOOST_LOG_TRIVIAL(info) << "Trying to load libpython \"" << path << "\" (from PRUSASLICER_LIBPYTHON_PATH environment variable)...";
 #if defined(_WIN32)
         libpython_so = LoadLibraryExA(path, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
@@ -58,9 +57,7 @@ static void *dlopen_python(void)
         libpython_so = dlopen(path, RTLD_LAZY | RTLD_GLOBAL);
 #endif
         BOOST_LOG_TRIVIAL(info) << ((libpython_so == nullptr) ? " not" : "") << " found";
-    }
-    else
-    {
+    } else {
 #if defined(_WIN32)
         static const char *paths[] = {
             "Python/Python315/python3.dll",
@@ -76,15 +73,13 @@ static void *dlopen_python(void)
             "Python/Python35/python3.dll",
         };
         wchar_t *appdata;
-        if ( SHGetKnownFolderPath(&FOLDERID_UserProgramFiles, KF_FLAG_DEFAULT, nullptr, &appdata) != 0 )
-        {
+        if ( SHGetKnownFolderPath(&FOLDERID_UserProgramFiles, KF_FLAG_DEFAULT, nullptr, &appdata) != 0 ) {
             BOOST_LOG_TRIVIAL(error) << "SHGetKnownFolderPath() failed";
             return nullptr;
         }
         std::string appdata_utf8 = wchar_to_utf8(appdata);
         CoTaskMemFree(appdata);
-        for ( int i = 0; i < sizeof(paths) / sizeof(paths[0]) && (libpython_so == nullptr); i++ )
-        {
+        for ( int i = 0; i < sizeof(paths) / sizeof(paths[0]) && (libpython_so == nullptr); i++ ) {
             std::string path = appdata_utf8 + "/" + paths[i];
             BOOST_LOG_TRIVIAL(info) << "Trying to load libpython \"" << path << "\" ...";
             libpython_so = LoadLibraryExA(path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
@@ -129,8 +124,7 @@ static void *dlopen_python(void)
             "libpython3.5.so.1",
 #endif
         };
-        for ( size_t i = 0; i < sizeof(paths) / sizeof(paths[0]) && (libpython_so == nullptr); i++ )
-        {
+        for ( size_t i = 0; i < sizeof(paths) / sizeof(paths[0]) && (libpython_so == nullptr); i++ ) {
             const char *path = paths[i];
             BOOST_LOG_TRIVIAL(info) << "Trying to load libpython \"" << path << "\" ...";
             libpython_so = dlopen(path, RTLD_LAZY | RTLD_GLOBAL);
@@ -202,8 +196,7 @@ int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FF
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     std::vector<FFPythonObject *> argv;
     int ret = 0;
-    while ( 42 )
-    {
+    while ( 42 ) {
         FFPythonObject *arg = va_arg(vl, FFPythonObject *);
         if ( arg == nullptr )
             break;
@@ -211,20 +204,16 @@ int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FF
     }
     PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
     PyObject *py_args = pyfuncs->PyTuple_New(argv.size());
-    for ( size_t i = 0; i < argv.size(); i++ )
-    {
+    for ( size_t i = 0; i < argv.size(); i++ ) {
         pyfuncs->Py_IncRef(argv[i]);
         pyfuncs->PyTuple_SetItem(py_args, i, argv[i]);
     }
     PyObject *pyret = pyfuncs->PyObject_CallFunction((PyObject *) py_func, "O", py_args);
     pyfuncs->Py_DecRef(py_args);
-    if ( pyret == nullptr )
-    {
+    if ( pyret == nullptr ) {
         pyfuncs->PyErr_Print();
         ret = -1;
-    }
-    else
-    {
+    } else {
         if ( ppy_ret != nullptr )
             *ppy_ret = (FFPythonObject *) pyret;
         else
@@ -262,23 +251,20 @@ FFPythonContext *ff_python_init(const char *script_fname)
     py_ctx->script_fname = script_fname;
 
     py_ctx->libpython_so = dlopen_python();
-    if ( py_ctx->libpython_so == nullptr )
-    {
+    if ( py_ctx->libpython_so == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not find libpython in the usual places.";
         BOOST_LOG_TRIVIAL(error) << "Try specifying the path to libpython using the PRUSASLICER_LIBPYTHON_PATH environment variable.";
         goto end;
     }
 
-    if ( !dlsyms_python(&py_ctx->pyfuncs, py_ctx->libpython_so) )
-    {
+    if ( !dlsyms_python(&py_ctx->pyfuncs, py_ctx->libpython_so) ) {
         BOOST_LOG_TRIVIAL(error) << "Could not load all necessary functions from libpython.";
         goto end;
     }
 
     /* load file */
     buf = script_read_file(script_fname);
-    if ( !buf )
-    {
+    if ( !buf ) {
         BOOST_LOG_TRIVIAL(error) << "Could not open script file " << script_fname;
         goto end;
     }
@@ -286,56 +272,49 @@ FFPythonContext *ff_python_init(const char *script_fname)
     pyfuncs->Py_Initialize();
 
     pysrc = pyfuncs->Py_CompileString(buf->c_str(), script_fname, Py_file_input);
-    if ( pysrc == nullptr )
-    {
+    if ( pysrc == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not compile script file " << script_fname;
         pyfuncs->PyErr_Print();
         goto end;
     }
 
     py_ctx->numpy = pyfuncs->PyImport_ImportModule("numpy");
-    if ( py_ctx->numpy == nullptr )
-    {
+    if ( py_ctx->numpy == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not import numpy";
         pyfuncs->PyErr_Print();
         goto end;
     }
 
     py_ctx->shapely = pyfuncs->PyImport_ImportModule("shapely");
-    if ( py_ctx->shapely == nullptr )
-    {
+    if ( py_ctx->shapely == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not import shapely";
         pyfuncs->PyErr_Print();
         goto end;
     }
 
     py_ctx->shapely_from_wkb = pyfuncs->PyObject_GetAttrString(py_ctx->shapely, "from_wkb");
-    if ( py_ctx->shapely_from_wkb == nullptr )
-    {
+    if ( py_ctx->shapely_from_wkb == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not get shapely.from_wkb";
         pyfuncs->PyErr_Print();
         goto end;
     }
 
     py_ctx->shapely_geometry = pyfuncs->PyImport_ImportModule("shapely.geometry");
-    if ( py_ctx->shapely_geometry == nullptr )
-    {
+    if ( py_ctx->shapely_geometry == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not import shapely.geometry";
         pyfuncs->PyErr_Print();
         goto end;
     }
 
     py_ctx->shapely_Polygon = pyfuncs->PyObject_GetAttrString(py_ctx->shapely_geometry, "Polygon");
-    if ( py_ctx->shapely_Polygon == nullptr )
-    {
+    if ( py_ctx->shapely_Polygon == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not get shapely.geometry.Polygon";
         pyfuncs->PyErr_Print();
         goto end;
     }
 
     py_ctx->_module = pyfuncs->PyImport_ExecCodeModule("ffglitch", pysrc);
-    if ( py_ctx->_module == nullptr )
-    {
+    if ( py_ctx->_module == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not eval script file " << script_fname;
         pyfuncs->PyErr_Print();
         goto end;
@@ -412,13 +391,11 @@ FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_nam
     if ( py_func == nullptr
       || !pyfuncs->PyCallable_Check(py_func) )
     {
-        if ( required )
-        {
+        if ( required ) {
             BOOST_LOG_TRIVIAL(error) << "Could not find function " << func_name << "() in " << py_ctx->script_fname;
             pyfuncs->PyErr_Print();
         }
-        else
-        {
+        else {
             pyfuncs->PyErr_Clear();
         }
         if ( py_func != nullptr )
