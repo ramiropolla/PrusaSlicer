@@ -724,6 +724,26 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
 
     pyfuncs->PyEval_RestoreThread(py_ctx->main_thread_state);
+
+    pyfuncs->Py_DecRef(py_ctx->PS_SurfaceType);
+    pyfuncs->Py_DecRef(py_ctx->PS_ExPolygonsType);
+    pyfuncs->Py_DecRef(py_ctx->PS_ExPolygonType);
+    pyfuncs->Py_DecRef(py_ctx->PS_PolygonsType);
+    pyfuncs->Py_DecRef(py_ctx->PS_PolygonType);
+    pyfuncs->Py_DecRef(py_ctx->PS_PrintConfigType);
+    pyfuncs->Py_DecRef(py_ctx->PS_PrintObjectConfigType);
+    pyfuncs->Py_DecRef(py_ctx->PS_PrintRegionConfigType);
+    pyfuncs->Py_DecRef(py_ctx->PS_ParametersType);
+    pyfuncs->Py_DecRef(py_ctx->PS_FlowType);
+    pyfuncs->Py_DecRef(py_ctx->PyNone_Type);
+    pyfuncs->Py_DecRef(py_ctx->ArrayOfInts);
+    pyfuncs->Py_DecRef(py_ctx->shapely_Polygon);
+    pyfuncs->Py_DecRef(py_ctx->shapely_geometry);
+    pyfuncs->Py_DecRef(py_ctx->shapely_from_wkb);
+    pyfuncs->Py_DecRef(py_ctx->shapely);
+    pyfuncs->Py_DecRef(py_ctx->_module);
+    pyfuncs->Py_DecRef(py_ctx->numpy);
+
     pyfuncs->Py_Finalize();
     dlclose(py_ctx->libpython_so);
     delete py_ctx;
