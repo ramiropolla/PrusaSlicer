@@ -701,8 +701,7 @@ static uint8_t *wkb_write_ring(uint8_t *p, const Polygon &ring)
     uint32_t n = (uint32_t) ring.points.size() + 1;
     memcpy(p, &n, 4);
     p += 4;
-    for (const Point &pt : ring.points)
-    {
+    for (const Point &pt: ring.points) {
         double x = pt.x() * 1e-6;
         double y = pt.y() * 1e-6;
         memcpy(p, &x, 8);
@@ -725,8 +724,7 @@ static PyObject *py_ring_coords_list(FFPythonContext *py_ctx, const Polygon &rin
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     size_t n = ring.points.size();
     PyObject *list = pyfuncs->PyList_New((Py_ssize_t)(n + 1));
-    for (size_t i = 0; i <= n; i++)
-    {
+    for (size_t i = 0; i <= n; i++) {
         const Point &pt = ring.points[i % n];
         PyObject *row = pyfuncs->PyList_New(2);
         pyfuncs->PyList_SetItem(row, 0, pyfuncs->PyFloat_FromDouble(pt.x() * 1e-6));
@@ -740,7 +738,7 @@ static size_t wkb_expolygon_size(const ExPolygon &ep)
 {
     size_t sz = 1 + 4 + 4;
     sz += wkb_ring_size(ep.contour);
-    for (const Polygon &hole : ep.holes)
+    for (const Polygon &hole: ep.holes)
         sz += wkb_ring_size(hole);
     return sz;
 }
@@ -756,7 +754,7 @@ static uint8_t *wkb_write_expolygon(uint8_t *p, const ExPolygon &ep)
     memcpy(p, &u32, 4);
     p += 4;
     p = wkb_write_ring(p, ep.contour);
-    for (const Polygon &hole : ep.holes)
+    for (const Polygon &hole: ep.holes)
         p = wkb_write_ring(p, hole);
     return p;
 }
@@ -768,8 +766,7 @@ static PyObject *numpy_expolygon_to_shapely_polygon(FFPythonContext *py_ctx, con
     PyObject *shell_arr  = pyfuncs->PyObject_CallFunction(numpy_array_fn, "O", shell_list);
     pyfuncs->Py_DecRef(shell_list);
     PyObject *holes_list = pyfuncs->PyList_New((Py_ssize_t) ep.holes.size());
-    for (size_t k = 0; k < ep.holes.size(); k++)
-    {
+    for (size_t k = 0; k < ep.holes.size(); k++) {
         PyObject *hole_list = py_ring_coords_list(py_ctx, ep.holes[k]);
         PyObject *hole_arr  = pyfuncs->PyObject_CallFunction(numpy_array_fn, "O", hole_list);
         pyfuncs->Py_DecRef(hole_list);
@@ -817,15 +814,12 @@ FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const ExPolyg
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
     PyObject *obj;
-    if (expolygons == nullptr)
-    {
+    if (expolygons == nullptr) {
         obj = Py_None_New(py_ctx);
-    }
-    else
-    {
+    } else {
 #if 1
         size_t sz = 1 + 4 + 4;
-        for (const ExPolygon &ep : *expolygons)
+        for (const ExPolygon &ep: *expolygons)
             sz += wkb_expolygon_size(ep);
         std::vector<uint8_t> buf(sz);
         uint8_t *p = buf.data();
@@ -837,7 +831,7 @@ FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const ExPolyg
         u32 = (uint32_t) expolygons->size();
         memcpy(p, &u32, 4);
         p += 4;
-        for (const ExPolygon &ep : *expolygons)
+        for (const ExPolygon &ep: *expolygons)
             p = wkb_write_expolygon(p, ep);
         PyObject *bytes_obj = pyfuncs->PyBytes_FromStringAndSize((const char *) buf.data(), (Py_ssize_t) sz);
         obj = pyfuncs->PyObject_CallFunction(py_ctx->shapely_from_wkb, "O", bytes_obj);
