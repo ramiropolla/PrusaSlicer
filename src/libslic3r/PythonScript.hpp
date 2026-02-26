@@ -170,10 +170,6 @@ typedef struct FFPythonContext {
     PyObject *PS_PrintRegionConfigType;
     PyObject *PS_PrintObjectConfigType;
     PyObject *PS_PrintConfigType;
-    PyObject *PS_PolygonType;
-    PyObject *PS_PolygonsType;
-    PyObject *PS_ExPolygonType;
-    PyObject *PS_ExPolygonsType;
     PyObject *PS_SurfaceType;
 
     void *main_thread_state;

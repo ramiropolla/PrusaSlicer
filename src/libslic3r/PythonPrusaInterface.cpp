@@ -218,10 +218,7 @@ static PyObject *new_py_Flow(FFPythonContext *py_ctx, const Flow *obj);
 static PyObject *new_py_PrintRegionConfig(FFPythonContext *py_ctx, const PrintRegionConfig *obj);
 static PyObject *new_py_PrintObjectConfig(FFPythonContext *py_ctx, const PrintObjectConfig *obj);
 static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *obj);
-static PyObject *new_py_Polygon(FFPythonContext *py_ctx, const Polygon *polygon);
-static PyObject *new_py_Polygons(FFPythonContext *py_ctx, const Polygons *polygons);
-static PyObject *new_py_ExPolygon(FFPythonContext *py_ctx, const ExPolygon *expolygon);
-static PyObject *new_py_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *expolygons);
+static PyObject *expolygon_to_shapely(FFPythonContext *py_ctx, const ExPolygon &ep);
 
 /*********************************************************************/
 static py_getset<Flow, 9> py_Flow_getset = {
@@ -609,236 +606,10 @@ static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *
 }
 
 /*********************************************************************/
-// Polygon: wraps const Polygon *, exposes points as sequence of (x, y) tuples.
-static Py_ssize_t py_Polygon_mp_length(PyObject *self)
-{
-    const Polygon *polygon = (const Polygon *) ((py_wrapper *) self)->ptr;
-    return (Py_ssize_t) polygon->points.size();
-}
-
-static PyObject *py_Polygon_mp_subscript(PyObject *self, PyObject *key)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    PythonFunctions *pyfuncs = &c->pyfuncs;
-    const Polygon *polygon = (const Polygon *) s->ptr;
-    long idx = pyfuncs->PyLong_AsLong(key);
-    if (idx < 0)
-        idx += (long) polygon->points.size();
-    if (idx < 0 || idx >= (long) polygon->points.size()) {
-        pyfuncs->PyErr_SetString(c->PyExc_IndexError, "Polygon index out of range");
-        return nullptr;
-    }
-    const Point &pt = polygon->points[idx];
-    PyObject *tuple = pyfuncs->PyTuple_New(2);
-    pyfuncs->PyTuple_SetItem(tuple, 0, pyfuncs->PyLong_FromLong(pt.x()));
-    pyfuncs->PyTuple_SetItem(tuple, 1, pyfuncs->PyLong_FromLong(pt.y()));
-    return tuple;
-}
-
-static PyObject *py_Polygon_repr(PyObject *self)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    const Polygon *polygon = (const Polygon *) s->ptr;
-    std::string result = "Polygon([";
-    for (size_t i = 0; i < polygon->points.size(); i++) {
-        if (i > 0)
-            result += ", ";
-        char buf[64];
-        snprintf(buf, sizeof(buf), "(%d, %d)", (int) polygon->points[i].x(), (int) polygon->points[i].y());
-        result += buf;
-    }
-    result += "])";
-    return s->py_ctx->pyfuncs.PyUnicode_FromString(result.c_str());
-}
-
-static PyType_Slot py_Polygon_slots[] = {
-    { Py_mp_length,    (void *) py_Polygon_mp_length },
-    { Py_mp_subscript, (void *) py_Polygon_mp_subscript },
-    { Py_tp_repr,      (void *) py_Polygon_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_Polygon_spec = {
-    "Polygon",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_Polygon_slots,
-};
-
-static PyObject *new_py_Polygon(FFPythonContext *py_ctx, const Polygon *polygon)
-{
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PolygonType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = polygon;
-    return (PyObject *) obj;
-}
-
-/*********************************************************************/
-// Polygons: wraps const Polygons *, exposes as sequence of Polygon.
-static Py_ssize_t py_Polygons_mp_length(PyObject *self)
-{
-    const Polygons *polygons = (const Polygons *) ((py_wrapper *) self)->ptr;
-    return (Py_ssize_t) polygons->size();
-}
-
-static PyObject *py_Polygons_mp_subscript(PyObject *self, PyObject *key)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    PythonFunctions *pyfuncs = &c->pyfuncs;
-    const Polygons *polygons = (const Polygons *) s->ptr;
-    long idx = pyfuncs->PyLong_AsLong(key);
-    if (idx < 0)
-        idx += (long) polygons->size();
-    if (idx < 0 || idx >= (long) polygons->size()) {
-        pyfuncs->PyErr_SetString(c->PyExc_IndexError, "Polygons index out of range");
-        return nullptr;
-    }
-    return new_py_Polygon(c, &(*polygons)[idx]);
-}
-
-static PyObject *py_Polygons_repr(PyObject *self)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    PythonFunctions *pyfuncs = &c->pyfuncs;
-    const Polygons *polygons = (const Polygons *) s->ptr;
-    std::string result = "Polygons([";
-    for (size_t i = 0; i < polygons->size(); i++) {
-        if (i > 0)
-            result += ", ";
-        PyObject *poly = new_py_Polygon(c, &(*polygons)[i]);
-        PyObject *repr = pyfuncs->PyObject_Repr(poly);
-        Py_ssize_t size;
-        const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
-        if (str)
-            result.append(str, size);
-        pyfuncs->Py_DecRef(repr);
-        pyfuncs->Py_DecRef(poly);
-    }
-    result += "])";
-    return pyfuncs->PyUnicode_FromString(result.c_str());
-}
-
-static PyType_Slot py_Polygons_slots[] = {
-    { Py_mp_length,    (void *) py_Polygons_mp_length },
-    { Py_mp_subscript, (void *) py_Polygons_mp_subscript },
-    { Py_tp_repr,      (void *) py_Polygons_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_Polygons_spec = {
-    "Polygons",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_Polygons_slots,
-};
-
-static PyObject *new_py_Polygons(FFPythonContext *py_ctx, const Polygons *polygons)
-{
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_PolygonsType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = polygons;
-    return (PyObject *) obj;
-}
-
-/*********************************************************************/
-// ExPolygon: wraps const ExPolygon *, exposes contour (Polygon) and holes (Polygons).
-static py_getset<ExPolygon, 2> py_ExPolygon_getset = {
-    "ExPolygon",
-    py_get_field<ExPolygon, PyObject *> { "contour", [](auto *self, auto *c) { return new_py_Polygon (c, &self->contour); } },
-    py_get_field<ExPolygon, PyObject *> { "holes",   [](auto *self, auto *c) { return new_py_Polygons(c, &self->holes); } },
-};
-
-static PyObject *new_py_ExPolygon(FFPythonContext *py_ctx, const ExPolygon *expolygon)
-{
-    return py_ExPolygon_getset.py_new(py_ctx, py_ctx->PS_ExPolygonType, expolygon);
-}
-
-/*********************************************************************/
-// ExPolygons: wraps const ExPolygons *, exposes as sequence of ExPolygon.
-static Py_ssize_t py_ExPolygons_mp_length(PyObject *self)
-{
-    const ExPolygons *expolygons = (const ExPolygons *) ((py_wrapper *) self)->ptr;
-    return (Py_ssize_t) expolygons->size();
-}
-
-static PyObject *py_ExPolygons_mp_subscript(PyObject *self, PyObject *key)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    PythonFunctions *pyfuncs = &c->pyfuncs;
-    const ExPolygons *expolygons = (const ExPolygons *) s->ptr;
-    long idx = pyfuncs->PyLong_AsLong(key);
-    if (idx < 0)
-        idx += (long) expolygons->size();
-    if (idx < 0 || idx >= (long) expolygons->size()) {
-        pyfuncs->PyErr_SetString(c->PyExc_IndexError, "ExPolygons index out of range");
-        return nullptr;
-    }
-    return new_py_ExPolygon(c, &(*expolygons)[idx]);
-}
-
-static PyObject *py_ExPolygons_repr(PyObject *self)
-{
-    py_wrapper *s = (py_wrapper *) self;
-    FFPythonContext *c = s->py_ctx;
-    PythonFunctions *pyfuncs = &c->pyfuncs;
-    const ExPolygons *expolygons = (const ExPolygons *) s->ptr;
-    std::string result = "ExPolygons([";
-    for (size_t i = 0; i < expolygons->size(); i++) {
-        if (i > 0)
-            result += ", ";
-        PyObject *expoly = new_py_ExPolygon(c, &(*expolygons)[i]);
-        PyObject *repr = pyfuncs->PyObject_Repr(expoly);
-        Py_ssize_t size;
-        const char *str = pyfuncs->PyUnicode_AsUTF8AndSize(repr, &size);
-        if (str)
-            result.append(str, size);
-        pyfuncs->Py_DecRef(repr);
-        pyfuncs->Py_DecRef(expoly);
-    }
-    result += "])";
-    return pyfuncs->PyUnicode_FromString(result.c_str());
-}
-
-static PyType_Slot py_ExPolygons_slots[] = {
-    { Py_mp_length,    (void *) py_ExPolygons_mp_length },
-    { Py_mp_subscript, (void *) py_ExPolygons_mp_subscript },
-    { Py_tp_repr,      (void *) py_ExPolygons_repr },
-    { 0, nullptr },
-};
-
-static PyType_Spec py_ExPolygons_spec = {
-    "ExPolygons",
-    (int) sizeof(py_wrapper),
-    0,
-    Py_TPFLAGS_DEFAULT,
-    py_ExPolygons_slots,
-};
-
-static PyObject *new_py_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *expolygons)
-{
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    py_wrapper *obj = (py_wrapper *) pyfuncs->PyObject_Malloc(sizeof(py_wrapper));
-    pyfuncs->PyObject_Init((PyObject *) obj, py_ctx->PS_ExPolygonsType);
-    obj->py_ctx = py_ctx;
-    obj->ptr = expolygons;
-    return (PyObject *) obj;
-}
-
-/*********************************************************************/
 static py_getset<Surface, 15> py_Surface_getset = {
     "Surface",
     py_get_field<Surface, int>        { "surface_type",     [](auto *self)          { return (int) self->surface_type; } },
-    py_get_field<Surface, PyObject *> { "expolygon",        [](auto *self, auto *c) { return new_py_ExPolygon(c, &self->expolygon); } },
+    py_get_field<Surface, PyObject *> { "expolygon",        [](auto *self, auto *c) { return expolygon_to_shapely(c, self->expolygon); } },
     py_get_field<Surface, double>     { "thickness",        [](auto *self)          { return self->thickness; } },
     py_get_field<Surface, int>        { "thickness_layers", [](auto *self)          { return (int) self->thickness_layers; } },
     py_get_field<Surface, double>     { "bridge_angle",     [](auto *self)          { return self->bridge_angle; } },
@@ -886,10 +657,6 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx)
     py_ctx->PS_PrintRegionConfigType = pyfuncs->PyType_FromSpec(&py_PrintRegionConfig_getset.m_spec);
     py_ctx->PS_PrintObjectConfigType = pyfuncs->PyType_FromSpec(&py_PrintObjectConfig_getset.m_spec);
     py_ctx->PS_PrintConfigType       = pyfuncs->PyType_FromSpec(&py_PrintConfig_getset.m_spec);
-    py_ctx->PS_PolygonType           = pyfuncs->PyType_FromSpec(&py_Polygon_spec);
-    py_ctx->PS_PolygonsType          = pyfuncs->PyType_FromSpec(&py_Polygons_spec);
-    py_ctx->PS_ExPolygonType         = pyfuncs->PyType_FromSpec(&py_ExPolygon_getset.m_spec);
-    py_ctx->PS_ExPolygonsType        = pyfuncs->PyType_FromSpec(&py_ExPolygons_spec);
     py_ctx->PS_SurfaceType           = pyfuncs->PyType_FromSpec(&py_Surface_getset.m_spec);
 }
 
@@ -924,11 +691,170 @@ FFPythonObject *ff_python_wrap_Surface(FFPythonContext *py_ctx, const Surface *s
 }
 
 /*********************************************************************/
+static size_t wkb_ring_size(const Polygon &ring)
+{
+    return 4 + (ring.points.size() + 1) * 16;
+}
+
+static uint8_t *wkb_write_ring(uint8_t *p, const Polygon &ring)
+{
+    uint32_t n = (uint32_t) ring.points.size() + 1;
+    memcpy(p, &n, 4);
+    p += 4;
+    for (const Point &pt : ring.points)
+    {
+        double x = pt.x() * 1e-6;
+        double y = pt.y() * 1e-6;
+        memcpy(p, &x, 8);
+        p += 8;
+        memcpy(p, &y, 8);
+        p += 8;
+    }
+    /* close ring: repeat first point */
+    double x = ring.points[0].x() * 1e-6;
+    double y = ring.points[0].y() * 1e-6;
+    memcpy(p, &x, 8);
+    p += 8;
+    memcpy(p, &y, 8);
+    p += 8;
+    return p;
+}
+
+static PyObject *py_ring_coords_list(FFPythonContext *py_ctx, const Polygon &ring)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    size_t n = ring.points.size();
+    PyObject *list = pyfuncs->PyList_New((Py_ssize_t)(n + 1));
+    for (size_t i = 0; i <= n; i++)
+    {
+        const Point &pt = ring.points[i % n];
+        PyObject *row = pyfuncs->PyList_New(2);
+        pyfuncs->PyList_SetItem(row, 0, pyfuncs->PyFloat_FromDouble(pt.x() * 1e-6));
+        pyfuncs->PyList_SetItem(row, 1, pyfuncs->PyFloat_FromDouble(pt.y() * 1e-6));
+        pyfuncs->PyList_SetItem(list, (Py_ssize_t) i, row);
+    }
+    return list;
+}
+
+static size_t wkb_expolygon_size(const ExPolygon &ep)
+{
+    size_t sz = 1 + 4 + 4;
+    sz += wkb_ring_size(ep.contour);
+    for (const Polygon &hole : ep.holes)
+        sz += wkb_ring_size(hole);
+    return sz;
+}
+
+static uint8_t *wkb_write_expolygon(uint8_t *p, const ExPolygon &ep)
+{
+    uint32_t u32;
+    *p++ = 1;
+    u32 = 3;
+    memcpy(p, &u32, 4);
+    p += 4;
+    u32 = (uint32_t)(1 + ep.holes.size());
+    memcpy(p, &u32, 4);
+    p += 4;
+    p = wkb_write_ring(p, ep.contour);
+    for (const Polygon &hole : ep.holes)
+        p = wkb_write_ring(p, hole);
+    return p;
+}
+
+static PyObject *numpy_expolygon_to_shapely_polygon(FFPythonContext *py_ctx, const ExPolygon &ep, PyObject *numpy_array_fn)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyObject *shell_list = py_ring_coords_list(py_ctx, ep.contour);
+    PyObject *shell_arr  = pyfuncs->PyObject_CallFunction(numpy_array_fn, "O", shell_list);
+    pyfuncs->Py_DecRef(shell_list);
+    PyObject *holes_list = pyfuncs->PyList_New((Py_ssize_t) ep.holes.size());
+    for (size_t k = 0; k < ep.holes.size(); k++)
+    {
+        PyObject *hole_list = py_ring_coords_list(py_ctx, ep.holes[k]);
+        PyObject *hole_arr  = pyfuncs->PyObject_CallFunction(numpy_array_fn, "O", hole_list);
+        pyfuncs->Py_DecRef(hole_list);
+        pyfuncs->PyList_SetItem(holes_list, (Py_ssize_t) k, hole_arr);
+    }
+    PyObject *poly = pyfuncs->PyObject_CallFunction(py_ctx->shapely_Polygon, "OO", shell_arr, holes_list);
+    pyfuncs->Py_DecRef(shell_arr);
+    pyfuncs->Py_DecRef(holes_list);
+    return poly;
+}
+
+/*********************************************************************/
+static PyObject *expolygon_to_shapely(FFPythonContext *py_ctx, const ExPolygon &ep)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+#if 1
+    size_t sz = wkb_expolygon_size(ep);
+    std::vector<uint8_t> buf(sz);
+    wkb_write_expolygon(buf.data(), ep);
+    PyObject *bytes_obj = pyfuncs->PyBytes_FromStringAndSize((const char *) buf.data(), (Py_ssize_t) sz);
+    PyObject *result = pyfuncs->PyObject_CallFunction(py_ctx->shapely_from_wkb, "O", bytes_obj);
+    pyfuncs->Py_DecRef(bytes_obj);
+    return result;
+#else
+    PyObject *numpy_array_fn = pyfuncs->PyObject_GetAttrString(py_ctx->numpy, "array");
+    PyObject *result = numpy_expolygon_to_shapely_polygon(py_ctx, ep, numpy_array_fn);
+    pyfuncs->Py_DecRef(numpy_array_fn);
+    return result;
+#endif
+}
+
+/*********************************************************************/
+FFPythonObject *ff_python_wrap_ExPolygon(FFPythonContext *py_ctx, const ExPolygon *expolygon)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+    PyObject *obj = expolygon_to_shapely(py_ctx, *expolygon);
+    pyfuncs->PyGILState_Release(gstate);
+    return (FFPythonObject *) obj;
+}
+
+/*********************************************************************/
 FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const ExPolygons *expolygons)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
     PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
-    PyObject *obj = expolygons == nullptr ? Py_None_New(py_ctx) : new_py_ExPolygons(py_ctx, expolygons);
+    PyObject *obj;
+    if (expolygons == nullptr)
+    {
+        obj = Py_None_New(py_ctx);
+    }
+    else
+    {
+#if 1
+        size_t sz = 1 + 4 + 4;
+        for (const ExPolygon &ep : *expolygons)
+            sz += wkb_expolygon_size(ep);
+        std::vector<uint8_t> buf(sz);
+        uint8_t *p = buf.data();
+        uint32_t u32;
+        *p++ = 1;
+        u32 = 6;
+        memcpy(p, &u32, 4);
+        p += 4;
+        u32 = (uint32_t) expolygons->size();
+        memcpy(p, &u32, 4);
+        p += 4;
+        for (const ExPolygon &ep : *expolygons)
+            p = wkb_write_expolygon(p, ep);
+        PyObject *bytes_obj = pyfuncs->PyBytes_FromStringAndSize((const char *) buf.data(), (Py_ssize_t) sz);
+        obj = pyfuncs->PyObject_CallFunction(py_ctx->shapely_from_wkb, "O", bytes_obj);
+        pyfuncs->Py_DecRef(bytes_obj);
+#else
+        PyObject *numpy_array_fn  = pyfuncs->PyObject_GetAttrString(py_ctx->numpy, "array");
+        PyObject *MultiPolygon_fn = pyfuncs->PyObject_GetAttrString(py_ctx->shapely_geometry, "MultiPolygon");
+        PyObject *poly_list = pyfuncs->PyList_New((Py_ssize_t) expolygons->size());
+        for (size_t i = 0; i < expolygons->size(); i++)
+            pyfuncs->PyList_SetItem(poly_list, (Py_ssize_t) i,
+                numpy_expolygon_to_shapely_polygon(py_ctx, (*expolygons)[i], numpy_array_fn));
+        obj = pyfuncs->PyObject_CallFunction(MultiPolygon_fn, "O", poly_list);
+        pyfuncs->Py_DecRef(poly_list);
+        pyfuncs->Py_DecRef(MultiPolygon_fn);
+        pyfuncs->Py_DecRef(numpy_array_fn);
+#endif
+    }
     pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) obj;
 }

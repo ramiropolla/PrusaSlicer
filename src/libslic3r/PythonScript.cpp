@@ -359,10 +359,6 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
     pyfuncs->PyEval_RestoreThread(py_ctx->main_thread_state);
 
     pyfuncs->Py_DecRef(py_ctx->PS_SurfaceType);
-    pyfuncs->Py_DecRef(py_ctx->PS_ExPolygonsType);
-    pyfuncs->Py_DecRef(py_ctx->PS_ExPolygonType);
-    pyfuncs->Py_DecRef(py_ctx->PS_PolygonsType);
-    pyfuncs->Py_DecRef(py_ctx->PS_PolygonType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintConfigType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintObjectConfigType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintRegionConfigType);

@@ -31,6 +31,7 @@ void ff_python_create_prusaslicer_types(FFPythonContext *py_ctx);
 FFPythonObject *ff_python_create_dict(FFPythonContext *py_ctx);
 FFPythonObject *ff_python_wrap_PerimeterGenerator_Parameters(FFPythonContext *py_ctx, const Slic3r::PerimeterGenerator::Parameters *params);
 FFPythonObject *ff_python_wrap_Surface(FFPythonContext *py_ctx, const Slic3r::Surface *surface);
+FFPythonObject *ff_python_wrap_ExPolygon(FFPythonContext *py_ctx, const Slic3r::ExPolygon *expolygon);
 FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const Slic3r::ExPolygons *expolygons);
 
 #endif
