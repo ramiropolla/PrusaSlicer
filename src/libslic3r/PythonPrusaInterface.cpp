@@ -24,6 +24,8 @@
 
 using namespace Slic3r;
 
+#define USE_WKB_FOR_SHAPELY
+
 /*********************************************************************/
 typedef struct {
     PyObject ob_base;
@@ -691,6 +693,7 @@ FFPythonObject *ff_python_wrap_Surface(FFPythonContext *py_ctx, const Surface *s
 }
 
 /*********************************************************************/
+#ifdef USE_WKB_FOR_SHAPELY
 static size_t wkb_ring_size(const Polygon &ring)
 {
     return 4 + (ring.points.size() + 1) * 16;
@@ -719,21 +722,6 @@ static uint8_t *wkb_write_ring(uint8_t *p, const Polygon &ring)
     return p;
 }
 
-static PyObject *py_ring_coords_list(FFPythonContext *py_ctx, const Polygon &ring)
-{
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    size_t n = ring.points.size();
-    PyObject *list = pyfuncs->PyList_New((Py_ssize_t)(n + 1));
-    for (size_t i = 0; i <= n; i++) {
-        const Point &pt = ring.points[i % n];
-        PyObject *row = pyfuncs->PyList_New(2);
-        pyfuncs->PyList_SetItem(row, 0, pyfuncs->PyFloat_FromDouble(pt.x() * 1e-6));
-        pyfuncs->PyList_SetItem(row, 1, pyfuncs->PyFloat_FromDouble(pt.y() * 1e-6));
-        pyfuncs->PyList_SetItem(list, (Py_ssize_t) i, row);
-    }
-    return list;
-}
-
 static size_t wkb_expolygon_size(const ExPolygon &ep)
 {
     size_t sz = 1 + 4 + 4;
@@ -759,6 +747,23 @@ static uint8_t *wkb_write_expolygon(uint8_t *p, const ExPolygon &ep)
     return p;
 }
 
+#else
+
+static PyObject *py_ring_coords_list(FFPythonContext *py_ctx, const Polygon &ring)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    size_t n = ring.points.size();
+    PyObject *list = pyfuncs->PyList_New((Py_ssize_t)(n + 1));
+    for (size_t i = 0; i <= n; i++) {
+        const Point &pt = ring.points[i % n];
+        PyObject *row = pyfuncs->PyList_New(2);
+        pyfuncs->PyList_SetItem(row, 0, pyfuncs->PyFloat_FromDouble(pt.x() * 1e-6));
+        pyfuncs->PyList_SetItem(row, 1, pyfuncs->PyFloat_FromDouble(pt.y() * 1e-6));
+        pyfuncs->PyList_SetItem(list, (Py_ssize_t) i, row);
+    }
+    return list;
+}
+
 static PyObject *numpy_expolygon_to_shapely_polygon(FFPythonContext *py_ctx, const ExPolygon &ep, PyObject *numpy_array_fn)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
@@ -777,25 +782,25 @@ static PyObject *numpy_expolygon_to_shapely_polygon(FFPythonContext *py_ctx, con
     pyfuncs->Py_DecRef(holes_list);
     return poly;
 }
+#endif
 
 /*********************************************************************/
 static PyObject *expolygon_to_shapely(FFPythonContext *py_ctx, const ExPolygon &ep)
 {
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-#if 1
+#ifdef USE_WKB_FOR_SHAPELY
     size_t sz = wkb_expolygon_size(ep);
     std::vector<uint8_t> buf(sz);
     wkb_write_expolygon(buf.data(), ep);
     PyObject *bytes_obj = pyfuncs->PyBytes_FromStringAndSize((const char *) buf.data(), (Py_ssize_t) sz);
     PyObject *result = pyfuncs->PyObject_CallFunction(py_ctx->shapely_from_wkb, "O", bytes_obj);
     pyfuncs->Py_DecRef(bytes_obj);
-    return result;
 #else
     PyObject *numpy_array_fn = pyfuncs->PyObject_GetAttrString(py_ctx->numpy, "array");
     PyObject *result = numpy_expolygon_to_shapely_polygon(py_ctx, ep, numpy_array_fn);
     pyfuncs->Py_DecRef(numpy_array_fn);
-    return result;
 #endif
+    return result;
 }
 
 /*********************************************************************/
@@ -817,7 +822,7 @@ FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const ExPolyg
     if (expolygons == nullptr) {
         obj = Py_None_New(py_ctx);
     } else {
-#if 1
+#ifdef USE_WKB_FOR_SHAPELY
         size_t sz = 1 + 4 + 4;
         for (const ExPolygon &ep: *expolygons)
             sz += wkb_expolygon_size(ep);
