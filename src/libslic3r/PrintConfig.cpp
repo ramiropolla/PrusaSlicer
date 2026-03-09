@@ -3153,6 +3153,24 @@ void PrintConfigDef::init_fff_params()
     def->mode = comExpert;
     def->set_default_value(new ConfigOptionString(""));
 
+    def = this->add("cff_python_script", coString);
+    def->label = L("CFF slicer Python script file path");
+    def->category = L("CFF");
+    def->tooltip = L("File path for CFF Python script.");
+    def->full_width = true;
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionString(""));
+
+    def = this->add("cff_python_venv", coString);
+    def->label = L("CFF slicer Python script virtualenv path");
+    def->category = L("CFF");
+    def->tooltip = L("Directory path for CFF Python virtualenv (up to site-packages). For example:\n"
+                     " /home/user/PrusaSlicer/.venv/lib/python3.13/site-packages\n"
+                     "Leave empty for if not using virtualenv\n");
+    def->full_width = true;
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionString(""));
+
     def = this->add("cff_perimeters", coInt);
     def->label = L("CFF perimeters");
     def->category = L("CFF");

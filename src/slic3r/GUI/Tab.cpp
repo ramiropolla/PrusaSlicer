@@ -1509,6 +1509,8 @@ void TabPrint::build()
         optgroup->append_single_option_line("cff_disable_retraction");
         optgroup->append_single_option_line("cff_sol_gcode");
         optgroup->append_single_option_line("cff_eol_gcode");
+        optgroup->append_single_option_line("cff_python_script");
+        optgroup->append_single_option_line("cff_python_venv");
 
         optgroup = page->new_optgroup(L("Perimeters"));
         optgroup->append_single_option_line("cff_perimeters");

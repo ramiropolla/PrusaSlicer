@@ -1037,6 +1037,8 @@ PRINT_CONFIG_CLASS_DERIVED_DEFINE(
     ((ConfigOptionFloat,              cff_infill_acceleration))
     ((ConfigOptionString,             cff_sol_gcode))
     ((ConfigOptionString,             cff_eol_gcode))
+    ((ConfigOptionString,             cff_python_script))
+    ((ConfigOptionString,             cff_python_venv))
 )
 
 PRINT_CONFIG_CLASS_DERIVED_DEFINE0(
