@@ -18,6 +18,8 @@
 
 #include <string>
 
+#include <boost/log/trivial.hpp>
+
 #include "PerimeterGenerator.hpp"
 #include "PythonPrusaInterface.hpp"
 #include "PythonScript.hpp"
@@ -194,8 +196,7 @@ struct py_getset {
     void parse(size_t i)
     {
         if (i != N) {
-            // TODO print the correct size somewhere in the error
-            fprintf(stderr, "Number of fields in %s should be %zu and not %zu.\n", m_spec.name, i, N);
+            BOOST_LOG_TRIVIAL(error) << "PythonPrusaInterface: Number of fields in " << m_spec.name << " should be " << i << " and not " << N << ".\n";
             exit(-1);
         }
     }
