@@ -909,12 +909,12 @@ void Print::process()
     struct PyGuard {
         FFPythonContext *&ctx;
         FFPythonObject  *&func;
-        PyGuard(FFPythonContext *&ctx, FFPythonObject *&func, const char *script_fname)
+        PyGuard(FFPythonContext *&ctx, FFPythonObject *&func, const char *script_fname, const char *venv_path)
             : ctx(ctx), func(func)
         {
             if (script_fname == nullptr || script_fname[0] == '\0')
                 return;
-            ctx = ff_python_init(script_fname);
+            ctx = ff_python_init(script_fname, venv_path);
             if (ctx == nullptr)
                 BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_init failed).";
             else
@@ -927,7 +927,9 @@ void Print::process()
             if (ctx != nullptr)
                 ff_python_uninit(&ctx);
         }
-    } py_guard{m_py_ctx, m_py_func_dummy, "/tmp/hello_world.py"};
+    } py_guard{m_py_ctx, m_py_func_dummy,
+               config().cff_python_script.value.c_str(),
+               config().cff_python_venv.value.c_str()};
 
     tbb::parallel_for(tbb::blocked_range<size_t>(0, m_objects.size(), 1), [this](const tbb::blocked_range<size_t> &range) {
         for (size_t idx = range.begin(); idx < range.end(); ++idx) {

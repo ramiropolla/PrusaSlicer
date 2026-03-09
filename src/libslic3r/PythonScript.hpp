@@ -104,6 +104,7 @@ typedef struct PythonFunctions {
     PyObject         *(*PyImport_ImportModule)(const char *name);
     int               (*PyList_Append)(PyObject *list, PyObject *item);
     PyObject         *(*PyList_GetItem)(PyObject *list, Py_ssize_t index);
+    int               (*PyList_Insert)(PyObject *list, Py_ssize_t index, PyObject *item);
     PyObject         *(*PyList_New)(Py_ssize_t len);
     int               (*PyList_SetItem)(PyObject *list, Py_ssize_t index, PyObject *item);
     size_t            (*PyList_Size)(PyObject *list);
@@ -179,7 +180,7 @@ typedef struct FFPythonContext {
 typedef PyObject FFPythonObject;
 
 /*********************************************************************/
-FFPythonContext *ff_python_init(const char *script_fname);
+FFPythonContext *ff_python_init(const char *script_fname, const char *venv_path);
 void ff_python_uninit(FFPythonContext **ppy_ctx);
 
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required);
