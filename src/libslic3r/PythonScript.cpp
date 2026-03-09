@@ -274,46 +274,50 @@ FFPythonContext *ff_python_init(const char *script_fname, const char *venv_path)
 
     if ( venv_path != nullptr && venv_path[0] != '\0' ) {
         std::filesystem::path lib = std::filesystem::path(venv_path) / "lib";
-        bool found = false;
+        bool found_dir = false;
         if ( !std::filesystem::is_directory(lib) ) {
             BOOST_LOG_TRIVIAL(warning) << "Could not find lib directory under venv " << venv_path;
         } else {
-            for ( const auto &entry : std::filesystem::directory_iterator(lib) ) {
+            for ( const auto &entry: std::filesystem::directory_iterator(lib) ) {
                 if ( entry.path().filename().string().find("python") != 0 )
                     continue;
                 std::filesystem::path sp = entry.path() / "site-packages";
                 if ( !std::filesystem::is_directory(sp) )
                     continue;
+                found_dir = true;
                 BOOST_LOG_TRIVIAL(info) << "Adding venv site-packages to sys.path: " << sp.string();
-                PyObject *sys_mod  = pyfuncs->PyImport_ImportModule("sys");
+                bool found = false;
+                PyObject *sys_mod = nullptr;
+                PyObject *sys_path = nullptr;
+                PyObject *path_str = nullptr;
+                sys_mod  = pyfuncs->PyImport_ImportModule("sys");
                 if ( sys_mod == nullptr ) {
                     BOOST_LOG_TRIVIAL(error) << "Could not import sys";
-                    pyfuncs->PyErr_Print();
-                    goto end;
+                    goto venv_end;
                 }
-                PyObject *sys_path = pyfuncs->PyObject_GetAttrString(sys_mod, "path");
+                sys_path = pyfuncs->PyObject_GetAttrString(sys_mod, "path");
                 if ( sys_path == nullptr ) {
                     BOOST_LOG_TRIVIAL(error) << "Could not get sys.path";
-                    pyfuncs->PyErr_Print();
-                    pyfuncs->Py_DecRef(sys_mod);
-                    goto end;
+                    goto venv_end;
                 }
-                PyObject *path_str = pyfuncs->PyUnicode_FromString(sp.string().c_str());
+                path_str = pyfuncs->PyUnicode_FromString(sp.string().c_str());
                 if ( pyfuncs->PyList_Insert(sys_path, 0, path_str) < 0 ) {
                     BOOST_LOG_TRIVIAL(error) << "Could not insert into sys.path";
-                    pyfuncs->PyErr_Print();
-                    pyfuncs->Py_DecRef(path_str);
-                    pyfuncs->Py_DecRef(sys_path);
-                    pyfuncs->Py_DecRef(sys_mod);
-                    goto end;
+                    goto venv_end;
                 }
-                pyfuncs->Py_DecRef(path_str);
-                pyfuncs->Py_DecRef(sys_path);
-                pyfuncs->Py_DecRef(sys_mod);
                 found = true;
+venv_end:
+                if ( !found )
+                    pyfuncs->PyErr_Print();
+                if ( path_str != nullptr )
+                    pyfuncs->Py_DecRef(path_str);
+                if ( sys_path != nullptr )
+                    pyfuncs->Py_DecRef(sys_path);
+                if ( sys_mod != nullptr )
+                    pyfuncs->Py_DecRef(sys_mod);
                 break;
             }
-            if ( !found )
+            if ( !found_dir )
                 BOOST_LOG_TRIVIAL(warning) << "Could not find python* directory under " << lib.string();
         }
     }
