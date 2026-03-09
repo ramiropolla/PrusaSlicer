@@ -405,8 +405,10 @@ FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_nam
 /*********************************************************************/
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj)
 {
-    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
-    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
-    pyfuncs->Py_DecRef((PyObject *) py_obj);
-    pyfuncs->PyGILState_Release(gstate);
+    if ( py_obj != nullptr ) {
+        PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+        PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+        pyfuncs->Py_DecRef((PyObject *) py_obj);
+        pyfuncs->PyGILState_Release(gstate);
+    }
 }
