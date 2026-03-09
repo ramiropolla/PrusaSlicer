@@ -412,7 +412,7 @@ static PyObject *new_py_PrintObjectConfig(FFPythonContext *py_ctx, const PrintOb
 // Skipped: ConfigOptionPoints, ConfigOptionEnums (array), ConfigOptionPercents,
 //          ConfigOptionFloatsOrPercents, ConfigOptionIntsNullable.
 // Order: GCodeConfig fields first, then PrintConfig's own fields (declaration order).
-static py_getset<PrintConfig, 184> py_PrintConfig_getset = {
+static py_getset<PrintConfig, 186> py_PrintConfig_getset = {
     "PrintConfig",
     // GCodeConfig
     py_get_field<PrintConfig, int>                               { "arc_fitting",                                  [](auto *self) { return (int) self->arc_fitting.value; } },
@@ -600,6 +600,8 @@ static py_getset<PrintConfig, 184> py_PrintConfig_getset = {
     py_get_field<PrintConfig, double>                            { "cff_infill_acceleration",                      [](auto *self) { return self->cff_infill_acceleration.value; } },
     py_get_field<PrintConfig, const char*>                       { "cff_sol_gcode",                                [](auto *self) { return self->cff_sol_gcode.value.c_str(); } },
     py_get_field<PrintConfig, const char*>                       { "cff_eol_gcode",                                [](auto *self) { return self->cff_eol_gcode.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>                       { "cff_python_script",                            [](auto *self) { return self->cff_python_script.value.c_str(); } },
+    py_get_field<PrintConfig, const char*>                       { "cff_python_venv",                              [](auto *self) { return self->cff_python_venv.value.c_str(); } },
 };
 
 static PyObject *new_py_PrintConfig(FFPythonContext *py_ctx, const PrintConfig *obj)
