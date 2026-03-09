@@ -372,6 +372,22 @@ venv_end:
     }
     pyfuncs->Py_DecRef(pysrc);
 
+    {
+        PyObject *cls = pyfuncs->PyObject_GetAttrString(py_ctx->_module, "CFFSlicer");
+        if ( cls == nullptr ) {
+            BOOST_LOG_TRIVIAL(error) << "Could not find class CFFSlicer in " << script_fname;
+            pyfuncs->PyErr_Print();
+            goto end;
+        }
+        py_ctx->cff_slicer = pyfuncs->PyObject_CallFunction(cls, nullptr);
+        pyfuncs->Py_DecRef(cls);
+        if ( py_ctx->cff_slicer == nullptr ) {
+            BOOST_LOG_TRIVIAL(error) << "Could not instantiate CFFSlicer";
+            pyfuncs->PyErr_Print();
+            goto end;
+        }
+    }
+
     builtins = pyfuncs->PyEval_GetBuiltins();
     py_ctx->PyBool_Type      = pyfuncs->PyDict_GetItemString(builtins, "bool");
     py_ctx->PyDict_Type      = pyfuncs->PyDict_GetItemString(builtins, "dict");
@@ -409,6 +425,7 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
 
     pyfuncs->PyEval_RestoreThread(py_ctx->main_thread_state);
 
+    pyfuncs->Py_DecRef(py_ctx->cff_slicer);
     pyfuncs->Py_DecRef(py_ctx->PS_SurfaceType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintConfigType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintObjectConfigType);
@@ -451,6 +468,29 @@ FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_nam
     }
     pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) py_func;
+}
+
+/*********************************************************************/
+FFPythonObject *ff_python_get_method(FFPythonContext *py_ctx, FFPythonObject *obj, const char *method_name, int required)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+    PyObject *py_method = pyfuncs->PyObject_GetAttrString((PyObject *) obj, method_name);
+    if ( py_method == nullptr
+      || !pyfuncs->PyCallable_Check(py_method) )
+    {
+        if ( required ) {
+            BOOST_LOG_TRIVIAL(error) << "Could not find method " << method_name << "() in CFFSlicer";
+            pyfuncs->PyErr_Print();
+        } else {
+            pyfuncs->PyErr_Clear();
+        }
+        if ( py_method != nullptr )
+            pyfuncs->Py_DecRef(py_method);
+        py_method = nullptr;
+    }
+    pyfuncs->PyGILState_Release(gstate);
+    return (FFPythonObject *) py_method;
 }
 
 /*********************************************************************/

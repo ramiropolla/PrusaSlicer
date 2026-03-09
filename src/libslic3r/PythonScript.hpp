@@ -165,6 +165,9 @@ typedef struct FFPythonContext {
     PyObject *shapely_from_wkb;
     PyObject *shapely_Polygon;
 
+    /* CFF slicer instance */
+    PyObject *cff_slicer;
+
     /* PrusaSlicer types */
     PyObject *PS_FlowType;
     PyObject *PS_ParametersType;
@@ -184,6 +187,7 @@ FFPythonContext *ff_python_init(const char *script_fname, const char *venv_path)
 void ff_python_uninit(FFPythonContext **ppy_ctx);
 
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required);
+FFPythonObject *ff_python_get_method(FFPythonContext *py_ctx, FFPythonObject *obj, const char *method_name, int required);
 int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl);
 
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj);

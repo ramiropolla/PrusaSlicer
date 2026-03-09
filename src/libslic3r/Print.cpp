@@ -918,7 +918,7 @@ void Print::process()
             if (ctx == nullptr)
                 BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_init failed).";
             else
-                func = ff_python_get_func(ctx, "dummy", 1);
+                func = ff_python_get_method(ctx, (FFPythonObject *) ctx->cff_slicer, "generate_perimeter", 1);
         }
         ~PyGuard() {
             if (func != nullptr)
