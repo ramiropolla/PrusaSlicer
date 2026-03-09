@@ -935,7 +935,7 @@ void Print::process()
                 ff_python_uninit(&ctx);
             }
         }
-    } py_guard{m_py_ctx, m_py_func_dummy,
+    } py_guard{m_py_ctx, m_py_cff_perimeter_generator,
                config().cff_python_script.value.c_str(),
                config().cff_python_venv.value.c_str()};
 

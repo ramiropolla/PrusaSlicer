@@ -682,8 +682,8 @@ public:
     PrintStatistics&            print_statistics() { return m_print_statistics; }
 
     // Python scripting context, valid only during process().
-    FFPythonContext    *py_ctx()        const { return m_py_ctx; }
-    FFPythonObject     *py_func_dummy() const { return m_py_func_dummy; }
+    FFPythonContext    *py_ctx()                     const { return m_py_ctx; }
+    FFPythonObject     *py_cff_perimeter_generator() const { return m_py_cff_perimeter_generator; }
 
     // Wipe tower support.
     bool                        has_wipe_tower() const;
@@ -759,8 +759,8 @@ private:
     ConflictResultOpt m_conflict_result;
     std::optional<std::pair<std::string, std::string>> m_sequential_collision_detected; // names of objects (hit first when printing second)
 
-    FFPythonContext *m_py_ctx        = nullptr;
-    FFPythonObject  *m_py_func_dummy = nullptr;
+    FFPythonContext *m_py_ctx                     = nullptr;
+    FFPythonObject  *m_py_cff_perimeter_generator = nullptr;
 };
 
 } /* slic3r_Print_hpp_ */
