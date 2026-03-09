@@ -372,22 +372,6 @@ venv_end:
     }
     pyfuncs->Py_DecRef(pysrc);
 
-    {
-        PyObject *cls = pyfuncs->PyObject_GetAttrString(py_ctx->_module, "CFFSlicer");
-        if ( cls == nullptr ) {
-            BOOST_LOG_TRIVIAL(error) << "Could not find class CFFSlicer in " << script_fname;
-            pyfuncs->PyErr_Print();
-            goto end;
-        }
-        py_ctx->cff_slicer = pyfuncs->PyObject_CallFunction(cls, nullptr);
-        pyfuncs->Py_DecRef(cls);
-        if ( py_ctx->cff_slicer == nullptr ) {
-            BOOST_LOG_TRIVIAL(error) << "Could not instantiate CFFSlicer";
-            pyfuncs->PyErr_Print();
-            goto end;
-        }
-    }
-
     builtins = pyfuncs->PyEval_GetBuiltins();
     py_ctx->PyBool_Type      = pyfuncs->PyDict_GetItemString(builtins, "bool");
     py_ctx->PyDict_Type      = pyfuncs->PyDict_GetItemString(builtins, "dict");
@@ -425,7 +409,6 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
 
     pyfuncs->PyEval_RestoreThread(py_ctx->main_thread_state);
 
-    pyfuncs->Py_DecRef(py_ctx->cff_slicer);
     pyfuncs->Py_DecRef(py_ctx->PS_SurfaceType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintConfigType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintObjectConfigType);
@@ -491,6 +474,41 @@ FFPythonObject *ff_python_get_method(FFPythonContext *py_ctx, FFPythonObject *ob
     }
     pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) py_method;
+}
+
+/*********************************************************************/
+int ff_python_create_cff_slicer(FFPythonContext *py_ctx)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+    int ret = 0;
+    PyObject *cls = pyfuncs->PyObject_GetAttrString(py_ctx->_module, "CFFSlicer");
+    if ( cls == nullptr ) {
+        BOOST_LOG_TRIVIAL(error) << "Could not find class CFFSlicer in " << py_ctx->script_fname;
+        pyfuncs->PyErr_Print();
+        ret = -1;
+        goto end;
+    }
+    py_ctx->cff_slicer = pyfuncs->PyObject_CallFunction(cls, nullptr);
+    pyfuncs->Py_DecRef(cls);
+    if ( py_ctx->cff_slicer == nullptr ) {
+        BOOST_LOG_TRIVIAL(error) << "Could not instantiate CFFSlicer";
+        pyfuncs->PyErr_Print();
+        ret = -1;
+    }
+end:
+    pyfuncs->PyGILState_Release(gstate);
+    return ret;
+}
+
+/*********************************************************************/
+void ff_python_destroy_cff_slicer(FFPythonContext *py_ctx)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
+    pyfuncs->Py_DecRef(py_ctx->cff_slicer);
+    py_ctx->cff_slicer = nullptr;
+    pyfuncs->PyGILState_Release(gstate);
 }
 
 /*********************************************************************/

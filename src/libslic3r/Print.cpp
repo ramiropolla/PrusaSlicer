@@ -915,17 +915,25 @@ void Print::process()
             if (script_fname == nullptr || script_fname[0] == '\0')
                 return;
             ctx = ff_python_init(script_fname, venv_path);
-            if (ctx == nullptr)
+            if (ctx == nullptr) {
                 BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_init failed).";
-            else
-                func = ff_python_get_method(ctx, (FFPythonObject *) ctx->cff_slicer, "generate_perimeter", 1);
+                return;
+            }
+            if (ff_python_create_cff_slicer(ctx) < 0) {
+                BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_create_cff_slicer failed).";
+                ff_python_uninit(&ctx);
+                return;
+            }
+            func = ff_python_get_method(ctx, (FFPythonObject *) ctx->cff_slicer, "generate_perimeter", 1);
         }
         ~PyGuard() {
             if (func != nullptr)
                 ff_python_free_obj(ctx, func);
             func = nullptr;
-            if (ctx != nullptr)
+            if (ctx != nullptr) {
+                ff_python_destroy_cff_slicer(ctx);
                 ff_python_uninit(&ctx);
+            }
         }
     } py_guard{m_py_ctx, m_py_func_dummy,
                config().cff_python_script.value.c_str(),

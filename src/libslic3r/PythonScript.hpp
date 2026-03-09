@@ -188,6 +188,8 @@ void ff_python_uninit(FFPythonContext **ppy_ctx);
 
 FFPythonObject *ff_python_get_func(FFPythonContext *py_ctx, const char *func_name, int required);
 FFPythonObject *ff_python_get_method(FFPythonContext *py_ctx, FFPythonObject *obj, const char *method_name, int required);
+int  ff_python_create_cff_slicer(FFPythonContext *py_ctx);
+void ff_python_destroy_cff_slicer(FFPythonContext *py_ctx);
 int ff_python_call_func_va(FFPythonContext *py_ctx, FFPythonObject **ppy_ret, FFPythonObject *py_func, va_list vl);
 
 void ff_python_free_obj(FFPythonContext *py_ctx, FFPythonObject *py_obj);
