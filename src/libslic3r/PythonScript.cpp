@@ -430,11 +430,22 @@ end:
 /*********************************************************************/
 void ff_python_uninit(FFPythonContext **ppy_ctx)
 {
+    if (*ppy_ctx == nullptr)
+        return;
     FFPythonContext *py_ctx = *ppy_ctx;
     PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
 
-    pyfuncs->PyEval_RestoreThread(py_ctx->main_thread_state);
-
+    // Use PyGILState_Ensure rather than PyEval_RestoreThread(main_thread_state):
+    // Print::~Print() may run on the GUI thread while Py_Initialize() and
+    // PyEval_SaveThread() ran on the background slicing thread. Restoring a
+    // thread state onto the wrong OS thread triggers "_PyThreadState_Attach:
+    // non-NULL old thread state". PyGILState_Ensure is safe from any thread.
+    //
+    // We also skip Py_Finalize() and dlclose() for the same reason: both must
+    // be called from the thread that called Py_Initialize(). C extension modules
+    // (e.g. numpy) are not unloaded by Py_Finalize() anyway, and calling it
+    // more than once per process breaks them. The OS cleans up on process exit.
+    PyGILState_STATE gstate = pyfuncs->PyGILState_Ensure();
     pyfuncs->Py_DecRef(py_ctx->PS_SurfaceType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintConfigType);
     pyfuncs->Py_DecRef(py_ctx->PS_PrintObjectConfigType);
@@ -444,13 +455,13 @@ void ff_python_uninit(FFPythonContext **ppy_ctx)
     pyfuncs->Py_DecRef(py_ctx->PyNone_Type);
     pyfuncs->Py_DecRef(py_ctx->shapely_Polygon);
     pyfuncs->Py_DecRef(py_ctx->shapely_geometry);
+    pyfuncs->Py_DecRef(py_ctx->shapely_to_wkb);
     pyfuncs->Py_DecRef(py_ctx->shapely_from_wkb);
     pyfuncs->Py_DecRef(py_ctx->shapely);
     pyfuncs->Py_DecRef(py_ctx->_module);
     pyfuncs->Py_DecRef(py_ctx->numpy);
+    pyfuncs->PyGILState_Release(gstate);
 
-    pyfuncs->Py_Finalize();
-    dlclose(py_ctx->libpython_so);
     delete py_ctx;
     *ppy_ctx = nullptr;
 }
