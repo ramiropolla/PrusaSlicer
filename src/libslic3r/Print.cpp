@@ -899,6 +899,16 @@ void Print::auto_assign_extruders(ModelObject* model_object) const
     }
 }
 
+Print::~Print()
+{
+    this->clear();
+    if (m_py_cff_perimeter_generator != nullptr) {
+        ff_python_free_obj(m_py_ctx, m_py_cff_perimeter_generator);
+        m_py_cff_perimeter_generator = nullptr;
+    }
+    ff_python_uninit(&m_py_ctx);
+}
+
 // Slicing process, running at a background thread.
 void Print::process()
 {
@@ -914,14 +924,15 @@ void Print::process()
         {
             if (script_fname == nullptr || script_fname[0] == '\0')
                 return;
-            ctx = ff_python_init(script_fname, venv_path);
             if (ctx == nullptr) {
-                BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_init failed).";
-                return;
+                ctx = ff_python_init(script_fname, venv_path);
+                if (ctx == nullptr) {
+                    BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_init failed).";
+                    return;
+                }
             }
             if (ff_python_create_cff_slicer(ctx) < 0) {
                 BOOST_LOG_TRIVIAL(warning) << "Python scripting unavailable (ff_python_create_cff_slicer failed).";
-                ff_python_uninit(&ctx);
                 return;
             }
             func = ff_python_get_method(ctx, (FFPythonObject *) ctx->cff_slicer, "generate_perimeter", 1);
@@ -930,10 +941,8 @@ void Print::process()
             if (func != nullptr)
                 ff_python_free_obj(ctx, func);
             func = nullptr;
-            if (ctx != nullptr) {
+            if (ctx != nullptr)
                 ff_python_destroy_cff_slicer(ctx);
-                ff_python_uninit(&ctx);
-            }
         }
     } py_guard{m_py_ctx, m_py_cff_perimeter_generator,
                config().cff_python_script.value.c_str(),

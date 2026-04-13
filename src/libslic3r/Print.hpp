@@ -598,7 +598,7 @@ private: // Prevents erroneous use by other classes.
 
 public:
     Print() = default;
-	virtual ~Print() { this->clear(); }
+	virtual ~Print();
 
 	PrinterTechnology	technology() const noexcept override { return ptFFF; }
 
