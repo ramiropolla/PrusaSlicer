@@ -83,6 +83,7 @@ typedef struct {
 
 typedef struct PythonFunctions {
     PyObject         *(*PyBool_FromLong)(long v);
+    int               (*PyBytes_AsStringAndSize)(PyObject *o, char **buffer, Py_ssize_t *length);
     PyObject         *(*PyBytes_FromStringAndSize)(const char *v, Py_ssize_t len);
     PyObject         *(*PyCFunction_NewEx)(PyMethodDef *ml, PyObject *self, PyObject *_module);
     int               (*PyCallable_Check)(PyObject *o);
@@ -163,6 +164,7 @@ typedef struct FFPythonContext {
 
     /* shapely functions */
     PyObject *shapely_from_wkb;
+    PyObject *shapely_to_wkb;
     PyObject *shapely_Polygon;
 
     /* CFF slicer instance */

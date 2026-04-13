@@ -139,6 +139,7 @@ static void *dlopen_python(void)
 static int dlsyms_python(PythonFunctions *pyfuncs, void *libpython_so)
 {
     *(void **) &pyfuncs->PyBool_FromLong           = dlsym(libpython_so, "PyBool_FromLong");
+    *(void **) &pyfuncs->PyBytes_AsStringAndSize   = dlsym(libpython_so, "PyBytes_AsStringAndSize");
     *(void **) &pyfuncs->PyBytes_FromStringAndSize = dlsym(libpython_so, "PyBytes_FromStringAndSize");
     *(void **) &pyfuncs->PyCFunction_NewEx         = dlsym(libpython_so, "PyCFunction_NewEx");
     *(void **) &pyfuncs->PyCallable_Check          = dlsym(libpython_so, "PyCallable_Check");
@@ -322,6 +323,24 @@ venv_end:
         }
     }
 
+    {
+        std::string script_dir = std::filesystem::path(script_fname).parent_path().string();
+        BOOST_LOG_TRIVIAL(info) << "Adding script directory to sys.path: " << script_dir;
+        PyObject *sys_mod  = pyfuncs->PyImport_ImportModule("sys");
+        PyObject *sys_path = sys_mod  ? pyfuncs->PyObject_GetAttrString(sys_mod, "path") : nullptr;
+        PyObject *path_str = sys_path ? pyfuncs->PyUnicode_FromString(script_dir.c_str())  : nullptr;
+        if ( path_str == nullptr || pyfuncs->PyList_Insert(sys_path, 0, path_str) < 0 ) {
+            BOOST_LOG_TRIVIAL(error) << "Could not add script directory to sys.path";
+            pyfuncs->PyErr_Print();
+        }
+        if ( path_str != nullptr )
+            pyfuncs->Py_DecRef(path_str);
+        if ( sys_path != nullptr )
+            pyfuncs->Py_DecRef(sys_path);
+        if ( sys_mod != nullptr )
+            pyfuncs->Py_DecRef(sys_mod);
+    }
+
     pysrc = pyfuncs->Py_CompileString(buf->c_str(), script_fname, Py_file_input);
     if ( pysrc == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not compile script file " << script_fname;
@@ -346,6 +365,13 @@ venv_end:
     py_ctx->shapely_from_wkb = pyfuncs->PyObject_GetAttrString(py_ctx->shapely, "from_wkb");
     if ( py_ctx->shapely_from_wkb == nullptr ) {
         BOOST_LOG_TRIVIAL(error) << "Could not get shapely.from_wkb";
+        pyfuncs->PyErr_Print();
+        goto end;
+    }
+
+    py_ctx->shapely_to_wkb = pyfuncs->PyObject_GetAttrString(py_ctx->shapely, "to_wkb");
+    if ( py_ctx->shapely_to_wkb == nullptr ) {
+        BOOST_LOG_TRIVIAL(error) << "Could not get shapely.to_wkb";
         pyfuncs->PyErr_Print();
         goto end;
     }
