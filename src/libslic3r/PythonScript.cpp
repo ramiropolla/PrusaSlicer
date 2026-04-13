@@ -310,12 +310,9 @@ FFPythonContext *ff_python_init(const char *script_fname, const char *venv_path)
 venv_end:
                 if ( !found )
                     pyfuncs->PyErr_Print();
-                if ( path_str != nullptr )
-                    pyfuncs->Py_DecRef(path_str);
-                if ( sys_path != nullptr )
-                    pyfuncs->Py_DecRef(sys_path);
-                if ( sys_mod != nullptr )
-                    pyfuncs->Py_DecRef(sys_mod);
+                pyfuncs->Py_DecRef(path_str);
+                pyfuncs->Py_DecRef(sys_path);
+                pyfuncs->Py_DecRef(sys_mod);
                 break;
             }
             if ( !found_dir )
@@ -333,12 +330,9 @@ venv_end:
             BOOST_LOG_TRIVIAL(error) << "Could not add script directory to sys.path";
             pyfuncs->PyErr_Print();
         }
-        if ( path_str != nullptr )
-            pyfuncs->Py_DecRef(path_str);
-        if ( sys_path != nullptr )
-            pyfuncs->Py_DecRef(sys_path);
-        if ( sys_mod != nullptr )
-            pyfuncs->Py_DecRef(sys_mod);
+        pyfuncs->Py_DecRef(path_str);
+        pyfuncs->Py_DecRef(sys_path);
+        pyfuncs->Py_DecRef(sys_mod);
     }
 
     pysrc = pyfuncs->Py_CompileString(buf->c_str(), script_fname, Py_file_input);
