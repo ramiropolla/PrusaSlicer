@@ -87,6 +87,43 @@ void LayerRegion::slices_to_fill_surfaces_clipped()
     }
 }
 
+static void debug_ExtrusionEntityCollection(const char *file, int line, const char *func, int level, const ExtrusionEntityCollection *eec)
+{
+    size_t size                        = eec->size();
+    const ExtrusionRole      role      = eec->role();
+    const GCodeExtrusionRole grole     = extrusion_role_to_gcode_extrusion_role(role);
+    const std::string        grole_str = gcode_extrusion_role_to_string(grole);
+    printf("[%s][%d] %s() %*scollection size [%zu] role [%s]\n", file, line, func, level * 2, "", size, grole_str.c_str());
+}
+
+static void debug_ExtrusionEntity(const char *file, int line, const char *func, int level, size_t i, const ExtrusionEntity *ee)
+{
+    const ExtrusionRole      role      = ee->role();
+    const GCodeExtrusionRole grole     = extrusion_role_to_gcode_extrusion_role(role);
+    const std::string        grole_str = gcode_extrusion_role_to_string(grole);
+    printf("[%s][%d] %s() %*sentity [%zu] role [%s]\n", file, line, func, level * 2, "", i, grole_str.c_str());
+}
+
+static void debug_ExtrusionLoop(const char *file, int line, const char *func, int level, const ExtrusionLoop *el)
+{
+    size_t size                        = el->paths.size();
+    const ExtrusionRole      role      = el->role();
+    const GCodeExtrusionRole grole     = extrusion_role_to_gcode_extrusion_role(role);
+    const std::string        grole_str = gcode_extrusion_role_to_string(grole);
+    printf("[%s][%d] %s() %*sloop paths.size [%zu] role [%s]\n", file, line, func, level * 2, "", size, grole_str.c_str());
+}
+
+static void debug_ExtrusionPath(const char *file, int line, const char *func, int level, size_t i, const ExtrusionPath *ep)
+{
+    float width = ep->width();
+    float height = ep->height();
+    size_t size                        = ep->polyline.size();
+    const ExtrusionRole      role      = ep->role();
+    const GCodeExtrusionRole grole     = extrusion_role_to_gcode_extrusion_role(role);
+    const std::string        grole_str = gcode_extrusion_role_to_string(grole);
+    printf("[%s][%d] %s() %*spath [%zu] polyline.size [%zu] role [%s] width %g height %g\n", file, line, func, level * 2, "", i, size, grole_str.c_str(), width, height);
+}
+
 // Produce perimeter extrusions, gap fill extrusions and fill polygons for input slices.
 void LayerRegion::make_perimeters(
     // Input slices for which the perimeters, gap fills and fill expolygons are to be generated.
@@ -151,35 +188,84 @@ void LayerRegion::make_perimeters(
         auto perimeters_begin      = uint32_t(m_perimeters.size());
         auto gap_fills_begin       = uint32_t(m_thin_fills.size());
         auto fill_expolygons_begin = uint32_t(fill_expolygons.size());
+        bool py_handled = false;
         if (py_active) {
             FFPythonObject *py_surface = ff_python_wrap_Surface(py_ctx, &surface);
-            ff_python_call_func(py_ctx, nullptr, py_cff_perimeter_generator, py_params, py_surface, py_lower_slices, py_upper_slices, nullptr);
+            FFPythonObject *py_result  = nullptr;
+            int ret = ff_python_call_func(py_ctx, &py_result, py_cff_perimeter_generator, py_params, py_surface, py_lower_slices, py_upper_slices, nullptr);
             ff_python_free_obj(py_ctx, py_surface);
+            if (ret == 0 && py_result != nullptr) {
+                ff_python_cff_output_to_perimeters(py_ctx, py_result, params, m_perimeters, fill_expolygons);
+                ff_python_free_obj(py_ctx, py_result);
+                py_handled = true;
+            }
         }
-        if (this->layer()->object()->config().perimeter_generator.value == PerimeterGeneratorType::Arachne && !spiral_vase)
-            PerimeterGenerator::process_arachne(
-                // input:
-                params,
-                surface,
-                lower_slices,
-                upper_slices,
-                lower_layer_polygons_cache,
-                // output:
-                m_perimeters,
-                m_thin_fills,
-                fill_expolygons);
-        else
-            PerimeterGenerator::process_classic(
-                // input:
-                params,
-                surface,
-                lower_slices,
-                upper_slices,
-                lower_layer_polygons_cache,
-                // output:
-                m_perimeters,
-                m_thin_fills,
-                fill_expolygons);
+        if (!py_handled) {
+            if (this->layer()->object()->config().perimeter_generator.value == PerimeterGeneratorType::Arachne && !spiral_vase)
+                PerimeterGenerator::process_arachne(
+                    // input:
+                    params,
+                    surface,
+                    lower_slices,
+                    upper_slices,
+                    lower_layer_polygons_cache,
+                    // output:
+                    m_perimeters,
+                    m_thin_fills,
+                    fill_expolygons);
+            else
+                PerimeterGenerator::process_classic(
+                    // input:
+                    params,
+                    surface,
+                    lower_slices,
+                    upper_slices,
+                    lower_layer_polygons_cache,
+                    // output:
+                    m_perimeters,
+                    m_thin_fills,
+                    fill_expolygons);
+        }
+        debug_ExtrusionEntityCollection(__FILE__, __LINE__, __func__, 0, &m_perimeters);
+        for (size_t i = 0; i < m_perimeters.size(); i++) {
+            const ExtrusionEntity *ee = m_perimeters.entities[i];
+            debug_ExtrusionEntity(__FILE__, __LINE__, __func__, 1, i, ee);
+            if (ee->is_collection()) {
+                const ExtrusionEntityCollection *sub_collection = static_cast<const ExtrusionEntityCollection *>(ee);
+                debug_ExtrusionEntityCollection(__FILE__, __LINE__, __func__, 2, sub_collection);
+                for (size_t j = 0; j < sub_collection->size(); j++) {
+                    const ExtrusionEntity *ee2 = sub_collection->entities[j];
+                    debug_ExtrusionEntity(__FILE__, __LINE__, __func__, 3, j, ee2);
+                    if (ee2->is_collection()) {
+                        assert(false);
+                    } else if (const ExtrusionPath *path = dynamic_cast<const ExtrusionPath*>(ee2); path) {
+                        assert(false);
+                    } else if (const ExtrusionMultiPath *multi_path = dynamic_cast<const ExtrusionMultiPath*>(ee2); multi_path) {
+                        assert(false);
+                    } else if (const ExtrusionLoop *loop = dynamic_cast<const ExtrusionLoop*>(ee2); loop) {
+                        debug_ExtrusionLoop(__FILE__, __LINE__, __func__, 4, loop);
+                        for (size_t k = 0; k < loop->paths.size(); k++) {
+                            const ExtrusionPath &path = loop->paths[k];
+                            debug_ExtrusionPath(__FILE__, __LINE__, __func__, 5, k, &path);
+                            const Polyline &polyline = path.polyline;
+                            for (const Point &point: polyline) {
+                                printf("[%s][%d] %s() %*s { %d, %d }\n", __FILE__, __LINE__, __func__, 6, "", point.x(), point.y());
+                            }
+                        }
+                    } else {
+                        assert(false);
+                    }
+                }
+            } else if (const ExtrusionPath *path = dynamic_cast<const ExtrusionPath*>(ee); path) {
+                assert(false);
+            } else if (const ExtrusionMultiPath *multi_path = dynamic_cast<const ExtrusionMultiPath*>(ee); multi_path) {
+                assert(false);
+            } else if (const ExtrusionLoop *loop = dynamic_cast<const ExtrusionLoop*>(ee); loop) {
+                assert(false);
+            } else {
+                assert(false);
+            }
+        }
         perimeter_and_gapfill_ranges.emplace_back(
             ExtrusionRange{ perimeters_begin, uint32_t(m_perimeters.size()) }, 
             ExtrusionRange{ gap_fills_begin,  uint32_t(m_thin_fills.size()) });

@@ -218,6 +218,7 @@ GCodeInputData convert(const Slic3r::GCodeProcessorResult& result, const std::ve
                     static_cast<uint32_t>(curr.gcode_id), static_cast<uint32_t>(curr.layer_id),
                     static_cast<uint8_t>(curr.extruder_id), static_cast<uint8_t>(curr.cp_color_id), { 0.0f, 0.0f } };
 #endif // VGCODE_ENABLE_COG_AND_TOOL_MARKERS
+printf("[%s][%d] %s() inserting phantom vertex\n", __FILE__, __LINE__, __func__);
                 ret.vertices.emplace_back(vertex);
             }
         }

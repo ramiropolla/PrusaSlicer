@@ -16,10 +16,13 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
+#include <cmath>
+#include <cstring>
 #include <string>
 
 #include <boost/log/trivial.hpp>
 
+#include "ExtrusionEntityCollection.hpp"
 #include "PerimeterGenerator.hpp"
 #include "PythonPrusaInterface.hpp"
 #include "PythonScript.hpp"
@@ -859,4 +862,218 @@ FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const ExPolyg
     }
     pyfuncs->PyGILState_Release(gstate);
     return (FFPythonObject *) obj;
+}
+
+/*********************************************************************/
+/* WKB parsing helpers for converting Python geometry back to C++   */
+/*********************************************************************/
+static inline uint32_t wkb_u32_le(const uint8_t *p)
+{
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+static inline uint32_t wkb_u32_be(const uint8_t *p)
+{
+    return (uint32_t)p[3] | ((uint32_t)p[2] << 8) | ((uint32_t)p[1] << 16) | ((uint32_t)p[0] << 24);
+}
+
+static inline uint32_t wkb_u32(const uint8_t *p, bool le)
+{
+    return le ? wkb_u32_le(p) : wkb_u32_be(p);
+}
+
+static inline double wkb_f64(const uint8_t *p, bool le)
+{
+    double v;
+    if (le) {
+        memcpy(&v, p, 8);
+    } else {
+        uint8_t tmp[8];
+        for (int i = 0; i < 8; i++)
+            tmp[i] = p[7 - i];
+        memcpy(&v, tmp, 8);
+    }
+    return v;
+}
+
+/* Parse a WKB MultiLineString into a sub-ExtrusionEntityCollection.
+   Each LineString becomes an ExtrusionLoop (if closed) or ExtrusionPath (if open).
+   The result is placed in out_sub, which must then be appended to the top-level
+   m_perimeters as a single entity so that SupportSpotsGenerator can static_cast it. */
+static void wkb_parse_toolpaths(
+    const uint8_t *data, size_t len,
+    const PerimeterGenerator::Parameters &params,
+    ExtrusionEntityCollection &out_sub)
+{
+    if (len < 9)
+        return;
+    bool le = (data[0] == 1);
+    uint32_t type = wkb_u32(data + 1, le);
+    if (type != 5) { // 5 = MultiLineString
+        BOOST_LOG_TRIVIAL(warning) << "CFF: expected WKB MultiLineString (type 5), got " << type;
+        return;
+    }
+    uint32_t num_lines = wkb_u32(data + 5, le);
+    const uint8_t *p   = data + 9;
+    const uint8_t *end = data + len;
+
+    ExtrusionAttributes attribs_outer{
+        ExtrusionRole{ExtrusionRoleModifier::Perimeter | ExtrusionRoleModifier::CFF | ExtrusionRoleModifier::External},
+        params.cff_perimeter_flow};
+    ExtrusionAttributes attribs_inner{ExtrusionRole::CFFPerimeter, params.cff_perimeter_flow};
+
+    for (uint32_t i = 0; i < num_lines; i++) {
+        if (p + 9 > end)
+            break;
+        bool le2       = (p[0] == 1);
+        /* type */     p += 5;
+        uint32_t n_pts = wkb_u32(p, le2);
+        p += 4;
+        if (p + (size_t)n_pts * 16 > end)
+            break;
+
+        Points pts;
+        pts.reserve(n_pts);
+        for (uint32_t j = 0; j < n_pts; j++) {
+            double x = wkb_f64(p,     le2);
+            double y = wkb_f64(p + 8, le2);
+            pts.emplace_back(coord_t(std::round(x * 1e6)), coord_t(std::round(y * 1e6)));
+            p += 16;
+        }
+
+        if (pts.empty())
+            continue;
+
+        const ExtrusionAttributes &attribs = (i == 0) ? attribs_outer : attribs_inner;
+        bool is_closed = (pts.size() > 2 && pts.front() == pts.back());
+        if (is_closed) {
+            Polyline pl;
+            pl.points = std::move(pts);
+            out_sub.append(ExtrusionLoop(ExtrusionPath(std::move(pl), attribs)));
+        } else {
+            Polyline pl;
+            pl.points = std::move(pts);
+            out_sub.append(ExtrusionPath(std::move(pl), attribs));
+        }
+    }
+}
+
+/* Parse a ring from WKB ring data (no geometry header, just num_points + coords).
+   Advances *pp past the ring bytes.  The closing (duplicate) point is skipped. */
+static Polygon wkb_parse_ring(const uint8_t **pp, const uint8_t *end, bool le)
+{
+    Polygon poly;
+    if (*pp + 4 > end)
+        return poly;
+    uint32_t n_pts = wkb_u32(*pp, le);
+    *pp += 4;
+    if (*pp + (size_t)n_pts * 16 > end)
+        return poly;
+    poly.points.reserve(n_pts > 0 ? n_pts - 1 : 0);
+    for (uint32_t j = 0; j < n_pts; j++) {
+        double x = wkb_f64(*pp,     le);
+        double y = wkb_f64(*pp + 8, le);
+        *pp += 16;
+        if (j + 1 < n_pts) // skip the closing (repeated) point
+            poly.points.emplace_back(coord_t(std::round(x * 1e6)), coord_t(std::round(y * 1e6)));
+    }
+    return poly;
+}
+
+/* Parse a single WKB Polygon geometry (with byte-order + type header).
+   Advances *pp past the geometry bytes. */
+static ExPolygon wkb_parse_polygon(const uint8_t **pp, const uint8_t *end)
+{
+    ExPolygon ep;
+    if (*pp + 9 > end)
+        return ep;
+    bool     le       = ((*pp)[0] == 1);
+    /* type */         *pp += 5;
+    uint32_t n_rings  = wkb_u32(*pp, le);
+    *pp += 4;
+    for (uint32_t r = 0; r < n_rings; r++) {
+        Polygon poly = wkb_parse_ring(pp, end, le);
+        if (r == 0)
+            ep.contour = std::move(poly);
+        else
+            ep.holes.push_back(std::move(poly));
+    }
+    return ep;
+}
+
+/* Parse WKB Polygon or MultiPolygon into ExPolygons. */
+static ExPolygons wkb_parse_leftover(const uint8_t *data, size_t len)
+{
+    ExPolygons result;
+    if (len < 5)
+        return result;
+    bool     le   = (data[0] == 1);
+    uint32_t type = wkb_u32(data + 1, le);
+    if (type == 3) { // Polygon
+        const uint8_t *p = data;
+        result.push_back(wkb_parse_polygon(&p, data + len));
+    } else if (type == 6) { // MultiPolygon
+        uint32_t n_polys  = wkb_u32(data + 5, le);
+        const uint8_t *p  = data + 9;
+        const uint8_t *end = data + len;
+        for (uint32_t i = 0; i < n_polys; i++)
+            result.push_back(wkb_parse_polygon(&p, end));
+    } else {
+        BOOST_LOG_TRIVIAL(warning) << "CFF: unexpected WKB type for leftover polygon: " << type;
+    }
+    return result;
+}
+
+/*********************************************************************/
+void ff_python_cff_output_to_perimeters(
+    FFPythonContext *py_ctx,
+    FFPythonObject  *py_result,
+    const PerimeterGenerator::Parameters &params,
+    ExtrusionEntityCollection &out_perimeters,
+    ExPolygons &out_fill_expolygons)
+{
+    PythonFunctions *pyfuncs = &py_ctx->pyfuncs;
+    PyGILState_STATE gstate  = pyfuncs->PyGILState_Ensure();
+
+    // py_result is a tuple (toolpaths: MultiLineString, leftover_polygon)
+    PyObject *py_toolpaths = pyfuncs->PyTuple_GetItem((PyObject *) py_result, 0); // borrowed
+    PyObject *py_leftover  = pyfuncs->PyTuple_GetItem((PyObject *) py_result, 1); // borrowed
+
+    // toolpaths → WKB → sub-ExtrusionEntityCollection → appended to out_perimeters
+    // The sub-collection is required: SupportSpotsGenerator casts entities[i] directly
+    // to ExtrusionEntityCollection*, so each surface's perimeters must be a sub-collection.
+    {
+        ExtrusionEntityCollection sub;
+        if (py_toolpaths != nullptr && py_toolpaths != py_ctx->Py_None) {
+            PyObject *wkb = pyfuncs->PyObject_CallFunction(py_ctx->shapely_to_wkb, "O", py_toolpaths);
+            if (wkb != nullptr) {
+                char *buf     = nullptr;
+                Py_ssize_t sz = 0;
+                if (pyfuncs->PyBytes_AsStringAndSize(wkb, &buf, &sz) == 0)
+                    wkb_parse_toolpaths((const uint8_t *) buf, (size_t) sz, params, sub);
+                pyfuncs->Py_DecRef(wkb);
+            } else {
+                pyfuncs->PyErr_Print();
+            }
+        }
+        out_perimeters.append(std::move(sub));
+    }
+
+    // leftover polygon → WKB → ExPolygons
+    if (py_leftover != nullptr && py_leftover != py_ctx->Py_None) {
+        PyObject *wkb = pyfuncs->PyObject_CallFunction(py_ctx->shapely_to_wkb, "O", py_leftover);
+        if (wkb != nullptr) {
+            char *buf     = nullptr;
+            Py_ssize_t sz = 0;
+            if (pyfuncs->PyBytes_AsStringAndSize(wkb, &buf, &sz) == 0) {
+                ExPolygons leftover = wkb_parse_leftover((const uint8_t *) buf, (size_t) sz);
+                append(out_fill_expolygons, leftover);
+            }
+            pyfuncs->Py_DecRef(wkb);
+        } else {
+            pyfuncs->PyErr_Print();
+        }
+    }
+
+    pyfuncs->PyGILState_Release(gstate);
 }

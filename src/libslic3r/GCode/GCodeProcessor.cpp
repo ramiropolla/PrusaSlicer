@@ -1657,6 +1657,7 @@ void GCodeProcessor::process_gcode_line(const GCodeReader::GCodeLine& line, bool
 
     const std::string_view cmd = line.cmd();
     if (cmd.length() > 1) {
+        printf("[%s][%d] %s() [%5u] [%s]\n", __FILE__, __LINE__, __func__, m_line_id, std::string(cmd).c_str());
         // process command lines
         switch (cmd[0])
         {
@@ -1835,6 +1836,7 @@ void GCodeProcessor::process_gcode_line(const GCodeReader::GCodeLine& line, bool
         }
     }
     else {
+        printf("[%s][%d] %s() [%5u] [%s]\n", __FILE__, __LINE__, __func__, m_line_id, std::string(cmd).c_str());
         const std::string &comment = line.raw();
         if (comment.length() > 2 && comment.front() == ';')
             // Process tags embedded into comments. Tag comments always start at the start of a line
@@ -1891,11 +1893,14 @@ template<typename T>
 void GCodeProcessor::process_tags(const std::string_view comment, bool producers_enabled)
 {
     // producers tags
-    if (producers_enabled && process_producers_tags(comment))
+    if (producers_enabled && process_producers_tags(comment)) {
+        printf("[%s][%d] %s() producers tags\n", __FILE__, __LINE__, __func__);
         return;
+    }
 
     // extrusion role tag
     if (boost::starts_with(comment, reserved_tag(ETags::Role))) {
+        printf("[%s][%d] %s() extrusion role tag\n", __FILE__, __LINE__, __func__);
         set_extrusion_role(string_to_gcode_extrusion_role(comment.substr(reserved_tag(ETags::Role).length())));
         if (m_extrusion_role == GCodeExtrusionRole::ExternalPerimeter)
             m_seams_detector.activate(true);
@@ -1904,12 +1909,14 @@ void GCodeProcessor::process_tags(const std::string_view comment, bool producers
 
     // wipe start tag
     if (boost::starts_with(comment, reserved_tag(ETags::Wipe_Start))) {
+        printf("[%s][%d] %s() wipe start tag\n", __FILE__, __LINE__, __func__);
         m_wiping = true;
         return;
     }
 
     // wipe end tag
     if (boost::starts_with(comment, reserved_tag(ETags::Wipe_End))) {
+        printf("[%s][%d] %s() wipe end tag\n", __FILE__, __LINE__, __func__);
         m_wiping = false;
         return;
     }
@@ -1917,20 +1924,23 @@ void GCodeProcessor::process_tags(const std::string_view comment, bool producers
     if (!producers_enabled || m_producer == EProducer::PrusaSlicer) {
         // height tag
         if (boost::starts_with(comment, reserved_tag(ETags::Height))) {
+            printf("[%s][%d] %s() height tag\n", __FILE__, __LINE__, __func__);
             if (!parse_number(comment.substr(reserved_tag(ETags::Height).size()), m_forced_height))
                 BOOST_LOG_TRIVIAL(error) << "GCodeProcessor encountered an invalid value for Height (" << comment << ").";
             return;
         }
+    }
         // width tag
         if (boost::starts_with(comment, reserved_tag(ETags::Width))) {
+            printf("[%s][%d] %s() width tag\n", __FILE__, __LINE__, __func__);
             if (!parse_number(comment.substr(reserved_tag(ETags::Width).size()), m_forced_width))
                 BOOST_LOG_TRIVIAL(error) << "GCodeProcessor encountered an invalid value for Width (" << comment << ").";
             return;
         }
-    }
 
     // color change tag
     if (boost::starts_with(comment, reserved_tag(ETags::Color_Change))) {
+        printf("[%s][%d] %s() color change tag\n", __FILE__, __LINE__, __func__);
         unsigned char extruder_id = 0;
         static std::vector<std::string> Default_Colors = {
             "#0B2C7A", // { 0.043f, 0.173f, 0.478f }, // bluish
@@ -2002,6 +2012,7 @@ void GCodeProcessor::process_tags(const std::string_view comment, bool producers
 
     // pause print tag
     if (comment == reserved_tag(ETags::Pause_Print)) {
+        printf("[%s][%d] %s() pause print tag\n", __FILE__, __LINE__, __func__);
         store_move_vertex(EMoveType::Pause_Print);
         CustomGCode::Item item = { static_cast<double>(m_end_position[2]), CustomGCode::PausePrint, m_extruder_id + 1, "", "" };
         m_result.custom_gcode_per_print_z.emplace_back(item);
@@ -2012,6 +2023,7 @@ void GCodeProcessor::process_tags(const std::string_view comment, bool producers
 
     // custom code tag
     if (comment == reserved_tag(ETags::Custom_Code)) {
+        printf("[%s][%d] %s() custom code tag\n", __FILE__, __LINE__, __func__);
         store_move_vertex(EMoveType::Custom_GCode);
         CustomGCode::Item item = { static_cast<double>(m_end_position[2]), CustomGCode::Custom, m_extruder_id + 1, "", "" };
         m_result.custom_gcode_per_print_z.emplace_back(item);
@@ -2021,9 +2033,12 @@ void GCodeProcessor::process_tags(const std::string_view comment, bool producers
 
     // layer change tag
     if (comment == reserved_tag(ETags::Layer_Change)) {
+        printf("[%s][%d] %s() layer change tag\n", __FILE__, __LINE__, __func__);
         ++m_layer_id;
         return;
     }
+
+    printf("[%s][%d] %s() XXX tag\n", __FILE__, __LINE__, __func__);
 }
 
 bool GCodeProcessor::process_producers_tags(const std::string_view comment)

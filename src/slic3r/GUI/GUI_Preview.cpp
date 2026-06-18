@@ -866,20 +866,28 @@ void Preview::update_moves_slider(std::optional<int> visible_range_min, std::opt
     std::optional<uint32_t> visible_range_max_id;
     uint32_t counter = 0;
 
+    printf("[%s][%d] %s() last_gcode_id %u range_size %zu\n", __FILE__, __LINE__, __func__, last_gcode_id, range_size);
     for (size_t i = range[0]; i <= range[1]; ++i) {
+        const libvgcode::PathVertex &vtx = m_canvas->get_gcode_vertex_at(i);
         const uint32_t gcode_id = m_canvas->get_gcode_vertex_at(i).gcode_id;
+
+        printf("[%s][%d] %s()  gcode_id %u %f %f %f\n", __FILE__, __LINE__, __func__, gcode_id, vtx.position[0], vtx.position[1], vtx.position[2]);
+
         bool skip = false;
         if (i > range[0]) {
             // skip consecutive moves with same gcode id (resulting from processing G2 and G3 lines)
             if (last_gcode_id == gcode_id) {
+//                printf("[%s][%d] %s() skipping %zu\n", __FILE__, __LINE__, __func__, i + 1);
                 values.back() = i + 1;
                 skip = true;
-            }
-            else
+            } else {
+//                printf("[%s][%d] %s() not skipping %u\n", __FILE__, __LINE__, __func__, gcode_id);
                 last_gcode_id = gcode_id;
+            }
         }
 
         if (!skip) {
+            printf("[%s][%d] %s()   adding %zu\n", __FILE__, __LINE__, __func__, gcode_id, i + 1);
             values.emplace_back(i + 1);
             alternate_values.emplace_back(gcode_id);
             if (gcode_id_min.has_value() && alternate_values.back() == *gcode_id_min)

@@ -23,7 +23,9 @@ struct FFPythonContext;
 struct PyObject;
 typedef PyObject FFPythonObject;
 
+#include "ExtrusionEntityCollection.hpp"
 #include "Surface.hpp"
+#include "libslic3r/ExPolygon.hpp"
 
 namespace Slic3r::PerimeterGenerator { struct Parameters; }
 
@@ -33,5 +35,9 @@ FFPythonObject *ff_python_wrap_PerimeterGenerator_Parameters(FFPythonContext *py
 FFPythonObject *ff_python_wrap_Surface(FFPythonContext *py_ctx, const Slic3r::Surface *surface);
 FFPythonObject *ff_python_wrap_ExPolygon(FFPythonContext *py_ctx, const Slic3r::ExPolygon *expolygon);
 FFPythonObject *ff_python_wrap_ExPolygons(FFPythonContext *py_ctx, const Slic3r::ExPolygons *expolygons);
+void ff_python_cff_output_to_perimeters(FFPythonContext *py_ctx, FFPythonObject *py_result,
+    const Slic3r::PerimeterGenerator::Parameters &params,
+    Slic3r::ExtrusionEntityCollection &out_perimeters,
+    Slic3r::ExPolygons &out_fill_expolygons);
 
 #endif

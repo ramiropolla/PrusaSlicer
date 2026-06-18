@@ -3164,9 +3164,14 @@ void PrintConfigDef::init_fff_params()
     def = this->add("cff_python_venv", coString);
     def->label = L("CFF slicer Python script virtualenv path");
     def->category = L("CFF");
-    def->tooltip = L("Directory path for CFF Python virtualenv (up to site-packages). For example:\n"
-                     " /home/user/PrusaSlicer/.venv/lib/python3.13/site-packages\n"
-                     "Leave empty for if not using virtualenv\n");
+    def->tooltip = L("Path to a Python virtualenv's site-packages directory. "
+                     "Required packages: shapely>=2.0, numpy>=1.24.\n"
+                     "To create the venv:\n"
+                     "  python3 -m venv /path/to/venv\n"
+                     "  /path/to/venv/bin/pip install shapely numpy\n"
+                     "Then set this field to:\n"
+                     "  /path/to/venv/lib/python3.XX/site-packages\n"
+                     "Leave empty if the packages are already on sys.path.");
     def->full_width = true;
     def->mode = comExpert;
     def->set_default_value(new ConfigOptionString(""));
