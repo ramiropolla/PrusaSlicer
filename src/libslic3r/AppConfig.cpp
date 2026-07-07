@@ -192,7 +192,7 @@ void AppConfig::set_defaults()
         set("reverse_mouse_wheel_zoom", "0");
 
     if (get("show_splash_screen").empty())
-        set("show_splash_screen", "1");
+        set("show_splash_screen", "0");
 
     if (get("restore_win_position").empty())
         set("restore_win_position", "1");       // allowed values - "1", "0", "crashed_at_..."
