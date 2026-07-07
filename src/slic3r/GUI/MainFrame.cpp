@@ -805,12 +805,12 @@ void MainFrame::create_preset_tabs()
     add_created_tab(new TabSLAMaterial(m_tabpanel), "resin");
     add_created_tab(new TabPrinter(m_tabpanel), wxGetApp().preset_bundle->printers.get_edited_preset().printer_technology() == ptFFF ? "printer" : "sla_printer");
     
-    m_printables_webview = new PrintablesWebViewPanel(m_tabpanel);
-    add_printables_webview_tab();
-   
+    m_orion_webview = new OrionWebViewPanel(m_tabpanel);
+    add_orion_webview_tab();
+
     m_connect_webview = new ConnectWebViewPanel(m_tabpanel);
     m_printer_webview = new PrinterWebViewPanel(m_tabpanel, L"");
-   
+
     // new created tabs have to be hidden by default
     m_connect_webview->Hide();
     m_printer_webview->Hide();
@@ -820,22 +820,16 @@ void MainFrame::create_preset_tabs()
 void MainFrame::on_account_login(const std::string& token)
 {
     add_connect_webview_tab();
-    assert (m_printables_webview);
-    m_printables_webview->login(token);
 }
 void MainFrame::on_account_will_refresh()
 {
-    m_printables_webview->send_will_refresh();
 }
 void MainFrame::on_account_did_refresh(const std::string& token)
 {
-    m_printables_webview->send_refreshed_token(token);
 }
 void MainFrame::on_account_logout()
 {
     remove_connect_webview_tab();
-    assert (m_printables_webview);
-    m_printables_webview->logout();
 }
 
 void MainFrame::add_connect_webview_tab()
@@ -848,7 +842,7 @@ void MainFrame::add_connect_webview_tab()
     // insert "Connect" tab to position next to "Printer" tab
     // order of tabs: Plater - Print Settings - Filaments - Printers - Prusa Connect - Prusa Link
 
-    int n = m_tabpanel->FindPage(m_printables_webview) + 1;
+    int n = m_tabpanel->FindPage(m_orion_webview) + 1;
     wxWindow* page = m_connect_webview;
     const wxString text(L"Prusa Connect");
     const std::string bmp_name = "";
@@ -903,7 +897,7 @@ void MainFrame::on_printables_secret_token(const std::string& data)
 }
 void MainFrame::add_printables_webview_tab()
 {
-    if (m_printables_webview_added) {
+    if (m_printables_webview_added || !m_printables_webview) {
         return;
     }
 
@@ -914,6 +908,17 @@ void MainFrame::add_printables_webview_tab()
     m_tabpanel->InsertNewPage(n, page, text, bmp_name, false);
     m_printables_webview->set_create_browser();
     m_printables_webview_added = true;
+}
+
+void MainFrame::add_orion_webview_tab()
+{
+    if (m_orion_webview_added) {
+        return;
+    }
+    int n = m_tabpanel->FindPage(wxGetApp().get_tab(Preset::TYPE_PRINTER)) + 1;
+    m_tabpanel->InsertNewPage(n, m_orion_webview, wxString(L"Orion"), "", false);
+    m_orion_webview->set_create_browser();
+    m_orion_webview_added = true;
 }
 
 // no longer needed?
@@ -988,11 +993,11 @@ void MainFrame::set_printer_webview_credentials(const std::string& usr, const st
 bool MainFrame::is_any_webview_selected()
 {
     int selection = m_tabpanel->GetSelection();
-    if ( selection == m_tabpanel->FindPage(m_printables_webview)) 
+    if (m_orion_webview_added && selection == m_tabpanel->FindPage(m_orion_webview))
         return true;
-    if (m_connect_webview_added && selection == m_tabpanel->FindPage(m_connect_webview)) 
+    if (m_connect_webview_added && selection == m_tabpanel->FindPage(m_connect_webview))
         return true;
-    if (m_printer_webview_added && selection == m_tabpanel->FindPage(m_printer_webview)) 
+    if (m_printer_webview_added && selection == m_tabpanel->FindPage(m_printer_webview))
         return true;
     return false;
 }
@@ -1000,11 +1005,11 @@ bool MainFrame::is_any_webview_selected()
 void MainFrame::reload_selected_webview()
 {
     int selection = m_tabpanel->GetSelection();
-    if ( selection == m_tabpanel->FindPage(m_printables_webview)) 
-       m_printables_webview->do_reload();
-    if (m_connect_webview_added && selection == m_tabpanel->FindPage(m_connect_webview)) 
+    if (m_orion_webview_added && selection == m_tabpanel->FindPage(m_orion_webview))
+        m_orion_webview->do_reload();
+    if (m_connect_webview_added && selection == m_tabpanel->FindPage(m_connect_webview))
         m_connect_webview->do_reload();
-    if (m_printer_webview_added && selection == m_tabpanel->FindPage(m_printer_webview)) 
+    if (m_printer_webview_added && selection == m_tabpanel->FindPage(m_printer_webview))
         m_printer_webview->do_reload();
 }
 
@@ -1013,9 +1018,9 @@ void MainFrame::on_tab_change_rename_reload_item(int new_tab)
     if (!m_tabpanel) {
         return;
     }
-    if ( new_tab == m_tabpanel->FindPage(m_printables_webview) 
-        || (m_connect_webview_added && new_tab == m_tabpanel->FindPage(m_connect_webview)) 
-        || (m_printer_webview_added && new_tab == m_tabpanel->FindPage(m_printer_webview))) 
+    if ((m_orion_webview_added && new_tab == m_tabpanel->FindPage(m_orion_webview))
+        || (m_connect_webview_added && new_tab == m_tabpanel->FindPage(m_connect_webview))
+        || (m_printer_webview_added && new_tab == m_tabpanel->FindPage(m_printer_webview)))
     {
         m_menu_item_reload->SetItemLabel(_L("Re&load Web Content") + "\tF5");
         m_menu_item_reload->SetHelp(_L("Reload Web Content"));
@@ -1300,8 +1305,8 @@ void MainFrame::on_sys_color_changed()
     for (Tab* tab : wxGetApp().tabs_list)
         tab->sys_color_changed();
 
-    if (m_printables_webview)
-        m_printables_webview->sys_color_changed();
+    if (m_orion_webview)
+        m_orion_webview->sys_color_changed();
     if (m_connect_webview)
         m_connect_webview->sys_color_changed();
     if (m_printer_webview)

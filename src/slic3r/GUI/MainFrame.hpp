@@ -45,9 +45,10 @@ class Plater;
 class MainFrame;
 class PreferencesDialog;
 class GalleryDialog;
-class ConnectWebViewPanel; 
+class ConnectWebViewPanel;
 class PrinterWebViewPanel;
 class PrintablesWebViewPanel;
+class OrionWebViewPanel;
 
 enum QuickSlice
 {
@@ -106,6 +107,8 @@ class MainFrame : public DPIFrame
     bool                    m_printables_webview_added{ false };
     PrinterWebViewPanel*    m_printer_webview{ nullptr };
     bool                    m_printer_webview_added{ false };
+    OrionWebViewPanel*      m_orion_webview{ nullptr };
+    bool                    m_orion_webview_added{ false };
 
     std::string     get_base_name(const wxString &full_name, const char *extension = nullptr) const;
     std::string     get_dir_name(const wxString &full_name) const;
@@ -233,6 +236,8 @@ public:
 
     void    add_printables_webview_tab();
     void    remove_printables_webview_tab();
+
+    void    add_orion_webview_tab();
 
     void    show_printer_webview_tab(DynamicPrintConfig* dpc);
 

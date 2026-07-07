@@ -256,6 +256,17 @@ historyForward
 navigace vpred triggerovana z mobilni aplikace
 */
 };
+
+class OrionWebViewPanel : public WebViewPanel
+{
+public:
+    OrionWebViewPanel(wxWindow* parent);
+    void on_script_message(wxWebViewEvent& evt) override;
+    void do_reload() override;
+private:
+    void on_reload_event(const std::string& message_data);
+};
+
 } // namespace Slic3r::GUI
 
 #endif /* slic3r_WebViewPanel_hpp_ */

@@ -1818,4 +1818,26 @@ void PrintablesWebViewPanel::hide_loading_overlay()
 }
 
 
+OrionWebViewPanel::OrionWebViewPanel(wxWindow* parent)
+    : WebViewPanel(parent, L"http://localhost:8080", {"ExternalApp"}, "other_loading", "other_error", false)
+{
+}
+
+void OrionWebViewPanel::on_script_message(wxWebViewEvent& evt)
+{
+    const std::string message = into_u8(evt.GetString());
+    if (message.find("reloadHomePage") != std::string::npos)
+        on_reload_event(message);
+}
+
+void OrionWebViewPanel::on_reload_event(const std::string&)
+{
+    do_reload();
+}
+
+void OrionWebViewPanel::do_reload()
+{
+    load_default_url();
+}
+
 } // namespace slic3r::GUI
