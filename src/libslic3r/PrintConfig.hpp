@@ -1055,6 +1055,10 @@ PRINT_CONFIG_CLASS_DERIVED_DEFINE(
     ((ConfigOptionFloats,             wiping_volumes_matrix))
     ((ConfigOptionBool,               wiping_volumes_use_custom_matrix))
     ((ConfigOptionFloat,              z_offset))
+
+    // CFF external slicer (cff_slicer) integration
+    ((ConfigOptionString,             cff_slicer_python_path))
+    ((ConfigOptionString,             cff_slicer_repo_path))
 )
 
 PRINT_CONFIG_CLASS_DERIVED_DEFINE0(

@@ -482,6 +482,19 @@ std::string Print::validate(std::vector<std::string>* warnings) const
     if (extruders.empty())
         return _u8L("The supplied settings will cause an empty print.");
 
+    {
+        // Every object is currently handed off whole to the external cff_slicer tool (see
+        // CffExternalSlicer.hpp) -- not just CFF-enabled ones -- so this constraint applies
+        // unconditionally for now: exactly one object, alone on the plate.
+        if (m_objects.size() > 1)
+            return _u8L("CFF external slicing currently supports exactly one object per plate.");
+        // complete_objects is forced true unconditionally by DynamicPrintConfig::normalize_fdm()
+        // (called from Print::apply()), so this should be unreachable; kept as a defense-in-depth
+        // safety net in case some path ever bypasses normalization.
+        if (! m_config.complete_objects.value)
+            return _u8L("CFF external slicing requires sequential printing (\"Complete individual objects\") to be enabled.");
+    }
+
     if (m_config.avoid_crossing_perimeters && m_config.avoid_crossing_curled_overhangs) {
         return _u8L("Avoid crossing perimeters option and avoid crossing curled overhangs option cannot be both enabled together.");
     }    

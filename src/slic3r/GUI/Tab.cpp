@@ -1503,6 +1503,11 @@ void TabPrint::build()
         optgroup->append_single_option_line("top_one_perimeter_type", category_path + "top-one-perimeter-type");
         optgroup->append_single_option_line("only_one_perimeter_first_layer", category_path + "only-one-perimeter-first-layer");
 
+    page = add_options_page(L("CFF"), "cff");
+        optgroup = page->new_optgroup(L("External CFF slicer"));
+        optgroup->append_single_option_line("cff_slicer_python_path");
+        optgroup->append_single_option_line("cff_slicer_repo_path");
+
     page = add_options_page(L("Infill"), "infill");
         category_path = "infill_42#";
         optgroup = page->new_optgroup(L("Infill"));

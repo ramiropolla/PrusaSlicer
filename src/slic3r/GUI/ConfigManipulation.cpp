@@ -106,6 +106,17 @@ void ConfigManipulation::update_print_fff_config(DynamicPrintConfig* config, con
     if (is_msg_dlg_already_exist)
         return;
 
+    // Every object is currently handed off whole to the external CFF slicer, which requires
+    // sequential printing ("complete objects"). Force it on and grey out the checkbox so the
+    // user can't disable it (silently re-forced by normalize_fdm() if they somehow did).
+    // See CFF_EXTERNAL_SLICER_PLAN.md.
+    if (! config->opt_bool("complete_objects")) {
+        DynamicPrintConfig new_conf = *config;
+        new_conf.set_key_value("complete_objects", new ConfigOptionBool(true));
+        apply(config, &new_conf);
+    }
+    toggle_field("complete_objects", false);
+
     // layer_height shouldn't be equal to zero
     if (config->opt_float("layer_height") < EPSILON)
     {

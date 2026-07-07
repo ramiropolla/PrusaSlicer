@@ -28,6 +28,7 @@
 #include <boost/log/trivial.hpp>
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/lexical_cast/bad_lexical_cast.hpp>
+#include <boost/nowide/cstdlib.hpp>
 #include <boost/preprocessor/cat.hpp>
 #include <cereal/cereal.hpp>
 #include <set>
@@ -44,6 +45,22 @@
 #include "libslic3r/libslic3r.h"
 
 namespace Slic3r {
+
+// Default location for the external cff_slicer tool: a fixed, known path (a symlink to
+// wherever cff_slicer + its venv actually live, e.g. `ln -s /path/to/cff_slicer
+// ~/.cff_slicer`) so cff_slicer_python_path/cff_slicer_repo_path work out of the box without
+// per-machine configuration, while still being overridable (both options are comExpert).
+// This is an interim convention for development; the final product should locate cff_slicer
+// some other way (e.g. bundled relative to the PrusaSlicer executable).
+static std::string cff_slicer_default_home_path(const char *suffix)
+{
+    const char *home = boost::nowide::getenv("HOME");
+    if (home == nullptr || *home == '\0')
+        home = boost::nowide::getenv("USERPROFILE");
+    if (home == nullptr || *home == '\0')
+        return std::string();
+    return std::string(home) + "/.cff_slicer" + suffix;
+}
 
 static t_config_enum_names enum_names_from_keys_map(const t_config_enum_values &enum_keys_map)
 {
@@ -972,9 +989,12 @@ void PrintConfigDef::init_fff_params()
     def->tooltip = L("When printing multiple objects or copies, this feature will complete "
                    "each object before moving onto next one (and starting it from its bottom layer). "
                    "This feature is useful to avoid the risk of ruined prints. "
-                   "Slic3r should warn and prevent you from extruder collisions, but beware.");
+                   "Slic3r should warn and prevent you from extruder collisions, but beware.\n"
+                   "Currently always enabled and locked on: every object is handed off whole to "
+                   "the external CFF slicer (see CffExternalSlicer.hpp), which requires sequential "
+                   "printing.");
     def->mode = comAdvanced;
-    def->set_default_value(new ConfigOptionBool(false));
+    def->set_default_value(new ConfigOptionBool(true));
 
     def = this->add("cooling", coBools);
     def->label = L("Enable auto cooling");
@@ -3148,6 +3168,29 @@ void PrintConfigDef::init_fff_params()
     def->shortcut.push_back("top_solid_min_thickness");
     def->shortcut.push_back("bottom_solid_min_thickness");
     def->min = 0;
+
+    /* CFF BEGIN */
+    def = this->add("cff_slicer_python_path", coString);
+    def->label = L("CFF slicer Python interpreter");
+    def->category = L("CFF");
+    def->tooltip = L("Path to the Python interpreter (inside its virtual environment) used to run "
+                     "the external cff_slicer tool that slices CFF-enabled objects. Defaults to a "
+                     "known, fixed location (a symlink); override only if your cff_slicer checkout "
+                     "lives somewhere else.");
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionString(cff_slicer_default_home_path("/.venv/bin/python")));
+
+    def = this->add("cff_slicer_repo_path", coString);
+    def->label = L("CFF slicer repository path");
+    def->category = L("CFF");
+    def->tooltip = L("Path to the root of the cff_slicer repository (the parent directory of the "
+                     "cff_slicer Python package). Required because cff_slicer is not pip-installed "
+                     "and must be run as 'python -m cff_slicer.cli' from this location. Defaults to "
+                     "a known, fixed location (a symlink); override only if your cff_slicer checkout "
+                     "lives somewhere else.");
+    def->mode = comExpert;
+    def->set_default_value(new ConfigOptionString(cff_slicer_default_home_path("")));
+    /* CFF END */
 
     def = this->add("spiral_vase", coBool);
     def->label = L("Spiral vase");
@@ -5488,6 +5531,14 @@ double min_object_distance(const ConfigBase &cfg)
 
 void DynamicPrintConfig::normalize_fdm()
 {
+    // Every object is currently handed off whole to the external CFF slicer (see
+    // CffExternalSlicer.hpp), which requires sequential printing. Force it on
+    // unconditionally rather than erroring in Print::validate() -- there is currently no
+    // supported way to disable this, so don't make the user hunt down why their project
+    // (or an old preset/3MF) won't slice.
+    if (this->has("complete_objects"))
+        this->set_key_value("complete_objects", new ConfigOptionBool(true));
+
     if (this->has("extruder")) {
         int extruder = this->option("extruder")->getInt();
         this->erase("extruder");
