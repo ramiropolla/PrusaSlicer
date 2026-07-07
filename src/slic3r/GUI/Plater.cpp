@@ -7733,7 +7733,7 @@ void Plater::act_with_user_account()
         else {
             p->user_account->do_login();
             if (!wxGetApp().app_config->has("show_login_button"))
-                wxGetApp().app_config->set("show_login_button", "1");
+                wxGetApp().app_config->set("show_login_button", "0");
         }
     }
 }
