@@ -31,6 +31,8 @@ set(SLIC3R_GUI_SOURCES
     GUI/WebViewDialog.hpp
     GUI/WebViewPanel.cpp
     GUI/WebViewPanel.hpp
+    GUI/CffStreamlitServer.cpp
+    GUI/CffStreamlitServer.hpp
     GUI/ConnectRequestHandler.cpp
     GUI/ConnectRequestHandler.hpp
     GUI/WebView.cpp

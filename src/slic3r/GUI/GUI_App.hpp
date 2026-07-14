@@ -57,6 +57,7 @@ class ObjectLayers;
 class Plater;
 class NotificationManager;
 class Downloader;
+class CffStreamlitServer;
 struct GUI_InitParams;
 class GalleryDialog;
 class PresetArchiveDatabase;
@@ -190,6 +191,7 @@ private:
     std::unique_ptr<AppUpdater>                     m_app_updater;
     std::unique_ptr<wxSingleInstanceChecker>        m_single_instance_checker;
     std::unique_ptr<Downloader>                     m_downloader;
+    std::unique_ptr<CffStreamlitServer>             m_cff_streamlit_server;
     
     std::string m_instance_hash_string;
 	size_t m_instance_hash_int;
@@ -199,6 +201,7 @@ private:
 
 public:
     bool            OnInit() override;
+    int             OnExit() override;
     bool            initialized() const { return m_initialized; }
 
     explicit GUI_App(EAppMode mode = EAppMode::Editor);
@@ -351,6 +354,7 @@ public:
     NotificationManager* notification_manager();
     GalleryDialog *      gallery_dialog();
     Downloader*          downloader();
+    CffStreamlitServer*  cff_streamlit_server() { return m_cff_streamlit_server.get(); }
 
     // Parameters extracted from the command line to be passed to GUI after initialization.
     GUI_InitParams* init_params { nullptr };

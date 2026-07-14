@@ -16,9 +16,13 @@
 #include <boost/process.hpp>
 
 #include <algorithm>
+#include <atomic>
+#include <chrono>
 #include <cmath>
 #include <memory>
+#include <mutex>
 #include <sstream>
+#include <system_error>
 #include <thread>
 
 namespace process = boost::process;
@@ -72,6 +76,21 @@ fs::path make_scratch_dir()
     return dir;
 }
 
+// Lands the run DB inside cff_slicer's own output/runs/<label>/slicing.sqlite tree so its
+// Streamlit viewers' discover_run_db_files() (which globs output/runs/*/slicing.sqlite,
+// sorted by mtime) picks it up as the default/most-recent run automatically. This folder
+// is reused/overwritten on every Prusa-triggered slice (single-run history only, see
+// CFF_ORION_TAB_PLAN.md decision 5).
+fs::path make_run_db_path(const fs::path &repo_path)
+{
+    fs::path dir = repo_path / "output" / "runs" / "prusa";
+    boost::system::error_code ec;
+    fs::create_directories(dir, ec);
+    if (ec)
+        throw Slic3r::RuntimeError(Slic3r::format(_u8L("Failed creating the CFF slicer run-output directory %1%: %2%"), dir.string(), ec.message()));
+    return dir / "slicing.sqlite";
+}
+
 std::string read_file(const fs::path &path)
 {
     boost::nowide::ifstream ifs(path.string(), std::ios::binary);
@@ -101,6 +120,7 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
     const fs::path scratch_dir  = make_scratch_dir();
     const fs::path project_3mf  = scratch_dir / "project.3mf";
     const fs::path out_gcode    = scratch_dir / "out.gcode";
+    const fs::path run_db       = make_run_db_path(repo_path);
 
     {
         // store_3mf() may repair/modify the model it is given (see Format/3mf.hpp), so
@@ -113,13 +133,14 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
     print.set_status(0, _u8L("CFF slicer: starting"));
 
     BOOST_LOG_TRIVIAL(info) << "Running external CFF slicer: " << python_path << " -m cff_slicer.cli "
-        << project_3mf.string() << " --gcode " << out_gcode.string() << " (cwd " << repo_path << ")";
+        << project_3mf.string() << " --gcode " << out_gcode.string() << " --db " << run_db.string()
+        << " (cwd " << repo_path << ")";
 
     process::ipstream out_stream, err_stream;
     std::unique_ptr<process::child> child;
     try {
         child = std::make_unique<process::child>(
-            python_path, "-m", "cff_slicer.cli", project_3mf.string(), "--gcode", out_gcode.string(),
+            python_path, "-m", "cff_slicer.cli", project_3mf.string(), "--gcode", out_gcode.string(), "--db", run_db.string(),
             process::start_dir(repo_path),
             process::std_out > out_stream,
             process::std_err > err_stream);
@@ -139,6 +160,24 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
         }
     });
 
+    // Guards every operation on *child: terminate() and wait() both ultimately call
+    // waitpid() on the child's pid, and doing that from two threads at once is a race.
+    // The mutex forces one to fully finish (including the reap) before the other touches
+    // the child at all.
+    std::mutex      child_mutex;
+    std::atomic<bool> child_done { false };
+    std::thread canceler([&child, &print, &child_mutex, &child_done]() {
+        while (! child_done.load(std::memory_order_acquire)) {
+            if (print.canceled()) {
+                std::lock_guard<std::mutex> lock(child_mutex);
+                std::error_code ec;
+                child->terminate(ec); // SIGKILL on POSIX; cli.py needs no graceful shutdown.
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        }
+    });
+
     ProgressParser progress(print);
     {
         std::string line;
@@ -146,8 +185,23 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
             progress.feed_line(line);
     }
 
-    child->wait();
+    std::error_code wait_ec;
+    {
+        std::lock_guard<std::mutex> lock(child_mutex);
+        child->wait(wait_ec);
+    }
     stderr_reader.join();
+    child_done.store(true, std::memory_order_release);
+    canceler.join();
+
+    // A cancel may have raced the child's own natural exit; either way, report it as a
+    // graceful cancel, not as a slicing failure, regardless of the resulting exit code.
+    if (print.canceled())
+        throw Slic3r::CanceledException();
+
+    if (wait_ec)
+        throw Slic3r::RuntimeError(Slic3r::format(_u8L("Failed waiting for the external CFF slicer process: %1%"), wait_ec.message()));
+
     const int exit_code = child->exit_code();
     if (exit_code != 0) {
         const std::string msg = stderr_text.empty()

@@ -10,6 +10,7 @@
 #include "slic3r/GUI/WebViewPlatformUtils.hpp"
 #include "slic3r/GUI/MsgDialog.hpp"
 #include "slic3r/GUI/Field.hpp"
+#include "slic3r/GUI/CffStreamlitServer.hpp"
 #include "slic3r/Utils/Http.hpp"
 #include "libslic3r/AppConfig.hpp"
 #include "libslic3r/Config.hpp"
@@ -1818,8 +1819,25 @@ void PrintablesWebViewPanel::hide_loading_overlay()
 }
 
 
+namespace {
+// Port 0 only happens if CffStreamlitServer::reserve_port() itself failed (see its
+// comments) -- an extreme edge case. Falling back to a fixed port here is just a
+// last-resort label so the URL stays well-formed; the tab will show a connection error
+// either way since nothing is actually listening on it in that case.
+wxString orion_webview_url()
+{
+    const CffStreamlitServer *server = wxGetApp().cff_streamlit_server();
+    const int port = (server != nullptr && server->port() != 0) ? server->port() : 8080;
+    // "orion_embed", not "embed": Streamlit reserves "embed"/"embed_options" for its own
+    // native iframe-embedding feature and strips them from st.query_params before
+    // navigation.py's own embed-mode check ever sees them. Must match
+    // cff_slicer/ui/navigation.py's EMBED_QUERY_PARAM exactly.
+    return wxString::Format(L"http://localhost:%d/?orion_embed=orion", port);
+}
+} // namespace
+
 OrionWebViewPanel::OrionWebViewPanel(wxWindow* parent)
-    : WebViewPanel(parent, L"http://localhost:8080", {"ExternalApp"}, "other_loading", "other_error", false)
+    : WebViewPanel(parent, orion_webview_url(), {"ExternalApp"}, "other_loading", "other_error", false)
 {
 }
 

@@ -99,6 +99,7 @@
 #include "DesktopIntegrationDialog.hpp"
 #include "SendSystemInfoDialog.hpp"
 #include "Downloader.hpp"
+#include "CffStreamlitServer.hpp"
 #include "PhysicalPrinterDialog.hpp"
 #include "WifiConfigDialog.hpp"
 #include "UserAccount.hpp"
@@ -1236,6 +1237,13 @@ bool GUI_App::OnInit()
     }
 }
 
+int GUI_App::OnExit()
+{
+    if (m_cff_streamlit_server)
+        m_cff_streamlit_server->stop();
+    return wxApp::OnExit();
+}
+
 void GUI_App::check_and_update_searcher(ConfigOptionMode mode /*= comExpert*/)
 {
     std::vector<Search::InputInfo> search_inputs{};
@@ -1594,6 +1602,16 @@ bool GUI_App::on_init_inner()
     if (!delayed_error_load_presets.empty())
         show_error(nullptr, delayed_error_load_presets);
 
+    if (is_editor()) {
+        // Reserve the CFF Orion Streamlit server's port before MainFrame (and the
+        // OrionWebViewPanel it creates in editor mode) is constructed below, so that
+        // panel's constructor can build its URL from wxGetApp().cff_streamlit_server()
+        // ->port() immediately -- the server itself isn't actually spawned until later,
+        // once the print preset config it needs has been loaded (see below).
+        m_cff_streamlit_server = std::make_unique<CffStreamlitServer>();
+        m_cff_streamlit_server->reserve_port();
+    }
+
     mainframe = new MainFrame(get_app_font_pt_size(app_config));
     // hide settings tabs after first Layout
     if (is_editor())
@@ -1641,6 +1659,14 @@ bool GUI_App::on_init_inner()
         update_mode(); // update view mode after fix of the object_list size
 
     show_printer_webview_tab();
+
+    if (m_cff_streamlit_server)
+        // The Orion tab (OrionWebViewPanel, only created in editor mode -- see
+        // MainFrame::create_preset_tabs()) already points at this server's reserved port
+        // (see reserve_port() above); start it now, with the print preset config fully
+        // loaded, so it's ready by the time the user opens that tab. Never blocks/fails
+        // startup -- see CffStreamlitServer::start().
+        m_cff_streamlit_server->start();
 
 #ifdef _WIN32
     mainframe->update_title(); // To ensure taskbar icons is updated.
