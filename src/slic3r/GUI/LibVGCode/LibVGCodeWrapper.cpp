@@ -72,6 +72,8 @@ Slic3r::GCodeExtrusionRole convert(EGCodeExtrusionRole role)
     case EGCodeExtrusionRole::Perimeter:                { return Slic3r::GCodeExtrusionRole::Perimeter; }
     case EGCodeExtrusionRole::ExternalPerimeter:        { return Slic3r::GCodeExtrusionRole::ExternalPerimeter; }
     case EGCodeExtrusionRole::OverhangPerimeter:        { return Slic3r::GCodeExtrusionRole::OverhangPerimeter; }
+    case EGCodeExtrusionRole::CFFPerimeter:             { return Slic3r::GCodeExtrusionRole::CFFPerimeter; }
+    case EGCodeExtrusionRole::CFFInfill:                { return Slic3r::GCodeExtrusionRole::CFFInfill; }
     case EGCodeExtrusionRole::InternalInfill:           { return Slic3r::GCodeExtrusionRole::InternalInfill; }
     case EGCodeExtrusionRole::SolidInfill:              { return Slic3r::GCodeExtrusionRole::SolidInfill; }
     case EGCodeExtrusionRole::TopSolidInfill:           { return Slic3r::GCodeExtrusionRole::TopSolidInfill; }
@@ -95,6 +97,8 @@ EGCodeExtrusionRole convert(Slic3r::GCodeExtrusionRole role)
     case Slic3r::GCodeExtrusionRole::Perimeter:                { return EGCodeExtrusionRole::Perimeter; }
     case Slic3r::GCodeExtrusionRole::ExternalPerimeter:        { return EGCodeExtrusionRole::ExternalPerimeter; }
     case Slic3r::GCodeExtrusionRole::OverhangPerimeter:        { return EGCodeExtrusionRole::OverhangPerimeter; }
+    case Slic3r::GCodeExtrusionRole::CFFPerimeter:             { return EGCodeExtrusionRole::CFFPerimeter; }
+    case Slic3r::GCodeExtrusionRole::CFFInfill:                { return EGCodeExtrusionRole::CFFInfill; }
     case Slic3r::GCodeExtrusionRole::InternalInfill:           { return EGCodeExtrusionRole::InternalInfill; }
     case Slic3r::GCodeExtrusionRole::SolidInfill:              { return EGCodeExtrusionRole::SolidInfill; }
     case Slic3r::GCodeExtrusionRole::TopSolidInfill:           { return EGCodeExtrusionRole::TopSolidInfill; }

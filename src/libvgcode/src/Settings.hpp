@@ -51,6 +51,8 @@ struct Settings
 				true, // Perimeter
 				true, // ExternalPerimeter
 				true, // OverhangPerimeter
+				true, // CFFPerimeter
+				true, // CFFInfill
 				true, // InternalInfill
                 true, // SolidInfill
 				true, // TopSolidInfill

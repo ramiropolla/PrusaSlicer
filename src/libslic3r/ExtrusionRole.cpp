@@ -43,6 +43,8 @@ std::string gcode_extrusion_role_to_string(GCodeExtrusionRole role)
         case GCodeExtrusionRole::Perimeter                    : return L("Perimeter");
         case GCodeExtrusionRole::ExternalPerimeter            : return L("External perimeter");
         case GCodeExtrusionRole::OverhangPerimeter            : return L("Overhang perimeter");
+        case GCodeExtrusionRole::CFFPerimeter                 : return L("CFF perimeter");
+        case GCodeExtrusionRole::CFFInfill                    : return L("CFF infill");
         case GCodeExtrusionRole::InternalInfill               : return L("Internal infill");
         case GCodeExtrusionRole::SolidInfill                  : return L("Solid infill");
         case GCodeExtrusionRole::TopSolidInfill               : return L("Top solid infill");
@@ -67,6 +69,10 @@ GCodeExtrusionRole string_to_gcode_extrusion_role(const std::string_view role)
         return GCodeExtrusionRole::ExternalPerimeter;
     else if (role == L("Overhang perimeter"))
         return GCodeExtrusionRole::OverhangPerimeter;
+    else if (role == L("CFF perimeter"))
+        return GCodeExtrusionRole::CFFPerimeter;
+    else if (role == L("CFF infill"))
+        return GCodeExtrusionRole::CFFInfill;
     else if (role == L("Internal infill"))
         return GCodeExtrusionRole::InternalInfill;
     else if (role == L("Solid infill"))

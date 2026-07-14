@@ -285,6 +285,8 @@ static const std::array<Color, size_t(EGCodeExtrusionRole::COUNT)> DEFAULT_EXTRU
     { 255, 230,  77 }, // Perimeter
     { 255, 125,  56 }, // ExternalPerimeter
     {  31,  31, 255 }, // OverhangPerimeter
+    { 192, 192, 192 }, // CFFPerimeter // TODO fix color
+    {  92,  92,  92 }, // CFFInfill
     { 176,  48,  41 }, // InternalInfill
     { 150,  84, 204 }, // SolidInfill
     { 240,  64,  64 }, // TopSolidInfill
