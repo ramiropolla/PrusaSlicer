@@ -664,6 +664,13 @@ public:
     bool                is_step_done(PrintObjectStep step) const;
     // Returns true if the last step was finished with success.
     bool                finished() const override { return this->is_step_done(psGCodeExport); }
+    // Marks just the G-code export step as needing to run again, without touching
+    // upstream geometry (perimeters/infill/supports) -- used when something outside
+    // PrusaSlicer's own tracked config affects G-code export, e.g. the external CFF
+    // slicer handoff in GCode.cpp/CffExternalSlicer.cpp, whose Orion-tab-only
+    // settings live entirely outside this Print's config and so are invisible to
+    // apply()'s usual diff (see CFF_REVIEW_FOLLOWUP_PLAN.md item 6).
+    bool                invalidate_gcode_export_step() { return this->invalidate_step(psGCodeExport); }
 
     bool                has_infinite_skirt() const;
     bool                has_skirt() const;
