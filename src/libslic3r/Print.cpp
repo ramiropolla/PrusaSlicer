@@ -923,6 +923,15 @@ void Print::process()
 
     BOOST_LOG_TRIVIAL(info) << "Starting the slicing process." << log_memory_info();
 
+    // Every object is externally sliced by cff_slicer whenever complete_objects is on (see
+    // GCode.cpp's complete_objects export loop and CffExternalSlicer.hpp) -- and that external
+    // slicer only reads the raw model + config, nothing the native pipeline below computes, so
+    // start it now rather than waiting for that pipeline to finish first. The two run
+    // concurrently instead of sequentially, cutting wall-clock slicing time for large models
+    // without changing what either one computes (CFF_REVIEW_FOLLOWUP_PLAN.md item 8).
+    if (m_config.complete_objects.value)
+        m_cff_external_slicing_jobs.start_all(*this);
+
     tbb::parallel_for(tbb::blocked_range<size_t>(0, m_objects.size(), 1), [this](const tbb::blocked_range<size_t> &range) {
         for (size_t idx = range.begin(); idx < range.end(); ++idx) {
             m_objects[idx]->make_perimeters();

@@ -530,7 +530,62 @@ something to fold in here silently.
 
 ---
 
-## 8. Eliminate the wasted native computation behind the CFF splice (Effort: hardest, architecturally sensitive)
+## 8. Eliminate the wasted native computation behind the CFF splice (Effort: hardest, architecturally sensitive) — DONE (pivoted design)
+
+**Implemented, but not as originally sketched.** The design pass this item called for
+surfaced two findings that changed the approach before any code was written:
+
+1. **"First-layer-only" is a much bigger, riskier change than it first looked.**
+   `ToolOrdering` isn't the only consumer of `Print::process()`'s real per-layer geometry:
+   `Print::_make_skirt()`/`make_brim()` and `finalize_first_layer_convex_hull()` derive the
+   object's footprint from real first-layer extrusion data, and
+   `ConflictChecker::find_inter_of_lines_in_diff_objs()` (sequential-print collision
+   detection, relevant once a wipe tower + multiple objects are involved) walks *every*
+   layer's real extrusion paths. Deeper still, `make_perimeters()`/`infill()` themselves
+   have real inter-layer dependencies (extra-perimeters comparison against layer+1,
+   `bridge_over_infill()`/`combine_infill()` merging data across several adjacent layers,
+   overhang calculation looking at the layer below) — restricting real computation to a
+   sparse first+last-layer subset would mean rewriting the internals of several
+   tightly-coupled algorithms to tolerate gaps, not just narrowing a loop range.
+2. **The two computations have no actual data dependency.** `run_cff_external_slicer()`
+   (`CffExternalSlicer.cpp:154-168`) only reads `print.config()`, `print.full_print_config()`,
+   and `print.model()` (the raw mesh) — never anything `make_perimeters()`/`infill()`/
+   `generate_support_material()` produce. They only run sequentially today because of code
+   structure (`Print::process()` runs first, `GCode.cpp`'s export loop runs after), not
+   because either one needs the other's output.
+
+Given (1), pursuing "skip the native pipeline" (in any form, including full removal, which
+would additionally require substitute data sources for all four consumers above) was
+confirmed to be the larger, riskier redesign the plan's original effort rating already
+warned about. Given (2), a much smaller and strictly safer lever was available instead:
+**run the two computations concurrently rather than sequentially.** This doesn't reduce
+total CPU work, but for large models should cut wall-clock slicing time substantially (the
+two overlap instead of running back-to-back) — the actual user-facing complaint — without
+touching one line of the native pipeline's internals.
+
+**What shipped**: `CffExternalSlicingJobs` (new class in `CffExternalSlicer.hpp`/`.cpp`)
+starts `run_cff_external_slicer()` for every object in a `std::async` as the very first
+thing `Print::process()` does (`Print.cpp`, gated on `config().complete_objects`, which is
+always on in this fork), storing each as a `std::shared_future<std::string>`. `GCode.cpp`'s
+splice point (`GCode.cpp:1351`, was `file.writeln(run_cff_external_slicer(print, object))`)
+now calls the new `Print::cff_external_slicer_result(object)`, which waits on/returns the
+already-in-flight (by then likely already-finished) result instead of launching fresh — with
+a synchronous fallback if no job was pre-started for that object. Cancellation, progress
+reporting, and error propagation are unchanged: each job's own existing cancel-watcher/
+progress-parser machinery (`CffExternalSlicer.cpp`) is untouched, just started earlier.
+
+**Verified with a real GUI run** (Xvfb `:77`): rebuilt, launched PrusaSlicer, loaded
+`benchy.3mf`, clicked Slice Now, and confirmed via `ps` that the `cff_slicer.cli` subprocess
+was already running within ~100ms of the click (concurrently with the native pipeline, not
+after it) across two separate runs. The resulting sliced output (feature-type legend,
+per-role time/percentage breakdown) was byte-for-byte identical to the pre-change baseline
+across three separate slices — no correctness regression, no crashes, no "No extrusions were
+generated" errors.
+
+**Files touched**: `src/libslic3r/GCode/CffExternalSlicer.hpp`/`.cpp` (new
+`CffExternalSlicingJobs` class), `src/libslic3r/Print.hpp`/`.cpp` (start the jobs at the top
+of `process()`, new `cff_external_slicer_result()` accessor), `src/libslic3r/GCode.cpp`
+(splice point now calls the accessor instead of `run_cff_external_slicer()` directly).
 
 Separate, harder follow-up to item 7 — do not bundle with it. Item 7 only hides
 the misleading *display*; this item removes the underlying inefficiency it's
@@ -656,7 +711,7 @@ not being replaced, just supplemented) unless the user says otherwise.
 | 5 | Options audit + unused-options log | medium–large | audit complete, multi-file fix + new feature |
 | 6 | Slice Now dirty-tracking for Orion changes | medium–large | new cross-process mechanism |
 | 7 | Misleading temporary G-code preview (display only) | hard | **done** — turned out to be a small, contained fix once root-caused |
-| 8 | Eliminate wasted native computation behind the CFF splice | hardest | root-caused; needs its own design pass, not scoped yet |
+| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky |
 | 9 | GitHub Actions Windows build workflows | small–medium | moved to last per explicit instruction; needs live trial-and-error |
 
 Nothing above has been implemented. Suggested execution order matches the table

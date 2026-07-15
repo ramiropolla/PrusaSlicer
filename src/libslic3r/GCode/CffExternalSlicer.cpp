@@ -278,4 +278,23 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
     return gcode;
 }
 
+void CffExternalSlicingJobs::start_all(Print &print)
+{
+    // Clearing first (rather than assuming this is only ever called once) makes this safe
+    // to call again for a new slicing cycle: destroying a std::shared_future whose shared
+    // state came from an std::launch::async call blocks until that task finishes, so this
+    // naturally waits out any job left over from a prior, since-abandoned cycle before
+    // starting the new one.
+    m_futures.clear();
+    for (const PrintObject *object : print.objects())
+        m_futures.emplace(object, std::shared_future<std::string>(
+            std::async(std::launch::async, run_cff_external_slicer, std::ref(print), std::cref(*object))));
+}
+
+std::string CffExternalSlicingJobs::get_result(Print &print, const PrintObject &object)
+{
+    auto it = m_futures.find(&object);
+    return it == m_futures.end() ? run_cff_external_slicer(print, object) : it->second.get();
+}
+
 } // namespace Slic3r
