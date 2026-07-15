@@ -53,6 +53,12 @@ public:
         } else if (boost::starts_with(line, "STEP ")) {
             m_message = line.substr(5);
             report();
+        } else if (! line.empty()) {
+            // Not part of the PROGRESS/STEP protocol (e.g. cli.py's final summary,
+            // slicing_runner_impl.py's own diagnostic prints) - only visible with
+            // verbose logging enabled (SLIC3R_LOGLEVEL / --loglevel), see item 2 of
+            // CFF_REVIEW_FOLLOWUP_PLAN.md.
+            BOOST_LOG_TRIVIAL(debug) << "CFF slicer stdout: " << line;
         }
     }
 
@@ -210,6 +216,11 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
         BOOST_LOG_TRIVIAL(error) << msg;
         throw Slic3r::RuntimeError(msg);
     }
+
+    // On success, stderr is normally empty, but log it (verbose-only) rather than
+    // silently discarding it - cff_slicer may print non-fatal warnings there.
+    if (! stderr_text.empty())
+        BOOST_LOG_TRIVIAL(debug) << "CFF slicer stderr:\n" << stderr_text;
 
     if (! fs::exists(out_gcode))
         throw Slic3r::RuntimeError(Slic3r::format(

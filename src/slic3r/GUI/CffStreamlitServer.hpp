@@ -53,8 +53,13 @@ public:
     void stop();
 
 private:
+    // Owns the stdout/stderr capture pipes and their reader threads (see .cpp) -- kept out
+    // of this header so it doesn't need to include the full <boost/process.hpp>/<thread>.
+    struct Io;
+
     int m_port{ 0 };
     std::unique_ptr<boost::process::child> m_child;
+    std::unique_ptr<Io> m_io;
 };
 
 }} // namespace Slic3r::GUI

@@ -15,6 +15,7 @@
 #include <chrono>
 #include <string>
 #include <system_error>
+#include <thread>
 
 #ifndef _WIN32
 #include <csignal>
@@ -27,7 +28,27 @@ namespace Slic3r { namespace GUI {
 
 namespace {
 namespace fs = boost::filesystem;
+
+// Reads one child stream line-by-line, logging each line at debug level, until the stream
+// closes (child exits or is killed). Only visible with verbose logging enabled
+// (SLIC3R_LOGLEVEL / --loglevel) -- see item 2 of CFF_REVIEW_FOLLOWUP_PLAN.md.
+void log_stream_lines(process::ipstream &stream, const char *label)
+{
+    std::string line;
+    while (std::getline(stream, line))
+        BOOST_LOG_TRIVIAL(debug) << label << ": " << line;
+}
+
 } // namespace
+
+// Two pipes + two reader threads for the long-lived server's stdout/stderr. Kept as a
+// separate struct (rather than direct members) so CffStreamlitServer.hpp doesn't need to
+// include the full <boost/process.hpp>/<thread>.
+struct CffStreamlitServer::Io
+{
+    process::ipstream out_stream, err_stream;
+    std::thread       stdout_reader, stderr_reader;
+};
 
 CffStreamlitServer::CffStreamlitServer() = default;
 
@@ -93,17 +114,25 @@ void CffStreamlitServer::start()
     BOOST_LOG_TRIVIAL(info) << "Starting the CFF Orion Streamlit server: " << python_path
         << " -m streamlit run streamlit_app.py --server.port " << port_str << " --server.headless true (cwd " << repo_path << ")";
 
+    m_io = std::make_unique<Io>();
     try {
         m_child = std::make_unique<process::child>(
             python_path, "-m", "streamlit", "run", "streamlit_app.py",
             "--server.port", port_str, "--server.headless", "true",
-            process::start_dir(repo_path));
+            process::start_dir(repo_path),
+            process::std_out > m_io->out_stream,
+            process::std_err > m_io->err_stream);
     } catch (const std::exception &ex) {
         // Must never fail/block PrusaSlicer startup: log and continue, the Orion tab will
         // just show a connection error (see CFF_ORION_TAB_PLAN.md Phase 4).
         BOOST_LOG_TRIVIAL(warning) << "Failed launching the CFF Orion Streamlit server (" << python_path << "): " << ex.what();
         m_child.reset();
+        m_io.reset();
+        return;
     }
+
+    m_io->stdout_reader = std::thread(log_stream_lines, std::ref(m_io->out_stream), "CFF Orion Streamlit stdout");
+    m_io->stderr_reader = std::thread(log_stream_lines, std::ref(m_io->err_stream), "CFF Orion Streamlit stderr");
 }
 
 void CffStreamlitServer::stop()
@@ -128,6 +157,16 @@ void CffStreamlitServer::stop()
 #endif
     }
     m_child.reset();
+
+    if (m_io) {
+        // The reader threads exit on their own once the child's stdout/stderr pipes close
+        // (which happens as part of process exit above), so this just reaps them.
+        if (m_io->stdout_reader.joinable())
+            m_io->stdout_reader.join();
+        if (m_io->stderr_reader.joinable())
+            m_io->stderr_reader.join();
+        m_io.reset();
+    }
 }
 
 }} // namespace Slic3r::GUI
