@@ -730,6 +730,60 @@ Final sliced output unchanged.
 `_emit_layer_step()`/new `_emit_layer_notice()`, both code paths),
 `tests/test_part_placement_timing_breakdown.py` (new-format cases added alongside the old ones).
 
+### 8f. Follow-up: counter before "Step n/total" — DONE
+
+Per user request: put the layer counter *first*, then `Step n/total`, then the stage name —
+`stage_msg()` (`slicing_runner_support.py`) reordered from `Step 3/5 |  16/320 | Layer planning`
+(8e) to ` 16/320 | Step 3/5 | Layer planning`. Purely a mechanical reorder, no other change to
+spacing/padding/wording. Updated `_normalize_slice_step_label()` (`ui/pages/part_placement.py`)
+to recognize this new shape too (a `|`-segment matching exactly `Step \d+/\d+` now signals
+"current format, take the last segment as the stage name") — added alongside the older
+recognized shapes rather than replacing them, so already-recorded runs in any prior format still
+parse. Fixed the one test assertion this reorder broke (`test_slicing_progress_steps.py`); added
+new-format cases to `test_part_placement_timing_breakdown.py`.
+
+**Files touched**: cff_slicer — `cff_slicer/slicing_runner_support.py` (`stage_msg()`),
+`cff_slicer/ui/pages/part_placement.py` (`_normalize_slice_step_label()`),
+`tests/test_slicing_progress_steps.py`, `tests/test_part_placement_timing_breakdown.py`.
+
+### 8g. Real bug found and fixed: reslicing restarted the CFF subprocess from scratch every time — DONE
+
+While investigating a related report (Preview stuck showing shells after slicing finished for a
+larger project, until switching to the 3D editor tab and back — which itself triggered a visible
+reslice), found a genuine defect in item 8's own concurrency mechanism, independent of whether
+that exact symptom was reproduced: `Print::process()`'s call to
+`m_cff_external_slicing_jobs.start_all(*this)` (added by item 8, `Print.cpp`) had no gate at all
+— unlike every other stage in `process()`, which checks `set_started()`/`is_step_done()` before
+redoing work. `Plater`'s Preview-tab-entry code calls `reslice()` unconditionally whenever
+`is_sliceable()` holds (which is true even for an already-`finished` print — confirmed by reading
+`is_sliceable()` in `MultipleBeds.cpp`, it only excludes `empty`/`invalid`/`outside`), and
+`BackgroundSlicingProcess::process_fff()` always calls `Print::process()` then
+`Print::export_gcode()` unconditionally too. So *any* incidental reslice trigger (a tab switch,
+not just a real config change) restarted the entire external-slicer subprocess from scratch,
+discarding whatever it had already produced — for a large/slow model this is a long, wasted
+re-run, and while it's in flight `gcode_preview_data_valid` is genuinely false again, so item 7's
+fix correctly (if confusingly, from the user's perspective) shows shells until it finishes.
+
+**Fix**: gate the call on `! this->is_step_done(psGCodeExport)` (`Print.cpp`), mirroring how
+`psWipeTower`/`psSkirtBrim`/etc. already guard themselves. When nothing has actually changed,
+`psGCodeExport` is still marked done from the previous successful cycle, so `start_all()` (and
+its `m_futures.clear()`) is skipped — the old, already-completed `shared_future`s stay in the
+map, and `export_gcode()`'s later `.get()` calls return the cached result instantly instead of
+re-running the subprocess. When something real invalidates `psGCodeExport` (a genuine config/
+model change, or item 6's Orion-settings-change watcher), the gate opens and a fresh run starts
+normally.
+
+**Verified live**: rebuilt, sliced `Shape-Box.3mf` (a much larger/denser project than the
+`benchy` used in earlier verification passes) via Xvfb, confirmed the completed Preview showed
+real toolpaths, then switched to the 3D editor tab and back to Preview — no `cff_slicer.cli`
+process reappeared and the Preview kept showing the already-computed result immediately, with
+the final legend/timing unchanged. Not able to reproduce the originally-reported "stuck on
+shells" symptom itself in this sandboxed environment despite several attempts matching the
+described steps, so this fix addresses a confirmed, real defect in the same area rather than a
+verified fix of that exact report — worth the user re-checking on their end.
+
+**Files touched**: `src/libslic3r/Print.cpp` (one added condition).
+
 ---
 
 ## 9. GitHub Actions Windows build workflows (Effort: small–medium in isolation, moved to last)
@@ -810,7 +864,7 @@ not being replaced, just supplemented) unless the user says otherwise.
 | 5 | Options audit + unused-options log | medium–large | audit complete, multi-file fix + new feature |
 | 6 | Slice Now dirty-tracking for Orion changes | medium–large | new cross-process mechanism |
 | 7 | Misleading temporary G-code preview (display only) | hard | **done** — turned out to be a small, contained fix once root-caused |
-| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky; 8b fixed the progress-bar race the concurrency exposed |
+| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky; 8b fixed the progress-bar race the concurrency exposed; 8c-8f simplified/reordered the progress text; 8g fixed a real redundant-reslice bug the concurrency change introduced |
 | 9 | GitHub Actions Windows build workflows | small–medium | moved to last per explicit instruction; needs live trial-and-error |
 
 Nothing above has been implemented. Suggested execution order matches the table

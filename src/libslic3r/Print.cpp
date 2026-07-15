@@ -929,7 +929,12 @@ void Print::process()
     // start it now rather than waiting for that pipeline to finish first. The two run
     // concurrently instead of sequentially, cutting wall-clock slicing time for large models
     // without changing what either one computes (CFF_REVIEW_FOLLOWUP_PLAN.md item 8).
-    if (m_config.complete_objects.value)
+    // Gated on psGCodeExport not already being done, exactly like every other stage below
+    // guards itself via set_started()/is_step_done() -- process() runs again on every
+    // reslice (e.g. simply switching to the Preview tab re-triggers it), and without this
+    // check the whole external-slicer subprocess would restart from scratch every time even
+    // when nothing actually changed, discarding whatever it already produced.
+    if (m_config.complete_objects.value && ! this->is_step_done(psGCodeExport))
         m_cff_external_slicing_jobs.start_all(*this);
 
     tbb::parallel_for(tbb::blocked_range<size_t>(0, m_objects.size(), 1), [this](const tbb::blocked_range<size_t> &range) {
