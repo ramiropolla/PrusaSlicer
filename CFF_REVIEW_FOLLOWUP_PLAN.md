@@ -689,6 +689,47 @@ the same place regardless of which stage's name follows them. Final sliced outpu
 (`_normalize_slice_step_label()`), `tests/test_slicing_progress_steps.py`,
 `tests/test_part_placement_timing_breakdown.py`.
 
+### 8e. Follow-up: fixed-width counters, no "L" prefix, drop "done" — DONE
+
+Per user feedback on 8d's result: why is the counter sometimes prefixed with `L` and sometimes
+not, and could the fraction be zero/space-padded to a constant width (`  1/320`, ` 16/320`) with
+"done" dropped as redundant. Root cause of the `L` inconsistency: stage 3 ("Layer planning")
+only ever showed one fraction so needed no disambiguating letter, while stage 5 ("DB write")
+showed *two* fractions on one line (which layer, and how many moves written so far within it)
+and used `L` to tell them apart — that need then leaked into stage 4 ("Clipping") for no reason,
+even though it only ever has one fraction too.
+
+Added `SliceRunRuntime.counted_stage_msg()` (`slicing_runner_support.py`): pads the numerator to
+`len(str(total))` characters and reuses `stage_msg()`. All three per-layer stages now share the
+exact same shape — `Step 3/5 |  16/320 | Layer planning`, `Step 4/5 | 215/320 | Clipping`,
+`Step 5/5 | 215/320 | DB write` — since stage 3's `completed_plans/total_plan_count` and stage
+4/5's `layer_index+1/total_layers` were confirmed to be the same underlying count (one plan per
+layer). Resolved the two-fractions-on-one-line case by dropping DB write's per-move sub-count
+entirely (per-layer progress is what matters for a status bar; per-move-within-a-layer was finer
+detail than needed) — `_emit_db_step()` in `slicing_runner_impl.py` is now argument-free instead
+of taking a `detail` string, in both the parallel and the sequential-fallback code paths
+(`_run_slice_impl` has two near-duplicate per-layer implementations, gated on
+`parallel_planning_enabled`; both needed the same treatment).
+
+The sequential path's `_emit_layer_step(substep)` had the same dual role stage 5 did: most call
+sites just named a routine sub-phase ("Regions", "Supports", "Polymer", ...) now dropped for the
+same reason as 8c's parallel-path "active: ..." tail, but two call sites passed a real one-off
+warning sentence ("Thin cross-section skipped...", "CFF skipped (insufficient room...)...") that
+had to keep being shown. Split it: `_emit_layer_step()` (no argument, routine progress) and a new
+`_emit_layer_notice(message)` (keeps the count prefix, puts the warning text where the stage name
+normally goes) for the two warnings.
+
+**Verified live**: status bar showed `Step 3/5 |  14/320 | Layer planning.` then
+`Step 3/5 |  16/320 | Layer planning.` — no `L`, no "done", numerator right-aligned to `total`'s
+width, position stable as the count climbed. Full non-`orionam` `cff_slicer` test suite run
+(533 passed, same 9 pre-existing unrelated failures confirmed via `git stash` against `HEAD`).
+Final sliced output unchanged.
+
+**Files touched**: cff_slicer — `cff_slicer/slicing_runner_support.py` (`counted_stage_msg()`),
+`cff_slicer/slicing_runner_impl.py` (`_emit_db_step()`/`_emit_clipping_step()`/
+`_emit_layer_step()`/new `_emit_layer_notice()`, both code paths),
+`tests/test_part_placement_timing_breakdown.py` (new-format cases added alongside the old ones).
+
 ---
 
 ## 9. GitHub Actions Windows build workflows (Effort: small–medium in isolation, moved to last)
