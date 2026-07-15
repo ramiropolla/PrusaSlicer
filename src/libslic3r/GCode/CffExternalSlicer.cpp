@@ -63,7 +63,7 @@ public:
     }
 
 private:
-    void report() { m_print.set_status(int(std::lround(m_percent)), _u8L("CFF slicer: ") + m_message); }
+    void report() { m_print.set_status(int(std::lround(m_percent)), m_message); }
 
     Print     &m_print;
     double     m_percent { 0. };
@@ -180,7 +180,7 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
             throw Slic3r::RuntimeError(Slic3r::format(_u8L("Failed writing a temporary 3MF project for CFF external slicing: %1%"), project_3mf.string()));
     }
 
-    print.set_status(0, _u8L("CFF slicer: starting"));
+    print.set_status(0, _u8L("Starting"));
 
     BOOST_LOG_TRIVIAL(info) << "Running external CFF slicer: " << python_path << " -m cff_slicer.cli "
         << project_3mf.string() << " --gcode " << out_gcode.string() << " --db " << run_db.string()
@@ -274,7 +274,7 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
     if (gcode.empty())
         throw Slic3r::RuntimeError(_u8L("External CFF slicer produced an empty G-code file."));
 
-    print.set_status(100, _u8L("CFF slicer: done"));
+    print.set_status(100, _u8L("Done"));
     return gcode;
 }
 

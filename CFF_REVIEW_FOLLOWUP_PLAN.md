@@ -622,7 +622,42 @@ progress very quickly at the end. Re-investigated rather than guessed:
   correctness regression.
 
 **Files touched**: `src/libslic3r/Print.hpp` (`set_native_status()`), `src/libslic3r/Print.cpp`
-(3 call sites), `src/libslic3r/PrintObject.cpp` (7 call sites).
+(3 call sites), `src/libslic3r/PrintObject.cpp` (7 call sites). A follow-up pass (8c) found one
+more native call site this list missed.
+
+### 8c. Follow-up: simplify the now-dominant `cff_slicer` progress text — DONE
+
+With 8b fixed, `cff_slicer`'s own progress became the only thing on the status bar — and its
+"Step 3/5 Layer planning" message could grow long enough (up to 6 concurrent-worker names each
+with a count, e.g. `| active: Regions x2, CFF perimeters/transitions x3, ...`) to wrap to 2
+lines, with the wrap point itself shifting as workers started/stopped. Per user request,
+simplified to just the layer-count fraction (`102/320 done`), always one line, and dropped the
+`"CFF slicer: "` prefix `CffExternalSlicer.cpp` added in front of every message (including its
+own two directly-set ones, now plain `"Starting"`/`"Done"`).
+
+Also found, while testing this, one more native `set_status()` call this plan's 8b pass missed:
+`PrintObject::slice()`'s `"Processing triangulated mesh"` in `PrintObjectSlice.cpp:532` (called
+from `make_perimeters()`, before the "Generating perimeters" call 8b already covered) — routed
+through `set_native_status()` too, same as the other 10.
+
+On the `cff_slicer` side, the per-layer "active worker" tracking (`SliceRunRuntime.
+set_parallel_stage()`/`snapshot_parallel_stage_counts()`/`parallel_stage_by_layer`/
+`parallel_stage_counts`/`parallel_stage_lock`) existed only to feed the now-removed display
+tail, so it was dead weight once `format_parallel_status()` stopped reading it — removed
+entirely rather than left as unused plumbing. The *separate* per-stage timing mechanism used
+for diagnostics (`parallel_stage_totals_s`, feeding `timing_cb`) is untouched, it's unrelated.
+Updated `tests/test_slicing_progress_steps.py` (dropped its now-invalid assertion on the
+removed detail); full `cff_slicer` test file plus the two touched modules' related tests still
+pass.
+
+**Verified live**: captured the status-bar region through a full slice after this change —
+"Step 3/5 Layer planning | N/320 done." on one line throughout, no "CFF slicer:" prefix, no
+wrapping. Final sliced output unchanged.
+
+**Files touched**: PrusaSlicer — `src/libslic3r/GCode/CffExternalSlicer.cpp` (prefix removed),
+`src/libslic3r/PrintObjectSlice.cpp` (missed call site). cff_slicer —
+`cff_slicer/slicing_runner_support.py`, `cff_slicer/slicing_runner_impl.py` (dead
+active-worker-tracking removed), `tests/test_slicing_progress_steps.py`.
 
 ---
 
