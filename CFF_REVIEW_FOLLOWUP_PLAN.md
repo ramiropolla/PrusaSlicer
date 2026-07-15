@@ -587,49 +587,42 @@ generated" errors.
 of `process()`, new `cff_external_slicer_result()` accessor), `src/libslic3r/GCode.cpp`
 (splice point now calls the accessor instead of `run_cff_external_slicer()` directly).
 
-Separate, harder follow-up to item 7 — do not bundle with it. Item 7 only hides
-the misleading *display*; this item removes the underlying inefficiency it's
-hiding: `Print::process()` (`make_perimeters()`/`infill()`/support generation)
-still runs to completion, in full, for every object that's about to be
-externally sliced by `cff_slicer` — its output is computed and then thrown away
-the moment `run_cff_external_slicer()`'s G-code gets spliced in instead (see
-item 7's root-cause writeup for the exact call site). For large models this is a
-real, previously-noted cost: meaningfully longer slice times than necessary,
-doing real geometry work whose result is guaranteed to be discarded.
+### 8b. Follow-up bug the concurrency fix exposed: progress bar races and freezes — DONE
 
-**Why this is hard**: `GCode.cpp`'s tool-ordering setup throws `"No extrusions
-were generated for objects"` if `ToolOrdering` finds no extruder usage anywhere
-in the print. The native pipeline is currently the *only* thing feeding
-`ToolOrdering` real per-layer extrusion data — bypassing `make_perimeters()`/
-`infill()`/supports for an externally-sliced object means `ToolOrdering` needs
-an alternative data source or a tolerant fallback, or that whole check needs to
-learn about externally-sliced objects as a distinct, valid case rather than an
-error condition. This touches core slicing-pipeline control flow shared with the
-native (non-CFF) path — not an isolated module, unlike everything else in this
-plan.
+**Reported by the user after living with 8's fix**: the progress bar/status text jumps
+straight to 90% "Generating G-code.", then appears to fly through the external slicer's own
+progress very quickly at the end. Re-investigated rather than guessed:
 
-**Sketch (needs real design work before implementation, not just a mechanical
-change)**: bypass `make_perimeters()`/`infill()`/support generation for objects
-that will be externally sliced, and fix `ToolOrdering`'s "no extrusions" guard to
-tolerate an externally-sliced object — e.g. synthesize a minimal placeholder
-extruder-usage record for it instead of relying on real native geometry (derived
-from the object's own config: which extruders/tools it's configured to use,
-without actually slicing). Exact mechanism (how `ToolOrdering` learns "this
-object is externally sliced, don't expect native extrusions from it, but here's
-its extruder set anyway") is not decided — this is genuinely the least-scoped
-item in the whole plan.
+- `cff_slicer` already reports fine-grained, real per-layer progress throughout its run
+  (`slicing_runner_impl.py`'s `_emit_progress`/`_emit_step`, e.g. "Step 3/5 Layer planning |
+  102/320 done") — it was never the coarse side of this problem.
+- `NotificationManager::SlicingProgressNotification::set_progress_state()`
+  (`NotificationManager.cpp:1796-1798`) silently **rejects any percentage update lower than
+  the last one shown** — a reasonable anti-regression guard for a single progress source, but
+  fatal once two independent ones share the channel: item 8 made the native pipeline (0-90%)
+  and `cff_slicer`'s own protocol (0-100%, via the *same* `print.set_status()`) run
+  concurrently, so the moment native's climb reaches 90% first (which it does — it's much
+  faster than the external process), *every* one of `cff_slicer`'s own updates below 90% gets
+  silently dropped until its own progress happens to climb past 90% too — which, since that's
+  only the last ~10% of its range, is exactly the "flies through the custom slicer's progress"
+  symptom. Confirmed empirically: captured the status-bar region every second through a full
+  slice before the fix — it was byte-identical (frozen) for the entire ~2-minute run.
+- **Fix**: native per-stage progress (perimeters/infill/supports/skirt-brim/G-code export —
+  `PrintObject.cpp`'s and `Print.cpp`'s `set_status()` calls) is no longer user-meaningful once
+  every object goes through `cff_slicer` instead (same standing fact item 8 already relies on).
+  Added `Print::set_native_status()` (`Print.hpp`), a thin wrapper that no-ops when
+  `complete_objects` is on (always, in this fork) instead of calling `set_status()`; swapped
+  all 8 native call sites in `PrintObject.cpp`/`Print.cpp` to call it instead. `cff_slicer`'s
+  own `print.set_status()` calls (`CffExternalSlicer.cpp`) are untouched and now drive the bar
+  exclusively.
+- **Verified live**: captured the status-bar region every second through a full slice after
+  the fix — showed continuously advancing, real per-layer text ("102/320 done" → "253/320
+  done" → completion) for the entire run instead of a frozen 90% followed by a rushed finish.
+  Final sliced output (legend/timing breakdown) unchanged from every prior run — no
+  correctness regression.
 
-**Recommendation**: explicitly deferred until item 7 is done and the user
-confirms this inefficiency is worth the structural risk — was already flagged in
-`CFF_ORION_TAB_PLAN.md`'s session log as something to "revisit only if it becomes
-a real problem," not attempted yet. Treat this as its own follow-up plan with a
-dedicated design pass (particularly around `ToolOrdering`'s contract and whether
-any other code besides the "no extrusions" throw implicitly assumes every object
-went through the native pipeline) rather than folding it into a quick fix.
-
-**Files**: `src/libslic3r/GCode/GCode.cpp` (tool-ordering setup, `_do_export`),
-`src/libslic3r/Print.cpp`/`PrintObject.cpp` (`Print::process()`'s per-object
-stage dispatch), possibly `src/libslic3r/GCode/ToolOrdering.cpp/.hpp` itself.
+**Files touched**: `src/libslic3r/Print.hpp` (`set_native_status()`), `src/libslic3r/Print.cpp`
+(3 call sites), `src/libslic3r/PrintObject.cpp` (7 call sites).
 
 ---
 
@@ -711,7 +704,7 @@ not being replaced, just supplemented) unless the user says otherwise.
 | 5 | Options audit + unused-options log | medium–large | audit complete, multi-file fix + new feature |
 | 6 | Slice Now dirty-tracking for Orion changes | medium–large | new cross-process mechanism |
 | 7 | Misleading temporary G-code preview (display only) | hard | **done** — turned out to be a small, contained fix once root-caused |
-| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky |
+| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky; 8b fixed the progress-bar race the concurrency exposed |
 | 9 | GitHub Actions Windows build workflows | small–medium | moved to last per explicit instruction; needs live trial-and-error |
 
 Nothing above has been implemented. Suggested execution order matches the table

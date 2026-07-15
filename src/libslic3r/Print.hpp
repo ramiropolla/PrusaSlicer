@@ -748,6 +748,23 @@ public:
     // (non-const) set_status()/canceled().
     std::string                 cff_external_slicer_result(const PrintObject &object) { return m_cff_external_slicing_jobs.get_result(*this, object); }
 
+    // Like set_status(), but for the native per-stage progress reports (perimeters,
+    // infill, supports, skirt/brim, G-code export) that Print/PrintObject's own pipeline
+    // makes as it runs. Every object goes through the external CFF slicer instead once
+    // complete_objects is on (always, in this fork -- see CffExternalSlicingJobs, started
+    // concurrently with this same native pipeline), whose own PROGRESS/STEP protocol
+    // (CffExternalSlicer.cpp) reports real, per-layer progress through this same
+    // set_status() channel. Both funnel into one monotonically-increasing percentage bar
+    // (NotificationManager::SlicingProgressNotification::set_progress_state() rejects any
+    // update lower than the last one shown), so without this gate the native stages'
+    // climb to ~90% would block the external slicer's own 0-100% progress from displaying
+    // at all until it also climbed past 90% -- exactly the "jumps to 90%, then flies
+    // through the custom slicer's progress" symptom this exists to avoid.
+    void                        set_native_status(int percent, const std::string &message) {
+        if (! m_config.complete_objects.value)
+            this->set_status(percent, message);
+    }
+
 	std::string                 output_filename(const std::string &filename_base = std::string()) const override;
 
     size_t                      num_print_regions() const throw() { return m_print_regions.size(); }

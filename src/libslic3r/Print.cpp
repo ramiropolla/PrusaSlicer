@@ -971,7 +971,7 @@ void Print::process()
         this->set_done(psWipeTower);
     }
     if (this->set_started(psSkirtBrim)) {
-        this->set_status(88, _u8L("Generating skirt and brim"));
+        this->set_native_status(88, _u8L("Generating skirt and brim"));
 
         m_skirt.clear();
         m_skirt_convex_hull.clear();
@@ -1039,7 +1039,7 @@ std::string Print::export_gcode(const std::string& path_template, GCodeProcessor
         message += path;
     } else
         message = _u8L("Generating G-code");
-    this->set_status(90, message);
+    this->set_native_status(90, message);
 
     // Create GCode on heap, it has quite a lot of data.
     std::unique_ptr<GCodeGenerator> gcode(new GCodeGenerator(const_cast<const Print*>(this)));
@@ -1267,7 +1267,7 @@ void Print::alert_when_supports_needed()
 {
     if (this->set_started(psAlertWhenSupportsNeeded)) {
         BOOST_LOG_TRIVIAL(debug) << "psAlertWhenSupportsNeeded - start";
-        set_status(69, _u8L("Alert if supports needed"));
+        set_native_status(69, _u8L("Alert if supports needed"));
 
         auto issue_to_alert_message = [](SupportSpotsGenerator::SupportPointCause cause, bool critical) {
             std::string message;
