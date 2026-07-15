@@ -107,6 +107,48 @@ std::string read_file(const fs::path &path)
     return ss.str();
 }
 
+// PrusaSlicer options that cff_slicer's 3MF-embedded-config importer never consumes
+// (see cff_slicer/importers/three_mf.py's DIRECT_SETTING_MAPPINGS) -- i.e. once the
+// external CFF slicer takes over slicing, these have no effect on the actual output
+// even if the user has customized them. Kept as a hand-maintained list mirroring the
+// Python side rather than derived automatically, since this mapping changes rarely
+// (see CFF_REVIEW_FOLLOWUP_PLAN.md item 5e).
+constexpr const char *unconsumed_option_keys[] = {
+    "retract_length", "retract_speed", "retract_before_travel",
+    "default_acceleration", "perimeter_acceleration", "infill_acceleration", "travel_acceleration",
+    "machine_max_jerk_x", "machine_max_jerk_y", "machine_max_jerk_z", "machine_max_jerk_e",
+    "machine_max_acceleration_extruding", "machine_max_acceleration_retracting", "machine_max_acceleration_travel",
+    "use_relative_e_distances",
+    "min_fan_speed", "max_fan_speed", "bridge_fan_speed", "disable_fan_first_layers", "fan_below_layer_time",
+    "support_material_threshold", "support_material_angle", "support_material_buildplate_only",
+    "layer_gcode", "max_print_height",
+};
+
+// Verbose-only (see item 2): warns about options the user has customized that the
+// external CFF slicer will silently ignore, so this only shows up with
+// SLIC3R_LOGLEVEL/--loglevel turned up, never by default.
+//
+// Uses the full, preset-merged DynamicPrintConfig (print.full_print_config()) rather
+// than the narrower PrintConfig struct print.config() returns: most of the keys below
+// (retraction, acceleration/jerk, fan speeds, etc.) live in PrintRegionConfig/
+// GCodeConfig/MachineEnvelopeConfig, not PrintConfig itself, so looking them up on the
+// static PrintConfig would find no matching member and crash.
+void log_unconsumed_options(const DynamicPrintConfig &config)
+{
+    std::vector<std::string> touched;
+    for (const char *key : unconsumed_option_keys) {
+        const ConfigOptionDef *def = print_config_def.get(key);
+        if (def == nullptr || ! def->default_value || ! config.has(key))
+            continue;
+        if (config.opt_serialize(key) != def->default_value->serialize())
+            touched.emplace_back(key);
+    }
+    if (! touched.empty())
+        BOOST_LOG_TRIVIAL(warning) << "The following PrusaSlicer option(s) are set to non-default "
+            "value(s) but have no effect once the external CFF slicer takes over slicing: "
+            << boost::algorithm::join(touched, ", ");
+}
+
 } // namespace
 
 std::string run_cff_external_slicer(Print &print, const PrintObject & /* object */)
@@ -122,6 +164,8 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
         throw Slic3r::RuntimeError(Slic3r::format(_u8L("The configured CFF slicer Python interpreter does not exist: %1%"), python_path));
     if (! fs::exists(repo_path))
         throw Slic3r::RuntimeError(Slic3r::format(_u8L("The configured CFF slicer repository path does not exist: %1%"), repo_path));
+
+    log_unconsumed_options(print.full_print_config());
 
     const fs::path scratch_dir  = make_scratch_dir();
     const fs::path project_3mf  = scratch_dir / "project.3mf";
