@@ -659,6 +659,36 @@ wrapping. Final sliced output unchanged.
 `cff_slicer/slicing_runner_support.py`, `cff_slicer/slicing_runner_impl.py` (dead
 active-worker-tracking removed), `tests/test_slicing_progress_steps.py`.
 
+### 8d. Follow-up: put the fixed counters before the variable stage name — DONE
+
+Per user feedback on 8c's result: even with the "active worker" tail gone, the format was
+still `Step {n}/5 {stage name} | {detail with counters}` — the stage name (a different length
+each time: "Mesh", "Sections", "Layer planning", "Clipping", "DB write") sits *before* the
+counters a viewer is actually tracking, so the counters shift horizontally every time the stage
+changes. Reordered `SliceRunRuntime.stage_msg()` (`slicing_runner_support.py`) to
+`Step {n}/5 | [{detail} | ]{stage name}` — the counters now always start right after a
+constant-width `Step n/5 | ` prefix, with the variable-length stage name pushed to the end
+where its length no longer disturbs anything before it.
+
+Updated the one other place that builds one of these strings directly rather than through
+`stage_msg()` (`slice_execution.py`'s hardcoded `"Verifying CFF transitions"` message), and
+`_normalize_slice_step_label()` (`ui/pages/part_placement.py`, used by the part-placement
+timing-breakdown view to recover a bare stage name from a step message for display/aggregation)
+to parse the new layout — it now takes the *last* `|`-separated segment as the stage name when
+the message doesn't match the older `Step n/5 STAGE_NAME[...]` shape, so it keeps parsing both
+old (already-recorded) and new messages correctly. Added new-format cases to
+`test_part_placement_timing_breakdown.py` alongside the pre-existing old-format ones (kept, to
+verify old recorded runs still parse); updated `test_slicing_progress_steps.py`'s assertions to
+match.
+
+**Verified live**: status bar showed `Step 3/5 | 16/320 done | Layer planning.` — counters in
+the same place regardless of which stage's name follows them. Final sliced output unchanged.
+
+**Files touched**: cff_slicer — `cff_slicer/slicing_runner_support.py` (`stage_msg()`),
+`cff_slicer/slice_execution.py` (one hardcoded message), `cff_slicer/ui/pages/part_placement.py`
+(`_normalize_slice_step_label()`), `tests/test_slicing_progress_steps.py`,
+`tests/test_part_placement_timing_breakdown.py`.
+
 ---
 
 ## 9. GitHub Actions Windows build workflows (Effort: small–medium in isolation, moved to last)
