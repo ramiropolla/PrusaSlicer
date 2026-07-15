@@ -921,27 +921,18 @@ void Preview::load_print_as_fff(bool keep_z_range)
     if (m_loaded || m_process->current_printer_technology() != ptFFF)
         return;
 
-    // we require that there's at least one object and the posSlice step
-    // is performed on all of them(this ensures that _shifted_copies was
-    // populated and we know the number of layers)
-    bool has_layers = false;
     const Print *print = m_process->fff_print();
-    if (print->is_step_done(posSlice)) {
-        for (const PrintObject* print_object : print->objects())
-            if (! print_object->layers().empty()) {
-                has_layers = true;
-                break;
-            }
-    }
-	if (print->is_step_done(posSupportMaterial)) {
-        for (const PrintObject* print_object : print->objects())
-            if (! print_object->support_layers().empty()) {
-                has_layers = true;
-                break;
-            }
-    }
+    const bool gcode_preview_data_valid = !active_gcode_result()->moves.empty();
 
-    if (wxGetApp().is_editor() && !has_layers) {
+    // Every object is handed off whole to the external CFF slicer (see
+    // CffExternalSlicer.hpp / GCode.cpp's complete_objects loop) -- Print::process()'s
+    // own perimeters/infill/supports still run in full (see CFF_REVIEW_FOLLOWUP_PLAN.md
+    // item 8 for why), but their result is always discarded once the external tool's
+    // G-code is spliced in instead, so it's never what actually gets printed. Showing
+    // that throwaway geometry here (the "pregcode preview" this branch used to render)
+    // is misleading, not merely incomplete: treat "no final G-code yet" the same as
+    // "no layers yet" and show shells only until the real result exists.
+    if (wxGetApp().is_editor() && !gcode_preview_data_valid) {
         m_canvas->reset_gcode_toolpaths();
         m_canvas->reset_gcode_layers_times_cache();
         m_canvas->load_gcode_shells();
@@ -952,8 +943,6 @@ void Preview::load_print_as_fff(bool keep_z_range)
     }
 
     libvgcode::EViewType gcode_view_type = m_canvas->get_gcode_view_type();
-    const bool gcode_preview_data_valid = !active_gcode_result()->moves.empty();
-    const bool is_pregcode_preview = !gcode_preview_data_valid && wxGetApp().is_editor();
 
     const std::vector<std::string> tool_colors = wxGetApp().plater()->get_extruder_color_strings_from_plater_config(active_gcode_result());
     const std::vector<CustomGCode::Item>& color_print_values = wxGetApp().is_editor() ?
@@ -976,15 +965,6 @@ void Preview::load_print_as_fff(bool keep_z_range)
             gcode_view_type = m_canvas->get_gcode_view_type();
             zs = m_canvas->get_gcode_layers_zs();
             m_loaded = true;
-        }
-        else if (is_pregcode_preview) {
-            // Load the initial preview based on slices, not the final G-code.
-            m_canvas->load_preview(tool_colors, color_print_colors, color_print_values);
-            m_canvas->load_gcode_shells();
-            // the view type has been changed by the call m_canvas->load_gcode_preview()
-            if (gcode_view_type == libvgcode::EViewType::ColorPrint && !color_print_values.empty())
-                m_canvas->set_gcode_view_type(gcode_view_type);
-            zs = m_canvas->get_gcode_layers_zs();
         }
         m_moves_slider->Show(gcode_preview_data_valid && !zs.empty());
 

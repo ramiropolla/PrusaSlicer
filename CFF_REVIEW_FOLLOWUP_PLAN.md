@@ -449,7 +449,37 @@ something did).
 
 ---
 
-## 7. Misleading temporary G-code preview after "Slice now" — mitigate the display (Effort: hard)
+## 7. Misleading temporary G-code preview after "Slice now" — mitigate the display (Effort: hard) — DONE
+
+**Implemented.** Turned out simpler than the "hard" rating implied once traced
+through: `DynamicPrintConfig::normalize_fdm()` (`PrintConfig.cpp:5532-5540`) already
+forces `complete_objects` on unconditionally for every FFF print in this fork ("there
+is currently no supported way to disable this"), and `GCode.cpp`'s `complete_objects`
+loop always calls `run_cff_external_slicer()` for every object with no per-object
+gate — meaning **every** FFF print in this fork goes through the external CFF path,
+so the "pregcode preview" branch in `Preview::load_print_as_fff()`
+(`src/slic3r/GUI/GUI_Preview.cpp`, was lines ~944-988) was unconditionally wrong,
+not just wrong sometimes: it always rendered `Print::process()`'s own throwaway
+perimeters/infill/supports before the real (external) G-code was ready. No new
+"is a CFF slice in flight" detection needed — the existing `gcode_preview_data_valid`
+check (`!active_gcode_result()->moves.empty()`) already answers "is the real G-code
+ready yet", so the fix folds that into the *existing* `!has_layers` early-return
+(same "shells only, hide sliders" treatment already used before any layers exist),
+and deletes the now-always-false `is_pregcode_preview` branch and its `load_preview()`
+call entirely. Net: no new state, no new UI, one function shrunk.
+
+**Verified with a real GUI run** (Xvfb `:77`, not the user's live `:0` session):
+launched the freshly-built `prusa-slicer`, loaded `tests/orionam/stl/benchy.3mf`,
+clicked Slice Now, switched to the Preview tab while the status bar still showed
+"...rating G-code." (i.e. mid-CFF-subprocess, confirmed via `ps` showing
+`python -m cff_slicer.cli` at 400%+ CPU) — Preview showed a plain grey shell outline,
+no toolpath colors, for the full ~90s the external process ran. Once it finished, the
+Preview correctly swapped to the real toolpaths, with the legend showing "CFF
+perimeter"/"CFF infill" as distinct entries (also incidentally re-confirms item 1's
+fix is working end-to-end). Screenshots taken during and after; test process and its
+spawned Streamlit child cleaned up afterward.
+
+**Files touched**: `src/slic3r/GUI/GUI_Preview.cpp` only.
 
 **Root cause, already diagnosed in a prior session** (see `CFF_ORION_TAB_PLAN.md`'s
 2026-07-08 session log, "Observation, not a bug, out of scope for this plan" entry
@@ -625,7 +655,7 @@ not being replaced, just supplemented) unless the user says otherwise.
 | 4 | CFF line width discrepancy | medium | root-caused precisely, contained fix |
 | 5 | Options audit + unused-options log | medium–large | audit complete, multi-file fix + new feature |
 | 6 | Slice Now dirty-tracking for Orion changes | medium–large | new cross-process mechanism |
-| 7 | Misleading temporary G-code preview (display only) | hard | root-caused; scoped, deliberately narrow fix |
+| 7 | Misleading temporary G-code preview (display only) | hard | **done** — turned out to be a small, contained fix once root-caused |
 | 8 | Eliminate wasted native computation behind the CFF splice | hardest | root-caused; needs its own design pass, not scoped yet |
 | 9 | GitHub Actions Windows build workflows | small–medium | moved to last per explicit instruction; needs live trial-and-error |
 
