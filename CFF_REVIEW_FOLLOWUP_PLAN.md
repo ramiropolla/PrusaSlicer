@@ -784,6 +784,77 @@ verified fix of that exact report — worth the user re-checking on their end.
 
 **Files touched**: `src/libslic3r/Print.cpp` (one added condition).
 
+### 8h. Root-caused via screen recording: two more real, distinct bugs — DONE / IN PROGRESS
+
+User supplied a screen recording of the exact repro. Frame-by-frame review found the sequence
+was: slice via **Ctrl+R**, wait on the 3D editor the whole time (never switches away), "Slicing
+finished" fires, then a manual click to the Preview toggle icon **restarts the entire CFF
+subprocess from scratch** (`Step 2/5 | Sections` onward, not just a display refresh) -- 8g's fix
+didn't prevent this specific path. Two separate findings came out of chasing this:
+
+1. **Why the user was still on the 3D editor when slicing finished, unlike normal PrusaSlicer
+   behavior — DONE.** Root-caused precisely: the Sidebar's "Slice now" *button*
+   (`Sidebar.cpp:707-718`) calls `m_plater->select_view_3D("Preview")` right after starting the
+   slice, but `MainFrame::reslice_now()` (bound to **Ctrl+R** and the File menu's "(Re)Slice
+   Now" item, `MainFrame.cpp:1914-1918`) never did -- a pre-existing inconsistency in upstream
+   PrusaSlicer between its two "start a slice" entry points, not something this fork introduced.
+   Using Ctrl+R (a very plausible habit) meant no auto-switch, leaving the user on the 3D editor
+   for the entire slice and needing a manual Preview click afterward -- which is exactly the
+   click that then hits the reslice-restart bug. Fixed: `reslice_now()` now also calls
+   `select_view_3D("Preview")`, matching the button. This doesn't fix the underlying
+   reslice-restart bug (below), but removes the main everyday path that reaches it.
+   **Files touched**: `src/slic3r/GUI/MainFrame.cpp`.
+
+2. **The actual reslice-restart trigger — NOT YET IDENTIFIED.** 8g's gate
+   (`!is_step_done(psGCodeExport)`) is necessary but not sufficient: something invalidates
+   `psGCodeExport` between the slice finishing and the Preview click in the user's real session.
+   Reproduced their exact click sequence myself with `SLIC3R_LOGLEVEL=4` (debug) and did **not**
+   see it fire, including item 6's own Orion-settings-mtime-watcher log line
+   (`Plater.cpp:2324-2325`) -- so the specific trigger remains unconfirmed, though that watcher
+   is the prime suspect (see 8i below for why it's fragile regardless of whether it's provably
+   the cause here).
+
+3. **Separate, confirmed bug found in the same investigation: GCodeProcessor logs "invalid
+   toolchange" for every CFF/polymer tool transition — NOT YET FIXED.** Reproduced live (145
+   times in one test run). Root cause: `GCodeProcessor::process_T()`
+   (`GCodeProcessor.cpp:3792-3810`) sets `m_result.extruders_count` from the active printer
+   preset's `nozzle_diameter` array size; every `T1` (the CFF-fiber tool) is flagged "invalid"
+   and **silently dropped** (extruder id/color not updated) whenever that count is smaller than
+   the tool index actually used. Not just log noise -- per-tool coloring in the viewer is likely
+   wrong across CFF/polymer transitions as a result (feature-type coloring, unaffected, is what's
+   been checked in every verification pass so far). Whether the fix belongs in the "Orion A150"
+   printer preset (declare a second tool/filament slot) or in code has not been decided.
+
+### 8i. Replace the Orion-settings mtime poll with an explicit signal (per user request) — PLANNED, NOT STARTED
+
+User pushed back on item 6's mtime-based watcher as inherently fragile, independent of whether
+it's confirmed to be 8h's specific cause: it can't distinguish a real user edit in the Orion tab
+from any other reason the file's mtime changed (this session directly observed
+`cff_slicer/settings/print.json`'s mtime changing across ordinary test runs with no manual
+Orion-tab edit). This was a known tradeoff at the time item 6 was built (see item 6's own
+writeup: a JS-bridge alternative was considered and deliberately deferred as "more new work").
+Given the fragility is no longer just theoretical, replace the poll with an explicit signal:
+
+- **PrusaSlicer side, mostly already built**: `OrionWebViewPanel` already registers an
+  `"ExternalApp"` `wxWebView` script-message handler (`WebViewPanel.cpp:1839-1859`,
+  `AddScriptMessageHandler` confirmed working, `wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED` bound) --
+  currently only handling one message type (`"reloadHomePage"`). Add a new message type (e.g.
+  `"settingsChanged"`) whose handler calls `invalidate_gcode_export_step()` +
+  `schedule_background_process()` directly -- the exact same two calls item 6's poll callback
+  makes, just triggered by an explicit signal instead of an inferred one.
+- **cff_slicer side, net-new**: zero `postMessage`/`window.parent` JS exists in the repo today.
+  Each settings page's Save handler (`print_settings_sections.py:119,318`,
+  `filament_settings.py:318-319`, `printer_settings.py:774-775` -- the same save-triggered call
+  sites `export_modular_config()` already fires from, per item 6's original investigation) would
+  need to emit a small `st.components.v1.html()`-injected `<script>` calling
+  `window.ExternalApp.postMessage("settingsChanged")` right after a successful save.
+- Once this lands and is confirmed working, remove item 6's polling timer and mtime-comparison
+  state (`Plater.cpp`'s `check_orion_config_changes()`-equivalent, `orion_config_last_mtimes`/
+  `orion_config_watch_initialized`) entirely rather than keeping both mechanisms.
+
+Bigger than 8h's fixes: touches both repos, needs new JS in cff_slicer with no existing
+precedent there, and a design decision on the exact message schema/handler shape. Not started.
+
 ---
 
 ## 9. GitHub Actions Windows build workflows (Effort: small–medium in isolation, moved to last)

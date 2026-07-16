@@ -1913,8 +1913,14 @@ void MainFrame::update_menubar()
 
 void MainFrame::reslice_now()
 {
-    if (m_plater)
+    if (m_plater) {
         m_plater->reslice();
+        // Match the sidebar "Slice now" button (Sidebar.cpp's m_btn_reslice handler),
+        // which switches to Preview right after starting the slice -- this menu
+        // item/Ctrl+R shortcut is a separate trigger path that was missing it entirely,
+        // silently leaving the user on the 3D editor for the whole slice.
+        m_plater->select_view_3D("Preview");
+    }
 }
 
 void MainFrame::repair_stl()
