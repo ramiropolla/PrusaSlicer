@@ -63,7 +63,7 @@ public:
     }
 
 private:
-    void report() { m_print.set_status(int(std::lround(m_percent)), m_message); }
+    void report() { m_print.set_status(int(std::lround(m_percent)), _u8L("CFF slicer: ") + m_message); }
 
     Print     &m_print;
     double     m_percent { 0. };
@@ -180,7 +180,7 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
             throw Slic3r::RuntimeError(Slic3r::format(_u8L("Failed writing a temporary 3MF project for CFF external slicing: %1%"), project_3mf.string()));
     }
 
-    print.set_status(0, _u8L("Starting"));
+    print.set_status(0, _u8L("CFF slicer: starting"));
 
     BOOST_LOG_TRIVIAL(info) << "Running external CFF slicer: " << python_path << " -m cff_slicer.cli "
         << project_3mf.string() << " --gcode " << out_gcode.string() << " --db " << run_db.string()
@@ -274,27 +274,8 @@ std::string run_cff_external_slicer(Print &print, const PrintObject & /* object 
     if (gcode.empty())
         throw Slic3r::RuntimeError(_u8L("External CFF slicer produced an empty G-code file."));
 
-    print.set_status(100, _u8L("Done"));
+    print.set_status(100, _u8L("CFF slicer: done"));
     return gcode;
-}
-
-void CffExternalSlicingJobs::start_all(Print &print)
-{
-    // Clearing first (rather than assuming this is only ever called once) makes this safe
-    // to call again for a new slicing cycle: destroying a std::shared_future whose shared
-    // state came from an std::launch::async call blocks until that task finishes, so this
-    // naturally waits out any job left over from a prior, since-abandoned cycle before
-    // starting the new one.
-    m_futures.clear();
-    for (const PrintObject *object : print.objects())
-        m_futures.emplace(object, std::shared_future<std::string>(
-            std::async(std::launch::async, run_cff_external_slicer, std::ref(print), std::cref(*object))));
-}
-
-std::string CffExternalSlicingJobs::get_result(Print &print, const PrintObject &object)
-{
-    auto it = m_futures.find(&object);
-    return it == m_futures.end() ? run_cff_external_slicer(print, object) : it->second.get();
 }
 
 } // namespace Slic3r

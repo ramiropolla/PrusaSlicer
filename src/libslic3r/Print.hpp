@@ -36,7 +36,6 @@
 #include "libslic3r/GCode/WipeTower.hpp"
 #include "libslic3r/GCode/ThumbnailData.hpp"
 #include "libslic3r/GCode/GCodeProcessor.hpp"
-#include "libslic3r/GCode/CffExternalSlicer.hpp"
 #include "MultiMaterialSegmentation.hpp"
 #include "Feature/FullSpectrum/VirtualExtruder.hpp"
 
@@ -665,13 +664,6 @@ public:
     bool                is_step_done(PrintObjectStep step) const;
     // Returns true if the last step was finished with success.
     bool                finished() const override { return this->is_step_done(psGCodeExport); }
-    // Marks just the G-code export step as needing to run again, without touching
-    // upstream geometry (perimeters/infill/supports) -- used when something outside
-    // PrusaSlicer's own tracked config affects G-code export, e.g. the external CFF
-    // slicer handoff in GCode.cpp/CffExternalSlicer.cpp, whose Orion-tab-only
-    // settings live entirely outside this Print's config and so are invisible to
-    // apply()'s usual diff (see CFF_REVIEW_FOLLOWUP_PLAN.md item 6).
-    bool                invalidate_gcode_export_step() { return this->invalidate_step(psGCodeExport); }
 
     bool                has_infinite_skirt() const;
     bool                has_skirt() const;
@@ -740,31 +732,6 @@ public:
     const WipeTowerData&        wipe_tower_data(size_t extruders_cnt = 0) const;
     const ToolOrdering& 		tool_ordering() const { return m_tool_ordering; }
 
-    // Waits for (starting it synchronously as a fallback if needed) the external CFF
-    // slicer's result for `object`, started concurrently with this Print's own native
-    // pipeline by process() -- see CffExternalSlicer.hpp's CffExternalSlicingJobs and
-    // CFF_REVIEW_FOLLOWUP_PLAN.md item 8. Non-const: the fallback path calls
-    // run_cff_external_slicer(), which reports progress/cancellation via this Print's
-    // (non-const) set_status()/canceled().
-    std::string                 cff_external_slicer_result(const PrintObject &object) { return m_cff_external_slicing_jobs.get_result(*this, object); }
-
-    // Like set_status(), but for the native per-stage progress reports (perimeters,
-    // infill, supports, skirt/brim, G-code export) that Print/PrintObject's own pipeline
-    // makes as it runs. Every object goes through the external CFF slicer instead once
-    // complete_objects is on (always, in this fork -- see CffExternalSlicingJobs, started
-    // concurrently with this same native pipeline), whose own PROGRESS/STEP protocol
-    // (CffExternalSlicer.cpp) reports real, per-layer progress through this same
-    // set_status() channel. Both funnel into one monotonically-increasing percentage bar
-    // (NotificationManager::SlicingProgressNotification::set_progress_state() rejects any
-    // update lower than the last one shown), so without this gate the native stages'
-    // climb to ~90% would block the external slicer's own 0-100% progress from displaying
-    // at all until it also climbed past 90% -- exactly the "jumps to 90%, then flies
-    // through the custom slicer's progress" symptom this exists to avoid.
-    void                        set_native_status(int percent, const std::string &message) {
-        if (! m_config.complete_objects.value)
-            this->set_status(percent, message);
-    }
-
 	std::string                 output_filename(const std::string &filename_base = std::string()) const override;
 
     size_t                      num_print_regions() const throw() { return m_print_regions.size(); }
@@ -821,10 +788,6 @@ private:
     // Following section will be consumed by the GCodeGenerator.
     ToolOrdering 							m_tool_ordering;
     WipeTowerData                           m_wipe_tower_data {m_tool_ordering};
-
-    // External CFF slicer jobs, started concurrently with this Print's own native pipeline
-    // by process(). See CffExternalSlicer.hpp's CffExternalSlicingJobs.
-    CffExternalSlicingJobs                  m_cff_external_slicing_jobs;
 
     // Estimated print time, filament consumed.
     PrintStatistics                         m_print_statistics;
