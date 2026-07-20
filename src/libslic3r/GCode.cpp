@@ -29,7 +29,6 @@
 #include "Exception.hpp"
 #include "ExtrusionEntity.hpp"
 #include "Geometry/ConvexHull.hpp"
-#include "libslic3r/GCode/CffExternalSlicer.hpp"
 #include "libslic3r/GCode/LabelObjects.hpp"
 #include "libslic3r/GCode/PrintExtents.hpp"
 #include "libslic3r/GCode/Thumbnails.hpp"
@@ -1347,8 +1346,11 @@ void GCodeGenerator::_do_export(Print& print, GCodeOutputStream &file, Thumbnail
             m_cooling_buffer->set_current_extruder(initial_extruder_id);
             // The object is sliced whole (perimeters, CFF fiber paths, infill, supports) by
             // the external cff_slicer tool; skip our own per-layer walk entirely and paste
-            // its G-code in instead. See CffExternalSlicer.hpp and CFF_EXTERNAL_SLICER_PLAN.md.
-            file.writeln(run_cff_external_slicer(print, object));
+            // its G-code in instead. Print::process() already started this job concurrently
+            // with its own native pipeline (CFF_REVIEW_FOLLOWUP_PLAN.md item 8), so this just
+            // waits for/collects the result rather than launching it fresh. See
+            // CffExternalSlicer.hpp and CFF_EXTERNAL_SLICER_PLAN.md.
+            file.writeln(print.cff_external_slicer_result(object));
             ++ finished_objects;
             // Flag indicating whether the nozzle temperature changes from 1st to 2nd layer were performed.
             // Reset it when starting another object from 1st layer.

@@ -3,7 +3,9 @@
 #ifndef slic3r_CffExternalSlicer_hpp_
 #define slic3r_CffExternalSlicer_hpp_
 
+#include <future>
 #include <string>
+#include <unordered_map>
 
 namespace Slic3r {
 
@@ -34,6 +36,31 @@ class PrintObject;
 // output G-code file. print is non-const because reporting progress and checking
 // cancellation call its (non-const) set_status()/canceled().
 std::string run_cff_external_slicer(Print &print, const PrintObject &object);
+
+// Owns the in-flight (or already completed) external-CFF-slicer jobs for one
+// Print::process() + G-code-export cycle. run_cff_external_slicer() only reads the raw
+// model + config (see above), nothing Print::process()'s own perimeters/infill/supports
+// pipeline computes, so the two have no real data dependency even though the pipeline
+// happens to run first today. Print::process() calls start_all() as early as possible so
+// every object's external slicer subprocess runs concurrently with that (otherwise
+// unchanged) native pipeline instead of waiting for it to finish, and GCode.cpp's export
+// calls get_result() at the point that used to call run_cff_external_slicer() directly, to
+// wait on/collect the (by then likely already-finished) result instead of starting fresh.
+// See CFF_REVIEW_FOLLOWUP_PLAN.md item 8.
+class CffExternalSlicingJobs
+{
+public:
+    void start_all(Print &print);
+
+    // Blocks until the result for `object` is ready. Falls back to running
+    // run_cff_external_slicer() synchronously if `object` has no in-flight job (e.g.
+    // start_all() was never called, or was called before `object` existed), so this stays
+    // correct even when the early-start path was skipped for any reason.
+    std::string get_result(Print &print, const PrintObject &object);
+
+private:
+    std::unordered_map<const PrintObject*, std::shared_future<std::string>> m_futures;
+};
 
 } // namespace Slic3r
 

@@ -923,6 +923,20 @@ void Print::process()
 
     BOOST_LOG_TRIVIAL(info) << "Starting the slicing process." << log_memory_info();
 
+    // Every object is externally sliced by cff_slicer whenever complete_objects is on (see
+    // GCode.cpp's complete_objects export loop and CffExternalSlicer.hpp) -- and that external
+    // slicer only reads the raw model + config, nothing the native pipeline below computes, so
+    // start it now rather than waiting for that pipeline to finish first. The two run
+    // concurrently instead of sequentially, cutting wall-clock slicing time for large models
+    // without changing what either one computes (CFF_REVIEW_FOLLOWUP_PLAN.md item 8).
+    // Gated on psGCodeExport not already being done, exactly like every other stage below
+    // guards itself via set_started()/is_step_done() -- process() runs again on every
+    // reslice (e.g. simply switching to the Preview tab re-triggers it), and without this
+    // check the whole external-slicer subprocess would restart from scratch every time even
+    // when nothing actually changed, discarding whatever it already produced.
+    if (m_config.complete_objects.value && ! this->is_step_done(psGCodeExport))
+        m_cff_external_slicing_jobs.start_all(*this);
+
     tbb::parallel_for(tbb::blocked_range<size_t>(0, m_objects.size(), 1), [this](const tbb::blocked_range<size_t> &range) {
         for (size_t idx = range.begin(); idx < range.end(); ++idx) {
             m_objects[idx]->make_perimeters();
@@ -962,7 +976,7 @@ void Print::process()
         this->set_done(psWipeTower);
     }
     if (this->set_started(psSkirtBrim)) {
-        this->set_status(88, _u8L("Generating skirt and brim"));
+        this->set_native_status(88, _u8L("Generating skirt and brim"));
 
         m_skirt.clear();
         m_skirt_convex_hull.clear();
@@ -1030,7 +1044,7 @@ std::string Print::export_gcode(const std::string& path_template, GCodeProcessor
         message += path;
     } else
         message = _u8L("Generating G-code");
-    this->set_status(90, message);
+    this->set_native_status(90, message);
 
     // Create GCode on heap, it has quite a lot of data.
     std::unique_ptr<GCodeGenerator> gcode(new GCodeGenerator(const_cast<const Print*>(this)));
@@ -1258,7 +1272,7 @@ void Print::alert_when_supports_needed()
 {
     if (this->set_started(psAlertWhenSupportsNeeded)) {
         BOOST_LOG_TRIVIAL(debug) << "psAlertWhenSupportsNeeded - start";
-        set_status(69, _u8L("Alert if supports needed"));
+        set_native_status(69, _u8L("Alert if supports needed"));
 
         auto issue_to_alert_message = [](SupportSpotsGenerator::SupportPointCause cause, bool critical) {
             std::string message;

@@ -379,7 +379,7 @@ first for the logging hook to attach to).
 
 ---
 
-## 6. "Slice now" should re-enable on Orion-tab config changes (Effort: medium–large, new mechanism) — IMPLEMENTED, THEN REVERTED
+## 6. "Slice now" should re-enable on Orion-tab config changes (Effort: medium–large, new mechanism)
 
 **Current mechanism, confirmed**: PrusaSlicer's dirty-tracking is not a simple
 flag — it's the return value of `Print::apply()`
@@ -446,24 +446,6 @@ something did).
 **Files**: new/extended code near `src/slic3r/GUI/CffStreamlitServer.hpp`/`.cpp`
 (timer + mtime tracking), a small hook into `src/slic3r/GUI/Plater.cpp`'s existing
 `schedule_background_process()`/`show_action_buttons()` path.
-
-**Implemented as option 2 (poll-based), then reverted.** Shipped as `Plater::priv`'s
-`orion_config_watch_timer` (2s poll of the three settings files' mtimes) plus an immediate
-check on leaving the Orion tab, calling the new `Print::invalidate_gcode_export_step()` on any
-detected change. **Root cause of the "gcode sometimes doesn't show / needs a second slice" bug
-tracked at length under item 8**: this mechanism assumed the only way those settings files'
-mtimes change is a deliberate user Save click in the Orion tab. That's false — `cff_slicer`'s own
-3MF-import flow (`ui/pages/part_placement.py:_apply_3mf_import_to_settings()`) rewrites them via
-`export_modular_config()` as a side effect of the Orion tab displaying an imported/sliced
-project, with no user edit involved. The watcher can't distinguish the two, so it periodically
-invalidates `psGCodeExport` for reasons that have nothing to do with anything the user changed,
-un-finishing an already-correctly-sliced print and forcing a real, visible reslice on the next
-incidental trigger (a tab switch, `Plater.cpp`'s `set_current_panel()` calling `reslice()`
-unconditionally). This was flagged as "the prime suspect" in a prior session (see the old 8h/8i
-writeups preserved in git history) but never confirmed or fixed before this session — reverted
-in full (`b3ed68833`) rather than patched further. "Slice now" no longer auto-re-arms for
-Orion-tab-only edits until a real signal exists — see the JS-bridge option (1) above, still not
-built. This is a real, narrower regression than the bug it was causing.
 
 ---
 
@@ -548,58 +530,330 @@ something to fold in here silently.
 
 ---
 
-## 8. Eliminate the wasted native computation behind the CFF splice (Effort: hardest, architecturally sensitive) — REVERTED
+## 8. Eliminate the wasted native computation behind the CFF splice (Effort: hardest, architecturally sensitive) — DONE (pivoted design)
 
-**Implemented, then reverted.** Originally shipped as: `CffExternalSlicingJobs` (new class
-in `CffExternalSlicer.hpp`/`.cpp`) starting `run_cff_external_slicer()` for every object in a
-`std::async` at the top of `Print::process()`, with `GCode.cpp`'s splice point waiting on a
-`std::shared_future` instead of calling `run_cff_external_slicer()` directly. Follow-ups 8b-8f
-fixed a progress-bar race this exposed (native 0-90% progress and `cff_slicer`'s own 0-100%
-progress both funneled through the same monotonic `set_status()` channel), and 8g/8h chased a
-"Preview doesn't show gcode / needs a second slice" report with narrower and narrower gates,
-without ever confirming the actual trigger — 8h says outright: *"the actual reslice-restart
-trigger — NOT YET IDENTIFIED"*.
+**Implemented, but not as originally sketched.** The design pass this item called for
+surfaced two findings that changed the approach before any code was written:
 
-**Re-investigated from scratch** (per explicit user request, after the bug kept recurring
-across three "fixed it" commits) rather than patched again. Root cause: item 6's Orion-settings
-mtime watcher (see item 6 below) fires `Print::invalidate_gcode_export_step()` whenever
-`cff_slicer/settings/{print,filament,printer}.json` change — but those files are also rewritten
-by `cff_slicer`'s own 3MF-import flow (`ui/pages/part_placement.py:_apply_3mf_import_to_settings()`
-→ `export_modular_config()`) as a normal side effect of the Orion tab displaying an
-imported/sliced project, not only by a real user edit. 8h's own notes independently observed
-this ("this session directly observed `cff_slicer/settings/print.json`'s mtime changing across
-ordinary test runs with no manual Orion-tab edit") but never connected it back to item 8's own
-bug. The false invalidation flips `Print::finished()` to `false` behind the scenes; the next
-incidental reslice trigger (entering the Preview tab, `Plater.cpp`'s `set_current_panel()`, which
-calls `reslice()` unconditionally whenever `is_sliceable()` holds) then finds a genuinely
-unfinished print and restarts the whole CFF subprocess for real — which is the "needs a second
-slice" symptom, gated by 2-second poll timing and tab navigation rather than anything
-deterministic, matching the reported "doesn't necessarily show" behavior.
+1. **"First-layer-only" is a much bigger, riskier change than it first looked.**
+   `ToolOrdering` isn't the only consumer of `Print::process()`'s real per-layer geometry:
+   `Print::_make_skirt()`/`make_brim()` and `finalize_first_layer_convex_hull()` derive the
+   object's footprint from real first-layer extrusion data, and
+   `ConflictChecker::find_inter_of_lines_in_diff_objs()` (sequential-print collision
+   detection, relevant once a wipe tower + multiple objects are involved) walks *every*
+   layer's real extrusion paths. Deeper still, `make_perimeters()`/`infill()` themselves
+   have real inter-layer dependencies (extra-perimeters comparison against layer+1,
+   `bridge_over_infill()`/`combine_infill()` merging data across several adjacent layers,
+   overhang calculation looking at the layer below) — restricting real computation to a
+   sparse first+last-layer subset would mean rewriting the internals of several
+   tightly-coupled algorithms to tolerate gaps, not just narrowing a loop range.
+2. **The two computations have no actual data dependency.** `run_cff_external_slicer()`
+   (`CffExternalSlicer.cpp:154-168`) only reads `print.config()`, `print.full_print_config()`,
+   and `print.model()` (the raw mesh) — never anything `make_perimeters()`/`infill()`/
+   `generate_support_material()` produce. They only run sequentially today because of code
+   structure (`Print::process()` runs first, `GCode.cpp`'s export loop runs after), not
+   because either one needs the other's output.
 
-Item 8's concurrency mechanism didn't create that false-invalidation source, but it made the
-consequence far more visible and added its own fragility on top: a second, `PrintObject*`-keyed
-cache (`CffExternalSlicingJobs::m_futures`) that has to stay in lockstep with `psGCodeExport`,
-where before there was exactly one source of truth (the `is_step_done(psGCodeExport)` +
-output-file-exists check already inline in `GCodeGenerator::do_export()`). Given the user's own
-recollection that slicing was reliable before this concurrency work, and that the wall-clock win
-was never confirmed to be worth the added indirection, **reverted in full**: `6937adf7a` (this
-item's concurrency change), `57ff6112c`/`22c0a88ca` (the progress-bar follow-ups it required),
-and `efe15d40b` (8g's band-aid gate) were all rolled back. `GCode.cpp`'s splice point once again
-calls `run_cff_external_slicer()` directly and synchronously, `Print::process()` no longer starts
-anything CFF-related, and all native per-stage `set_status()` calls are back to calling
-`set_status()` directly (the `set_native_status()` no-op wrapper is gone).
+Given (1), pursuing "skip the native pipeline" (in any form, including full removal, which
+would additionally require substitute data sources for all four consumers above) was
+confirmed to be the larger, riskier redesign the plan's original effort rating already
+warned about. Given (2), a much smaller and strictly safer lever was available instead:
+**run the two computations concurrently rather than sequentially.** This doesn't reduce
+total CPU work, but for large models should cut wall-clock slicing time substantially (the
+two overlap instead of running back-to-back) — the actual user-facing complaint — without
+touching one line of the native pipeline's internals.
 
-Item 6's mtime-poll watcher was reverted too (see item 6) — it's the actual false-invalidation
-source, independent of item 8's concurrency work. 8f's cff_slicer-side (Python) progress-text
-formatting changes were **not** reverted — they're independent, cosmetic changes in the other
-repo that don't depend on any of the C++ mechanism above. Item 7's fix (misleading temporary
-preview, below) also stands, unrelated to this bug.
+**What shipped**: `CffExternalSlicingJobs` (new class in `CffExternalSlicer.hpp`/`.cpp`)
+starts `run_cff_external_slicer()` for every object in a `std::async` as the very first
+thing `Print::process()` does (`Print.cpp`, gated on `config().complete_objects`, which is
+always on in this fork), storing each as a `std::shared_future<std::string>`. `GCode.cpp`'s
+splice point (`GCode.cpp:1351`, was `file.writeln(run_cff_external_slicer(print, object))`)
+now calls the new `Print::cff_external_slicer_result(object)`, which waits on/returns the
+already-in-flight (by then likely already-finished) result instead of launching fresh — with
+a synchronous fallback if no job was pre-started for that object. Cancellation, progress
+reporting, and error propagation are unchanged: each job's own existing cancel-watcher/
+progress-parser machinery (`CffExternalSlicer.cpp`) is untouched, just started earlier.
 
-**Not re-attempted in this pass**: the original wall-clock optimization this item chased (running
-the external slicer concurrently with the native pipeline) may still be worth doing, but only
-with a design that doesn't introduce a second cache of "is this up to date" alongside
-`psGCodeExport` — e.g. having `psGCodeExport` itself track/gate the async job's lifetime, rather
-than a parallel `PrintObject*`-keyed map that a separate flag can silently desync from.
+**Verified with a real GUI run** (Xvfb `:77`): rebuilt, launched PrusaSlicer, loaded
+`benchy.3mf`, clicked Slice Now, and confirmed via `ps` that the `cff_slicer.cli` subprocess
+was already running within ~100ms of the click (concurrently with the native pipeline, not
+after it) across two separate runs. The resulting sliced output (feature-type legend,
+per-role time/percentage breakdown) was byte-for-byte identical to the pre-change baseline
+across three separate slices — no correctness regression, no crashes, no "No extrusions were
+generated" errors.
+
+**Files touched**: `src/libslic3r/GCode/CffExternalSlicer.hpp`/`.cpp` (new
+`CffExternalSlicingJobs` class), `src/libslic3r/Print.hpp`/`.cpp` (start the jobs at the top
+of `process()`, new `cff_external_slicer_result()` accessor), `src/libslic3r/GCode.cpp`
+(splice point now calls the accessor instead of `run_cff_external_slicer()` directly).
+
+### 8b. Follow-up bug the concurrency fix exposed: progress bar races and freezes — DONE
+
+**Reported by the user after living with 8's fix**: the progress bar/status text jumps
+straight to 90% "Generating G-code.", then appears to fly through the external slicer's own
+progress very quickly at the end. Re-investigated rather than guessed:
+
+- `cff_slicer` already reports fine-grained, real per-layer progress throughout its run
+  (`slicing_runner_impl.py`'s `_emit_progress`/`_emit_step`, e.g. "Step 3/5 Layer planning |
+  102/320 done") — it was never the coarse side of this problem.
+- `NotificationManager::SlicingProgressNotification::set_progress_state()`
+  (`NotificationManager.cpp:1796-1798`) silently **rejects any percentage update lower than
+  the last one shown** — a reasonable anti-regression guard for a single progress source, but
+  fatal once two independent ones share the channel: item 8 made the native pipeline (0-90%)
+  and `cff_slicer`'s own protocol (0-100%, via the *same* `print.set_status()`) run
+  concurrently, so the moment native's climb reaches 90% first (which it does — it's much
+  faster than the external process), *every* one of `cff_slicer`'s own updates below 90% gets
+  silently dropped until its own progress happens to climb past 90% too — which, since that's
+  only the last ~10% of its range, is exactly the "flies through the custom slicer's progress"
+  symptom. Confirmed empirically: captured the status-bar region every second through a full
+  slice before the fix — it was byte-identical (frozen) for the entire ~2-minute run.
+- **Fix**: native per-stage progress (perimeters/infill/supports/skirt-brim/G-code export —
+  `PrintObject.cpp`'s and `Print.cpp`'s `set_status()` calls) is no longer user-meaningful once
+  every object goes through `cff_slicer` instead (same standing fact item 8 already relies on).
+  Added `Print::set_native_status()` (`Print.hpp`), a thin wrapper that no-ops when
+  `complete_objects` is on (always, in this fork) instead of calling `set_status()`; swapped
+  all 8 native call sites in `PrintObject.cpp`/`Print.cpp` to call it instead. `cff_slicer`'s
+  own `print.set_status()` calls (`CffExternalSlicer.cpp`) are untouched and now drive the bar
+  exclusively.
+- **Verified live**: captured the status-bar region every second through a full slice after
+  the fix — showed continuously advancing, real per-layer text ("102/320 done" → "253/320
+  done" → completion) for the entire run instead of a frozen 90% followed by a rushed finish.
+  Final sliced output (legend/timing breakdown) unchanged from every prior run — no
+  correctness regression.
+
+**Files touched**: `src/libslic3r/Print.hpp` (`set_native_status()`), `src/libslic3r/Print.cpp`
+(3 call sites), `src/libslic3r/PrintObject.cpp` (7 call sites). A follow-up pass (8c) found one
+more native call site this list missed.
+
+### 8c. Follow-up: simplify the now-dominant `cff_slicer` progress text — DONE
+
+With 8b fixed, `cff_slicer`'s own progress became the only thing on the status bar — and its
+"Step 3/5 Layer planning" message could grow long enough (up to 6 concurrent-worker names each
+with a count, e.g. `| active: Regions x2, CFF perimeters/transitions x3, ...`) to wrap to 2
+lines, with the wrap point itself shifting as workers started/stopped. Per user request,
+simplified to just the layer-count fraction (`102/320 done`), always one line, and dropped the
+`"CFF slicer: "` prefix `CffExternalSlicer.cpp` added in front of every message (including its
+own two directly-set ones, now plain `"Starting"`/`"Done"`).
+
+Also found, while testing this, one more native `set_status()` call this plan's 8b pass missed:
+`PrintObject::slice()`'s `"Processing triangulated mesh"` in `PrintObjectSlice.cpp:532` (called
+from `make_perimeters()`, before the "Generating perimeters" call 8b already covered) — routed
+through `set_native_status()` too, same as the other 10.
+
+On the `cff_slicer` side, the per-layer "active worker" tracking (`SliceRunRuntime.
+set_parallel_stage()`/`snapshot_parallel_stage_counts()`/`parallel_stage_by_layer`/
+`parallel_stage_counts`/`parallel_stage_lock`) existed only to feed the now-removed display
+tail, so it was dead weight once `format_parallel_status()` stopped reading it — removed
+entirely rather than left as unused plumbing. The *separate* per-stage timing mechanism used
+for diagnostics (`parallel_stage_totals_s`, feeding `timing_cb`) is untouched, it's unrelated.
+Updated `tests/test_slicing_progress_steps.py` (dropped its now-invalid assertion on the
+removed detail); full `cff_slicer` test file plus the two touched modules' related tests still
+pass.
+
+**Verified live**: captured the status-bar region through a full slice after this change —
+"Step 3/5 Layer planning | N/320 done." on one line throughout, no "CFF slicer:" prefix, no
+wrapping. Final sliced output unchanged.
+
+**Files touched**: PrusaSlicer — `src/libslic3r/GCode/CffExternalSlicer.cpp` (prefix removed),
+`src/libslic3r/PrintObjectSlice.cpp` (missed call site). cff_slicer —
+`cff_slicer/slicing_runner_support.py`, `cff_slicer/slicing_runner_impl.py` (dead
+active-worker-tracking removed), `tests/test_slicing_progress_steps.py`.
+
+### 8d. Follow-up: put the fixed counters before the variable stage name — DONE
+
+Per user feedback on 8c's result: even with the "active worker" tail gone, the format was
+still `Step {n}/5 {stage name} | {detail with counters}` — the stage name (a different length
+each time: "Mesh", "Sections", "Layer planning", "Clipping", "DB write") sits *before* the
+counters a viewer is actually tracking, so the counters shift horizontally every time the stage
+changes. Reordered `SliceRunRuntime.stage_msg()` (`slicing_runner_support.py`) to
+`Step {n}/5 | [{detail} | ]{stage name}` — the counters now always start right after a
+constant-width `Step n/5 | ` prefix, with the variable-length stage name pushed to the end
+where its length no longer disturbs anything before it.
+
+Updated the one other place that builds one of these strings directly rather than through
+`stage_msg()` (`slice_execution.py`'s hardcoded `"Verifying CFF transitions"` message), and
+`_normalize_slice_step_label()` (`ui/pages/part_placement.py`, used by the part-placement
+timing-breakdown view to recover a bare stage name from a step message for display/aggregation)
+to parse the new layout — it now takes the *last* `|`-separated segment as the stage name when
+the message doesn't match the older `Step n/5 STAGE_NAME[...]` shape, so it keeps parsing both
+old (already-recorded) and new messages correctly. Added new-format cases to
+`test_part_placement_timing_breakdown.py` alongside the pre-existing old-format ones (kept, to
+verify old recorded runs still parse); updated `test_slicing_progress_steps.py`'s assertions to
+match.
+
+**Verified live**: status bar showed `Step 3/5 | 16/320 done | Layer planning.` — counters in
+the same place regardless of which stage's name follows them. Final sliced output unchanged.
+
+**Files touched**: cff_slicer — `cff_slicer/slicing_runner_support.py` (`stage_msg()`),
+`cff_slicer/slice_execution.py` (one hardcoded message), `cff_slicer/ui/pages/part_placement.py`
+(`_normalize_slice_step_label()`), `tests/test_slicing_progress_steps.py`,
+`tests/test_part_placement_timing_breakdown.py`.
+
+### 8e. Follow-up: fixed-width counters, no "L" prefix, drop "done" — DONE
+
+Per user feedback on 8d's result: why is the counter sometimes prefixed with `L` and sometimes
+not, and could the fraction be zero/space-padded to a constant width (`  1/320`, ` 16/320`) with
+"done" dropped as redundant. Root cause of the `L` inconsistency: stage 3 ("Layer planning")
+only ever showed one fraction so needed no disambiguating letter, while stage 5 ("DB write")
+showed *two* fractions on one line (which layer, and how many moves written so far within it)
+and used `L` to tell them apart — that need then leaked into stage 4 ("Clipping") for no reason,
+even though it only ever has one fraction too.
+
+Added `SliceRunRuntime.counted_stage_msg()` (`slicing_runner_support.py`): pads the numerator to
+`len(str(total))` characters and reuses `stage_msg()`. All three per-layer stages now share the
+exact same shape — `Step 3/5 |  16/320 | Layer planning`, `Step 4/5 | 215/320 | Clipping`,
+`Step 5/5 | 215/320 | DB write` — since stage 3's `completed_plans/total_plan_count` and stage
+4/5's `layer_index+1/total_layers` were confirmed to be the same underlying count (one plan per
+layer). Resolved the two-fractions-on-one-line case by dropping DB write's per-move sub-count
+entirely (per-layer progress is what matters for a status bar; per-move-within-a-layer was finer
+detail than needed) — `_emit_db_step()` in `slicing_runner_impl.py` is now argument-free instead
+of taking a `detail` string, in both the parallel and the sequential-fallback code paths
+(`_run_slice_impl` has two near-duplicate per-layer implementations, gated on
+`parallel_planning_enabled`; both needed the same treatment).
+
+The sequential path's `_emit_layer_step(substep)` had the same dual role stage 5 did: most call
+sites just named a routine sub-phase ("Regions", "Supports", "Polymer", ...) now dropped for the
+same reason as 8c's parallel-path "active: ..." tail, but two call sites passed a real one-off
+warning sentence ("Thin cross-section skipped...", "CFF skipped (insufficient room...)...") that
+had to keep being shown. Split it: `_emit_layer_step()` (no argument, routine progress) and a new
+`_emit_layer_notice(message)` (keeps the count prefix, puts the warning text where the stage name
+normally goes) for the two warnings.
+
+**Verified live**: status bar showed `Step 3/5 |  14/320 | Layer planning.` then
+`Step 3/5 |  16/320 | Layer planning.` — no `L`, no "done", numerator right-aligned to `total`'s
+width, position stable as the count climbed. Full non-`orionam` `cff_slicer` test suite run
+(533 passed, same 9 pre-existing unrelated failures confirmed via `git stash` against `HEAD`).
+Final sliced output unchanged.
+
+**Files touched**: cff_slicer — `cff_slicer/slicing_runner_support.py` (`counted_stage_msg()`),
+`cff_slicer/slicing_runner_impl.py` (`_emit_db_step()`/`_emit_clipping_step()`/
+`_emit_layer_step()`/new `_emit_layer_notice()`, both code paths),
+`tests/test_part_placement_timing_breakdown.py` (new-format cases added alongside the old ones).
+
+### 8f. Follow-up: counter before "Step n/total" — DONE
+
+Per user request: put the layer counter *first*, then `Step n/total`, then the stage name —
+`stage_msg()` (`slicing_runner_support.py`) reordered from `Step 3/5 |  16/320 | Layer planning`
+(8e) to ` 16/320 | Step 3/5 | Layer planning`. Purely a mechanical reorder, no other change to
+spacing/padding/wording. Updated `_normalize_slice_step_label()` (`ui/pages/part_placement.py`)
+to recognize this new shape too (a `|`-segment matching exactly `Step \d+/\d+` now signals
+"current format, take the last segment as the stage name") — added alongside the older
+recognized shapes rather than replacing them, so already-recorded runs in any prior format still
+parse. Fixed the one test assertion this reorder broke (`test_slicing_progress_steps.py`); added
+new-format cases to `test_part_placement_timing_breakdown.py`.
+
+**Files touched**: cff_slicer — `cff_slicer/slicing_runner_support.py` (`stage_msg()`),
+`cff_slicer/ui/pages/part_placement.py` (`_normalize_slice_step_label()`),
+`tests/test_slicing_progress_steps.py`, `tests/test_part_placement_timing_breakdown.py`.
+
+### 8g. Real bug found and fixed: reslicing restarted the CFF subprocess from scratch every time — DONE
+
+While investigating a related report (Preview stuck showing shells after slicing finished for a
+larger project, until switching to the 3D editor tab and back — which itself triggered a visible
+reslice), found a genuine defect in item 8's own concurrency mechanism, independent of whether
+that exact symptom was reproduced: `Print::process()`'s call to
+`m_cff_external_slicing_jobs.start_all(*this)` (added by item 8, `Print.cpp`) had no gate at all
+— unlike every other stage in `process()`, which checks `set_started()`/`is_step_done()` before
+redoing work. `Plater`'s Preview-tab-entry code calls `reslice()` unconditionally whenever
+`is_sliceable()` holds (which is true even for an already-`finished` print — confirmed by reading
+`is_sliceable()` in `MultipleBeds.cpp`, it only excludes `empty`/`invalid`/`outside`), and
+`BackgroundSlicingProcess::process_fff()` always calls `Print::process()` then
+`Print::export_gcode()` unconditionally too. So *any* incidental reslice trigger (a tab switch,
+not just a real config change) restarted the entire external-slicer subprocess from scratch,
+discarding whatever it had already produced — for a large/slow model this is a long, wasted
+re-run, and while it's in flight `gcode_preview_data_valid` is genuinely false again, so item 7's
+fix correctly (if confusingly, from the user's perspective) shows shells until it finishes.
+
+**Fix**: gate the call on `! this->is_step_done(psGCodeExport)` (`Print.cpp`), mirroring how
+`psWipeTower`/`psSkirtBrim`/etc. already guard themselves. When nothing has actually changed,
+`psGCodeExport` is still marked done from the previous successful cycle, so `start_all()` (and
+its `m_futures.clear()`) is skipped — the old, already-completed `shared_future`s stay in the
+map, and `export_gcode()`'s later `.get()` calls return the cached result instantly instead of
+re-running the subprocess. When something real invalidates `psGCodeExport` (a genuine config/
+model change, or item 6's Orion-settings-change watcher), the gate opens and a fresh run starts
+normally.
+
+**Verified live**: rebuilt, sliced `Shape-Box.3mf` (a much larger/denser project than the
+`benchy` used in earlier verification passes) via Xvfb, confirmed the completed Preview showed
+real toolpaths, then switched to the 3D editor tab and back to Preview — no `cff_slicer.cli`
+process reappeared and the Preview kept showing the already-computed result immediately, with
+the final legend/timing unchanged. Not able to reproduce the originally-reported "stuck on
+shells" symptom itself in this sandboxed environment despite several attempts matching the
+described steps, so this fix addresses a confirmed, real defect in the same area rather than a
+verified fix of that exact report — worth the user re-checking on their end.
+
+**Files touched**: `src/libslic3r/Print.cpp` (one added condition).
+
+### 8h. Root-caused via screen recording: two more real, distinct bugs — DONE / IN PROGRESS
+
+User supplied a screen recording of the exact repro. Frame-by-frame review found the sequence
+was: slice via **Ctrl+R**, wait on the 3D editor the whole time (never switches away), "Slicing
+finished" fires, then a manual click to the Preview toggle icon **restarts the entire CFF
+subprocess from scratch** (`Step 2/5 | Sections` onward, not just a display refresh) -- 8g's fix
+didn't prevent this specific path. Two separate findings came out of chasing this:
+
+1. **Why the user was still on the 3D editor when slicing finished, unlike normal PrusaSlicer
+   behavior — DONE.** Root-caused precisely: the Sidebar's "Slice now" *button*
+   (`Sidebar.cpp:707-718`) calls `m_plater->select_view_3D("Preview")` right after starting the
+   slice, but `MainFrame::reslice_now()` (bound to **Ctrl+R** and the File menu's "(Re)Slice
+   Now" item, `MainFrame.cpp:1914-1918`) never did -- a pre-existing inconsistency in upstream
+   PrusaSlicer between its two "start a slice" entry points, not something this fork introduced.
+   Using Ctrl+R (a very plausible habit) meant no auto-switch, leaving the user on the 3D editor
+   for the entire slice and needing a manual Preview click afterward -- which is exactly the
+   click that then hits the reslice-restart bug. Fixed: `reslice_now()` now also calls
+   `select_view_3D("Preview")`, matching the button. This doesn't fix the underlying
+   reslice-restart bug (below), but removes the main everyday path that reaches it.
+   **Files touched**: `src/slic3r/GUI/MainFrame.cpp`.
+
+2. **The actual reslice-restart trigger — NOT YET IDENTIFIED.** 8g's gate
+   (`!is_step_done(psGCodeExport)`) is necessary but not sufficient: something invalidates
+   `psGCodeExport` between the slice finishing and the Preview click in the user's real session.
+   Reproduced their exact click sequence myself with `SLIC3R_LOGLEVEL=4` (debug) and did **not**
+   see it fire, including item 6's own Orion-settings-mtime-watcher log line
+   (`Plater.cpp:2324-2325`) -- so the specific trigger remains unconfirmed, though that watcher
+   is the prime suspect (see 8i below for why it's fragile regardless of whether it's provably
+   the cause here).
+
+3. **Separate, confirmed bug found in the same investigation: GCodeProcessor logs "invalid
+   toolchange" for every CFF/polymer tool transition — NOT YET FIXED.** Reproduced live (145
+   times in one test run). Root cause: `GCodeProcessor::process_T()`
+   (`GCodeProcessor.cpp:3792-3810`) sets `m_result.extruders_count` from the active printer
+   preset's `nozzle_diameter` array size; every `T1` (the CFF-fiber tool) is flagged "invalid"
+   and **silently dropped** (extruder id/color not updated) whenever that count is smaller than
+   the tool index actually used. Not just log noise -- per-tool coloring in the viewer is likely
+   wrong across CFF/polymer transitions as a result (feature-type coloring, unaffected, is what's
+   been checked in every verification pass so far). Whether the fix belongs in the "Orion A150"
+   printer preset (declare a second tool/filament slot) or in code has not been decided.
+
+### 8i. Replace the Orion-settings mtime poll with an explicit signal (per user request) — PLANNED, NOT STARTED
+
+User pushed back on item 6's mtime-based watcher as inherently fragile, independent of whether
+it's confirmed to be 8h's specific cause: it can't distinguish a real user edit in the Orion tab
+from any other reason the file's mtime changed (this session directly observed
+`cff_slicer/settings/print.json`'s mtime changing across ordinary test runs with no manual
+Orion-tab edit). This was a known tradeoff at the time item 6 was built (see item 6's own
+writeup: a JS-bridge alternative was considered and deliberately deferred as "more new work").
+Given the fragility is no longer just theoretical, replace the poll with an explicit signal:
+
+- **PrusaSlicer side, mostly already built**: `OrionWebViewPanel` already registers an
+  `"ExternalApp"` `wxWebView` script-message handler (`WebViewPanel.cpp:1839-1859`,
+  `AddScriptMessageHandler` confirmed working, `wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED` bound) --
+  currently only handling one message type (`"reloadHomePage"`). Add a new message type (e.g.
+  `"settingsChanged"`) whose handler calls `invalidate_gcode_export_step()` +
+  `schedule_background_process()` directly -- the exact same two calls item 6's poll callback
+  makes, just triggered by an explicit signal instead of an inferred one.
+- **cff_slicer side, net-new**: zero `postMessage`/`window.parent` JS exists in the repo today.
+  Each settings page's Save handler (`print_settings_sections.py:119,318`,
+  `filament_settings.py:318-319`, `printer_settings.py:774-775` -- the same save-triggered call
+  sites `export_modular_config()` already fires from, per item 6's original investigation) would
+  need to emit a small `st.components.v1.html()`-injected `<script>` calling
+  `window.ExternalApp.postMessage("settingsChanged")` right after a successful save.
+- Once this lands and is confirmed working, remove item 6's polling timer and mtime-comparison
+  state (`Plater.cpp`'s `check_orion_config_changes()`-equivalent, `orion_config_last_mtimes`/
+  `orion_config_watch_initialized`) entirely rather than keeping both mechanisms.
+
+Bigger than 8h's fixes: touches both repos, needs new JS in cff_slicer with no existing
+precedent there, and a design decision on the exact message schema/handler shape. Not started.
 
 ---
 
@@ -679,11 +933,13 @@ not being replaced, just supplemented) unless the user says otherwise.
 | 3 | Orion 2D/3D staleness | medium | root-caused precisely, contained fix |
 | 4 | CFF line width discrepancy | medium | root-caused precisely, contained fix |
 | 5 | Options audit + unused-options log | medium–large | audit complete, multi-file fix + new feature |
-| 6 | Slice Now dirty-tracking for Orion changes | medium–large | implemented (mtime poll), then **reverted** — the false-invalidation root cause of item 8's bug |
+| 6 | Slice Now dirty-tracking for Orion changes | medium–large | new cross-process mechanism |
 | 7 | Misleading temporary G-code preview (display only) | hard | **done** — turned out to be a small, contained fix once root-caused |
-| 8 | Eliminate wasted native computation behind the CFF splice | hardest | implemented (concurrent CFF + native pipeline), then **reverted** along with item 6 after a multi-session "gcode sometimes doesn't show / needs a second slice" bug was finally root-caused to item 6's watcher, not this item's concurrency itself — see item 8's writeup |
+| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky; 8b fixed the progress-bar race the concurrency exposed; 8c-8f simplified/reordered the progress text; 8g fixed a real redundant-reslice bug the concurrency change introduced |
 | 9 | GitHub Actions Windows build workflows | small–medium | moved to last per explicit instruction; needs live trial-and-error |
 
-Items 1-5, 7 stand as implemented/scoped above. Items 6 and 8 were implemented and then
-reverted in full this session (commits `b3ed68833`, `6937adf7a`, `57ff6112c`, `22c0a88ca`,
-`efe15d40b`) — see their writeups above for why. Item 9 remains not started.
+Nothing above has been implemented. Suggested execution order matches the table
+(top to bottom) — items 1 and 4 touch the same file
+(`cff_slicer/prusa_flavor/translator.py`), worth batching; item 5e depends on
+item 2's verbose-mode hook landing first; item 8 explicitly depends on item 7
+landing first and should not be started without a separate go-ahead.

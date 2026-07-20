@@ -686,9 +686,17 @@ void MainFrame::init_tabpanel()
     m_tabpanel->Bind(wxEVT_BOOKCTRL_PAGE_CHANGED, [this](wxBookCtrlEvent& e) {
         if (int old_selection = e.GetOldSelection();
             old_selection != wxNOT_FOUND && old_selection < static_cast<int>(m_tabpanel->GetPageCount())) {
-            Tab* old_tab = dynamic_cast<Tab*>(m_tabpanel->GetPage(old_selection));
+            wxWindow* old_page = m_tabpanel->GetPage(old_selection);
+            Tab* old_tab = dynamic_cast<Tab*>(old_page);
             if (old_tab)
                 old_tab->validate_custom_gcodes();
+            // Leaving the Orion tab is the earliest point the user could reach "Slice
+            // now" again (it lives on the Plater sidebar, unreachable while any other
+            // tab is focused), so check immediately here instead of waiting for the
+            // periodic poll in Plater::priv::check_orion_config_changed() to catch up
+            // (see CFF_REVIEW_FOLLOWUP_PLAN.md item 6).
+            if (dynamic_cast<OrionWebViewPanel*>(old_page) && m_plater)
+                m_plater->check_orion_config_changed();
         }
 
 #ifndef __APPLE__
