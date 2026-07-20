@@ -1846,11 +1846,24 @@ void OrionWebViewPanel::on_script_message(wxWebViewEvent& evt)
     const std::string message = into_u8(evt.GetString());
     if (message.find("reloadHomePage") != std::string::npos)
         on_reload_event(message);
+    else if (message.find("settingsChanged") != std::string::npos)
+        on_settings_changed_event(message);
 }
 
 void OrionWebViewPanel::on_reload_event(const std::string&)
 {
     do_reload();
+}
+
+void OrionWebViewPanel::on_settings_changed_event(const std::string&)
+{
+    // cff_slicer's settings pages (print/filament/printer) emit this right after a
+    // successful Save -- see cff_slicer's ui/pages/*_settings*.py and
+    // CFF_REVIEW_FOLLOWUP_PLAN.md item 6. Those settings live entirely outside
+    // PrusaSlicer's own DynamicPrintConfig, so this is the only way "Slice now"
+    // learns they changed.
+    if (Plater *plater = wxGetApp().plater())
+        plater->on_orion_settings_changed();
 }
 
 void OrionWebViewPanel::do_reload()

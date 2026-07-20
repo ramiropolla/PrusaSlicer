@@ -249,12 +249,12 @@ public:
     void changed_objects(const std::vector<size_t>& object_idxs);
     void schedule_background_process(bool schedule = true);
     bool is_background_process_update_scheduled() const;
-    // Immediately checks cff_slicer's on-disk settings files for changes and re-arms
-    // "Slice now" if any changed, rather than waiting for the next periodic poll (see
-    // CFF_REVIEW_FOLLOWUP_PLAN.md item 6). Called from MainFrame when the user switches
-    // away from the Orion tab, since that's the earliest point they could reach "Slice
-    // now" again.
-    void check_orion_config_changed();
+    // Called when the Orion tab reports (via OrionWebViewPanel's ExternalApp webview
+    // message bridge) that the user saved a CFF-only setting -- re-arms "Slice now"
+    // since those settings live entirely outside PrusaSlicer's own DynamicPrintConfig
+    // and never flow through the ordinary config-change path (see
+    // CFF_REVIEW_FOLLOWUP_PLAN.md item 6).
+    void on_orion_settings_changed();
     void suppress_background_process(const bool stop_background_process) ;
     void send_gcode();
     void send_gcode_inner(DynamicPrintConfig* physical_printer_config);

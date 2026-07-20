@@ -265,6 +265,7 @@ public:
     void do_reload() override;
 private:
     void on_reload_event(const std::string& message_data);
+    void on_settings_changed_event(const std::string& message_data);
 };
 
 } // namespace Slic3r::GUI

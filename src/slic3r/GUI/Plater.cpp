@@ -26,7 +26,6 @@
 #include <algorithm>
 #include <nanosvgrast.h>
 #include <numeric>
-#include <array>
 #include <vector>
 #include <string>
 #include <regex>
@@ -370,15 +369,12 @@ struct Plater::priv
 
     wxTimer                     background_process_timer;
 
-    // Polls cff_slicer's on-disk settings files for changes and re-arms "Slice now"
-    // when they do, since Orion-tab (CFF-only) settings live entirely outside
-    // PrusaSlicer's own DynamicPrintConfig and so never flow through the ordinary
-    // config-change -> schedule_background_process() path above (see
-    // CFF_REVIEW_FOLLOWUP_PLAN.md item 6).
-    wxTimer                     orion_config_watch_timer;
-    std::array<std::time_t, 3>  orion_config_last_mtimes{};
-    bool                        orion_config_watch_initialized{ false };
-    void check_orion_config_changed();
+    // Called when the Orion tab reports (via the ExternalApp webview message bridge,
+    // see OrionWebViewPanel::on_script_message()) that the user saved a CFF-only
+    // setting -- those live entirely outside PrusaSlicer's own DynamicPrintConfig, so
+    // they never flow through the ordinary config-change -> schedule_background_process()
+    // path above (see CFF_REVIEW_FOLLOWUP_PLAN.md item 6).
+    void on_orion_settings_changed();
 
     std::string                 label_btn_export;
     std::string                 label_btn_send;
@@ -779,13 +775,6 @@ void Plater::priv::init()
         if (!this->suppressed_backround_processing_update)
             this->update_restart_background_process(false, false);
     }, 0);
-
-    // Poll interval for the Orion-tab config watcher: cheap (a handful of stat()
-    // calls) and only needs to notice deliberate Save-button clicks in the Orion
-    // tab, not per-keystroke edits, so a coarse interval is fine.
-    this->orion_config_watch_timer.SetOwner(this->q, 1);
-    this->q->Bind(wxEVT_TIMER, [this](wxTimerEvent &evt) { this->check_orion_config_changed(); }, 1);
-    this->orion_config_watch_timer.Start(2000);
 
     update();
 
@@ -2291,53 +2280,23 @@ void Plater::priv::schedule_background_process()
     this->view3D->get_canvas3d()->set_config(this->config);
 }
 
-void Plater::priv::check_orion_config_changed()
+void Plater::priv::on_orion_settings_changed()
 {
-    // Same config options CffExternalSlicer.cpp/CffStreamlitServer.cpp already read
-    // for the same purpose (locating the cff_slicer checkout).
-    const std::string repo_path = wxGetApp().preset_bundle->prints.get_edited_preset().config.opt_string("cff_slicer_repo_path");
-    if (repo_path.empty())
-        return;
-
-    const boost::filesystem::path settings_dir = boost::filesystem::path(repo_path) / "settings";
-    const std::array<const char *, 3> settings_files = { "print.json", "filament.json", "printer.json" };
-
-    std::array<std::time_t, 3> current_mtimes{};
-    for (size_t i = 0; i < settings_files.size(); ++i) {
-        boost::system::error_code ec;
-        std::time_t mtime = boost::filesystem::last_write_time(settings_dir / settings_files[i], ec);
-        current_mtimes[i] = ec ? 0 : mtime;
-    }
-
-    if (! this->orion_config_watch_initialized) {
-        // First poll after (re)configuring cff_slicer_repo_path: just record the
-        // current state, don't treat "no prior state to compare against" as a
-        // change -- otherwise this would spuriously re-arm "Slice now" once at
-        // every PrusaSlicer startup even with no Orion-tab edits at all.
-        this->orion_config_last_mtimes = current_mtimes;
-        this->orion_config_watch_initialized = true;
-        return;
-    }
-
-    if (current_mtimes != this->orion_config_last_mtimes) {
-        this->orion_config_last_mtimes = current_mtimes;
-        BOOST_LOG_TRIVIAL(debug) << "Orion-tab config change detected in " << settings_dir.string()
-            << ", re-arming \"Slice now\".";
-        // schedule_background_process() alone is not enough here: it only re-triggers
-        // update_background_process()'s Print::apply() diff against PrusaSlicer's own
-        // DynamicPrintConfig, which correctly finds nothing changed (Orion-tab settings
-        // live entirely outside that config) -- so background_process.finished() stays
-        // true and update_background_process() calls show_action_buttons(false),
-        // silently undoing a direct show_action_buttons(true) call moments later.
-        // invalidate_gcode_export_step() marks the print's G-code export step as not
-        // done (without touching perimeters/infill/supports, which genuinely didn't
-        // change), so finished() correctly becomes false and the normal
-        // update_background_process() path re-arms "Slice now" itself, the same way a
-        // real PrusaSlicer config change would.
-        if (this->printer_technology == ptFFF)
-            this->q->active_fff_print().invalidate_gcode_export_step();
-        this->schedule_background_process();
-    }
+    BOOST_LOG_TRIVIAL(debug) << "Orion-tab settings changed, re-arming \"Slice now\".";
+    // schedule_background_process() alone is not enough here: it only re-triggers
+    // update_background_process()'s Print::apply() diff against PrusaSlicer's own
+    // DynamicPrintConfig, which correctly finds nothing changed (Orion-tab settings
+    // live entirely outside that config) -- so background_process.finished() stays
+    // true and update_background_process() calls show_action_buttons(false),
+    // silently undoing a direct show_action_buttons(true) call moments later.
+    // invalidate_gcode_export_step() marks the print's G-code export step as not
+    // done (without touching perimeters/infill/supports, which genuinely didn't
+    // change), so finished() correctly becomes false and the normal
+    // update_background_process() path re-arms "Slice now" itself, the same way a
+    // real PrusaSlicer config change would.
+    if (this->printer_technology == ptFFF)
+        this->q->active_fff_print().invalidate_gcode_export_step();
+    this->schedule_background_process();
 }
 
 void Plater::priv::update_print_volume_state()
@@ -7606,9 +7565,9 @@ bool Plater::is_background_process_update_scheduled() const
     return this->p->background_process_timer.IsRunning();
 }
 
-void Plater::check_orion_config_changed()
+void Plater::on_orion_settings_changed()
 {
-    this->p->check_orion_config_changed();
+    this->p->on_orion_settings_changed();
 }
 
 void Plater::suppress_background_process(const bool stop_background_process)

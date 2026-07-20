@@ -379,7 +379,14 @@ first for the logging hook to attach to).
 
 ---
 
-## 6. "Slice now" should re-enable on Orion-tab config changes (Effort: medium–large, new mechanism)
+## 6. "Slice now" should re-enable on Orion-tab config changes (Effort: medium–large, new mechanism) — DONE (superseded, see 8i)
+
+**Implemented first as option 2 below (poll-based), then replaced by option 1 (JS bridge) --
+see item 8i for why and what shipped.** The poll turned out to be the root cause of a
+multi-session "gcode sometimes doesn't show / needs a second slice" bug (item 8h/8i): it
+couldn't distinguish a deliberate Orion-tab Save from `cff_slicer`'s own 3MF-import flow
+touching the same settings files as a side effect. Kept the analysis below for the historical
+record of why option 2 was picked first; it no longer reflects the current implementation.
 
 **Current mechanism, confirmed**: PrusaSlicer's dirty-tracking is not a simple
 flag — it's the return value of `Print::apply()`
@@ -805,14 +812,18 @@ didn't prevent this specific path. Two separate findings came out of chasing thi
    reslice-restart bug (below), but removes the main everyday path that reaches it.
    **Files touched**: `src/slic3r/GUI/MainFrame.cpp`.
 
-2. **The actual reslice-restart trigger — NOT YET IDENTIFIED.** 8g's gate
-   (`!is_step_done(psGCodeExport)`) is necessary but not sufficient: something invalidates
-   `psGCodeExport` between the slice finishing and the Preview click in the user's real session.
-   Reproduced their exact click sequence myself with `SLIC3R_LOGLEVEL=4` (debug) and did **not**
-   see it fire, including item 6's own Orion-settings-mtime-watcher log line
-   (`Plater.cpp:2324-2325`) -- so the specific trigger remains unconfirmed, though that watcher
-   is the prime suspect (see 8i below for why it's fragile regardless of whether it's provably
-   the cause here).
+2. **The actual reslice-restart trigger — IDENTIFIED, fixed via 8i.** Confirmed in a later
+   session: item 6's mtime-poll watcher was the trigger. It assumed the only way
+   `cff_slicer/settings/*.json` change is a deliberate Orion-tab Save, but `cff_slicer`'s own
+   3MF-import flow (`ui/pages/part_placement.py:_apply_3mf_import_to_settings()` →
+   `export_modular_config()`) rewrites those same files as a side effect of the Orion tab
+   displaying an imported/sliced project -- no user edit involved. The watcher can't tell the
+   difference, so it periodically called `invalidate_gcode_export_step()` for reasons unrelated
+   to anything the user changed, un-finishing an already-correctly-sliced print; the next
+   incidental reslice trigger (entering the Preview tab, which calls `reslice()` unconditionally
+   whenever `is_sliceable()` holds) then found a genuinely unfinished print and restarted the
+   whole subprocess for real. Fixed by replacing the poll with the explicit signal below (8i) --
+   see 8i for what shipped.
 
 3. **Separate, confirmed bug found in the same investigation: GCodeProcessor logs "invalid
    toolchange" for every CFF/polymer tool transition — NOT YET FIXED.** Reproduced live (145
@@ -825,7 +836,7 @@ didn't prevent this specific path. Two separate findings came out of chasing thi
    been checked in every verification pass so far). Whether the fix belongs in the "Orion A150"
    printer preset (declare a second tool/filament slot) or in code has not been decided.
 
-### 8i. Replace the Orion-settings mtime poll with an explicit signal (per user request) — PLANNED, NOT STARTED
+### 8i. Replace the Orion-settings mtime poll with an explicit signal (per user request) — DONE
 
 User pushed back on item 6's mtime-based watcher as inherently fragile, independent of whether
 it's confirmed to be 8h's specific cause: it can't distinguish a real user edit in the Orion tab
@@ -833,27 +844,38 @@ from any other reason the file's mtime changed (this session directly observed
 `cff_slicer/settings/print.json`'s mtime changing across ordinary test runs with no manual
 Orion-tab edit). This was a known tradeoff at the time item 6 was built (see item 6's own
 writeup: a JS-bridge alternative was considered and deliberately deferred as "more new work").
-Given the fragility is no longer just theoretical, replace the poll with an explicit signal:
+The fragility turned out not to be theoretical (see 8h(2) above: it's the actual root cause of
+the "gcode sometimes doesn't show / needs a second slice" bug), so the poll was removed and
+replaced with the explicit signal sketched here.
 
-- **PrusaSlicer side, mostly already built**: `OrionWebViewPanel` already registers an
-  `"ExternalApp"` `wxWebView` script-message handler (`WebViewPanel.cpp:1839-1859`,
-  `AddScriptMessageHandler` confirmed working, `wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED` bound) --
-  currently only handling one message type (`"reloadHomePage"`). Add a new message type (e.g.
-  `"settingsChanged"`) whose handler calls `invalidate_gcode_export_step()` +
-  `schedule_background_process()` directly -- the exact same two calls item 6's poll callback
-  makes, just triggered by an explicit signal instead of an inferred one.
-- **cff_slicer side, net-new**: zero `postMessage`/`window.parent` JS exists in the repo today.
-  Each settings page's Save handler (`print_settings_sections.py:119,318`,
-  `filament_settings.py:318-319`, `printer_settings.py:774-775` -- the same save-triggered call
-  sites `export_modular_config()` already fires from, per item 6's original investigation) would
-  need to emit a small `st.components.v1.html()`-injected `<script>` calling
-  `window.ExternalApp.postMessage("settingsChanged")` right after a successful save.
-- Once this lands and is confirmed working, remove item 6's polling timer and mtime-comparison
-  state (`Plater.cpp`'s `check_orion_config_changes()`-equivalent, `orion_config_last_mtimes`/
-  `orion_config_watch_initialized`) entirely rather than keeping both mechanisms.
+**Implemented as sketched**:
+- **PrusaSlicer side**: `OrionWebViewPanel::on_script_message()` (`WebViewPanel.cpp`) now
+  recognizes a `"settingsChanged"` message alongside the existing `"reloadHomePage"` one, calling
+  new `OrionWebViewPanel::on_settings_changed_event()` → `Plater::on_orion_settings_changed()`
+  (`Plater.cpp`) → `invalidate_gcode_export_step()` + `schedule_background_process()` -- the same
+  two calls item 6's poll callback made, just triggered by a real event instead of an inferred
+  one. Item 6's `orion_config_watch_timer`/`orion_config_last_mtimes`/
+  `orion_config_watch_initialized` and the tab-leave immediate-check hook in `MainFrame.cpp` are
+  gone entirely, replaced by this one small event handler.
+- **cff_slicer side**: new `cff_slicer/ui/webview_bridge.py`, `notify_settings_changed(embed)`,
+  which (only when `embed` is true, i.e. actually running inside PrusaSlicer's Orion tab) injects
+  a `st.components.v1.html()` `<script>` calling `window.ExternalApp.postMessage(JSON.stringify(
+  {event: "settingsChanged"}))` -- trying the component iframe's own `window` first, then
+  `window.parent` as a fallback in case the embedding wxWebView only injects the script-message
+  handler into the main frame. Wired into each settings page's single `_save_config()` call site
+  (`print_settings_sections.py`, `filament_settings.py`, `printer_settings.py`), right after the
+  file write and before the `st.success(...)` toast -- fires exactly once per deliberate Save
+  click, never from the unrelated 3MF-import flow that caused item 6's false positives, since
+  that flow never calls these Save handlers.
+- Existing `cff_slicer` test suites covering these three settings pages
+  (`test_ui_printer_settings.py`, `test_ui_print_settings_transitions.py`, `test_ui_smoke.py`)
+  still pass unchanged.
 
-Bigger than 8h's fixes: touches both repos, needs new JS in cff_slicer with no existing
-precedent there, and a design decision on the exact message schema/handler shape. Not started.
+**Files touched**: `src/slic3r/GUI/WebViewPanel.hpp`/`.cpp` (new message handling),
+`src/slic3r/GUI/Plater.hpp`/`.cpp` (`on_orion_settings_changed()`, mtime-poll removal),
+`src/slic3r/GUI/MainFrame.cpp` (tab-leave hook removal); `cff_slicer/ui/webview_bridge.py` (new),
+`cff_slicer/ui/pages/print_settings_sections.py`/`filament_settings.py`/`printer_settings.py`
+(call the new bridge after saving).
 
 ---
 
@@ -933,13 +955,13 @@ not being replaced, just supplemented) unless the user says otherwise.
 | 3 | Orion 2D/3D staleness | medium | root-caused precisely, contained fix |
 | 4 | CFF line width discrepancy | medium | root-caused precisely, contained fix |
 | 5 | Options audit + unused-options log | medium–large | audit complete, multi-file fix + new feature |
-| 6 | Slice Now dirty-tracking for Orion changes | medium–large | new cross-process mechanism |
+| 6 | Slice Now dirty-tracking for Orion changes | medium–large | **done** — shipped as a poll first, then superseded by an explicit JS↔native signal (item 8i) once the poll was found to be the root cause of item 8's bug |
 | 7 | Misleading temporary G-code preview (display only) | hard | **done** — turned out to be a small, contained fix once root-caused |
-| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky; 8b fixed the progress-bar race the concurrency exposed; 8c-8f simplified/reordered the progress text; 8g fixed a real redundant-reslice bug the concurrency change introduced |
+| 8 | Eliminate wasted native computation behind the CFF splice | hardest | **done** — pivoted from "skip layers" to "run concurrently" after the design pass found the former too risky; 8b fixed the progress-bar race the concurrency exposed; 8c-8f simplified/reordered the progress text; 8g-8i root-caused and fixed a real "gcode doesn't show / needs a second slice" bug, traced to item 6's mtime poll and fixed by replacing it with an explicit signal |
 | 9 | GitHub Actions Windows build workflows | small–medium | moved to last per explicit instruction; needs live trial-and-error |
 
-Nothing above has been implemented. Suggested execution order matches the table
-(top to bottom) — items 1 and 4 touch the same file
+Items 6, 7, and 8 (with follow-ups 8b-8i) are implemented, per their writeups above. Items
+1-5 and 9 remain as scoped, not yet started. Suggested execution order for the rest matches
+the table (top to bottom) — items 1 and 4 touch the same file
 (`cff_slicer/prusa_flavor/translator.py`), worth batching; item 5e depends on
-item 2's verbose-mode hook landing first; item 8 explicitly depends on item 7
-landing first and should not be started without a separate go-ahead.
+item 2's verbose-mode hook landing first.
